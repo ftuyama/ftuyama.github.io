@@ -72,7 +72,14 @@ describe('SEO', () => {
     });
 
     it('should reference each project sitemap', () => {
-      for (const project of ['git-light', 'silent-dungeon', 'google-reauth-extension']) {
+      for (const project of [
+        'git-light',
+        'silent-dungeon',
+        'google-reauth-extension',
+        'stonks',
+        'estoico',
+        'flaky-rspec-reporter',
+      ]) {
         assert.match(
           sitemap,
           new RegExp(`<loc>https://ftuyama\\.github\\.io/${project}/sitemap\\.xml</loc>`),
@@ -141,6 +148,40 @@ describe('SEO', () => {
       const person = nodes.find((n) => n['@type'] === 'Person');
       assert.ok(person, 'expected a Person node in JSON-LD');
       assert.equal(person.name, 'Felipe Tuyama');
+    });
+
+    it('should list the featured projects in JSON-LD', () => {
+      const data = JSON.parse($('script[type="application/ld+json"]').html());
+      const nodes = data['@graph'] || [data];
+      const list = nodes.find((n) => n['@type'] === 'ItemList');
+      assert.ok(list, 'expected an ItemList node in JSON-LD');
+      assert.equal(list.itemListElement.length, $('.project-card').length);
+    });
+
+    it('should link every featured project to GitHub and to a live page', () => {
+      const withLivePage = [
+        'git-light',
+        'stonks',
+        'silent-dungeon',
+        'google-reauth-extension',
+        'cracking-the-tech-interview',
+        'estoico',
+        'arcania',
+        'flaky-rspec-reporter',
+      ];
+      const cards = $('.project-card');
+      assert.equal(9, cards.length, `expected 9 featured project cards, found ${cards.length}`);
+      cards.each((_, card) => {
+        const name = $(card).find('h3').text();
+        const links = $(card).find('.project-links a').map((__, a) => $(a).attr('href')).get();
+        assert.ok(
+          links.includes(`https://github.com/ftuyama/${name}`),
+          `${name} should link to its GitHub repository`,
+        );
+        if (withLivePage.includes(name)) {
+          assert.equal(2, links.length, `${name} should also link to its live page`);
+        }
+      });
     });
   });
 });

@@ -52,9 +52,12 @@ describe('Page', () => {
   describe('#portfolio', () => {
     const projects = [
       'git-light',
-      'arcania',
+      'stonks',
       'silent-dungeon',
       'google-reauth-extension',
+      'cracking-the-tech-interview',
+      'estoico',
+      'arcania',
       'scroll-closing-your-eyes',
       'flaky-rspec-reporter',
     ];
@@ -76,7 +79,7 @@ describe('Page', () => {
     });
 
     it('should only show demos for projects with a homepage', () => {
-      assert.equal(4, $('.project-links a').filter((_i, el) => $(el).text().includes('Demo')).length);
+      assert.equal(8, $('.project-links a').filter((_i, el) => $(el).text().includes('Demo')).length);
     });
 
     it('should keep certificates hidden', () => {

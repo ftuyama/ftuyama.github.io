@@ -760,7 +760,10 @@ a.selected-item:before, .side-menu a:hover:before {
 ----------------------------------------- */
 
 .technical-skills {
-	background: var(--bg-body) url('/public/images/coding-min.webp') no-repeat 50% 80% fixed;
+	/* Dark scrim keeps the text and cards readable over the photo */
+	background:
+		linear-gradient(180deg, rgba(9, 9, 11, 0.85) 0%, rgba(9, 9, 11, 0.94) 100%),
+		url('/public/images/coding-min.webp') no-repeat 50% 80% fixed;
 	background-size: cover;
 	position: relative;
 }
@@ -919,6 +922,50 @@ a.selected-item:before, .side-menu a:hover:before {
 	100% {
 		transform: translateX(-50%);
 	}
+}
+
+/* AI tooling */
+.ai-tooling-section {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 14px 28px;
+	margin-top: 40px;
+	padding: 22px 28px;
+	text-align: left;
+	border: 1px solid var(--border-medium);
+	border-radius: var(--radius-lg);
+	background: rgba(255, 255, 255, 0.05);
+	backdrop-filter: blur(12px);
+	-webkit-backdrop-filter: blur(12px);
+	opacity: 0;
+	transform: translateY(18px);
+}
+.ai-tooling-section.visible {
+	opacity: 1;
+	transform: translateY(0);
+	transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.ai-tooling-copy h3 {
+	margin-bottom: 6px;
+	color: #eee;
+	text-transform: uppercase;
+	font-size: 1rem;
+	letter-spacing: 2px;
+}
+.ai-tooling-copy p {
+	font-size: 0.875rem;
+	letter-spacing: 0.4px;
+	color: var(--text-secondary);
+}
+.ai-tooling-chips {
+	justify-content: flex-start;
+	gap: 8px;
+}
+.ai-tooling-chips .tech-chip {
+	padding: 7px 14px;
+	font-size: 0.82rem;
 }
 
 /* Language proficiency */
@@ -1275,6 +1322,9 @@ a.selected-item:before, .side-menu a:hover:before {
 .project-card--reauth .project-cover { background: linear-gradient(135deg, #66422b, #24170f); }
 .project-card--scroll .project-cover { background: linear-gradient(135deg, #28486a, #142033); }
 .project-card--rspec .project-cover { background: linear-gradient(135deg, #5b2631, #261216); }
+.project-card--stonks .project-cover { background: linear-gradient(135deg, #145f49, #0e1c18); }
+.project-card--ctc .project-cover { background: linear-gradient(135deg, #333d6b, #141727); }
+.project-card--estoico .project-cover { background: linear-gradient(135deg, #4c5730, #1a2013); }
 .project-card-header {
 	display: flex;
 	align-items: flex-start;
@@ -1699,6 +1749,8 @@ a.selected-item:before, .side-menu a:hover:before {
 	position: absolute;
 	display: inline-block;
 	font-family: "Ionicons";
+	/* Anchor to the box so the slide-in copy lands inside the icon */
+	top: 0;
 	left: calc(50% - 24px);
 	transform: translateY(70px);
 }

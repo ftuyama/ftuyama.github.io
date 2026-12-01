@@ -11,9 +11,13 @@ Remote senior software engineer based in Brazil with 10+ years of experience. Cu
 - [Skills](https://ftuyama.github.io/#skills): Technical skills and languages
 
 ## Projects
-- [Git Light](https://ftuyama.github.io/git-light/): Free open-source desktop Git client with commit graph
+- [Git Light](https://ftuyama.github.io/git-light/): Free open-source desktop Git client with commit graph, built with Tauri 2, Vue 3, TypeScript, and Rust
+- [Stonks](https://ftuyama.github.io/stonks/): Portfolio dashboard for B3 stocks and crypto
 - [Silent Dungeon](https://ftuyama.github.io/silent-dungeon/): Interactive fiction game — A Masmorra do Silêncio
+- [Google Re-auth Extension](https://ftuyama.github.io/google-reauth-extension/): Extension that clicks through Google's daily re-authentication page
 - [Cracking the Tech Interview](https://ftuyama.github.io/cracking-the-tech-interview/): Live library for technical interview preparation
+- [Estoico](https://ftuyama.github.io/estoico/): Memento, a daily ritual of clarity inspired by Stoicism
+- [Flaky RSpec Reporter](https://ftuyama.github.io/flaky-rspec-reporter/): GitHub Actions reporter for flaky RSpec specs
 
 ## Structured Data
 - [Profile cache](https://ftuyama.github.io/public/cache/ftuyama.json): GitHub profile metadata
