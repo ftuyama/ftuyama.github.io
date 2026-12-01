@@ -850,36 +850,33 @@ a.selected-item:before, .side-menu a:hover:before {
 	margin-left: 2px;
 }
 
-/* Languages and tools carousel */
-.tools-carousel-section {
-	margin-top: 12px;
-}
-.tools-carousel-section p.title {
-	margin-bottom: 20px;
-}
-.tools-carousel-shell {
-	position: relative;
-	overflow: hidden;
-	mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
-	-webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+/* Technologies grouped by area */
+.tools-groups {
+	display: flex;
+	flex-direction: column;
+	gap: 32px;
+	margin-top: 40px;
 	opacity: 0;
 	transform: translateY(18px);
 }
-.tools-carousel-shell.visible {
+.tools-groups.visible {
 	opacity: 1;
 	transform: translateY(0);
 	transition: opacity 0.5s ease, transform 0.5s ease;
 }
-.tools-carousel-track {
-	display: flex;
-	align-items: center;
-	gap: 14px;
-	width: max-content;
-	padding: 8px 0;
-	animation: toolsCarouselScroll 36s linear infinite;
+.tools-group-title {
+	margin-bottom: 14px;
+	font-size: 0.78rem;
+	font-weight: 600;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+	color: var(--accent);
 }
-.tools-carousel-shell:hover .tools-carousel-track {
-	animation-play-state: paused;
+.tool-row {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 14px;
 }
 .tool-item {
 	display: flex;
@@ -914,58 +911,6 @@ a.selected-item:before, .side-menu a:hover:before {
 .tool-item:focus-within {
 	outline: 2px solid var(--accent);
 	outline-offset: 2px;
-}
-@keyframes toolsCarouselScroll {
-	0% {
-		transform: translateX(0);
-	}
-	100% {
-		transform: translateX(-50%);
-	}
-}
-
-/* AI tooling */
-.ai-tooling-section {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	justify-content: space-between;
-	gap: 14px 28px;
-	margin-top: 40px;
-	padding: 22px 28px;
-	text-align: left;
-	border: 1px solid var(--border-medium);
-	border-radius: var(--radius-lg);
-	background: rgba(255, 255, 255, 0.05);
-	backdrop-filter: blur(12px);
-	-webkit-backdrop-filter: blur(12px);
-	opacity: 0;
-	transform: translateY(18px);
-}
-.ai-tooling-section.visible {
-	opacity: 1;
-	transform: translateY(0);
-	transition: opacity 0.5s ease, transform 0.5s ease;
-}
-.ai-tooling-copy h3 {
-	margin-bottom: 6px;
-	color: #eee;
-	text-transform: uppercase;
-	font-size: 1rem;
-	letter-spacing: 2px;
-}
-.ai-tooling-copy p {
-	font-size: 0.875rem;
-	letter-spacing: 0.4px;
-	color: var(--text-secondary);
-}
-.ai-tooling-chips {
-	justify-content: flex-start;
-	gap: 8px;
-}
-.ai-tooling-chips .tech-chip {
-	padding: 7px 14px;
-	font-size: 0.82rem;
 }
 
 /* Language proficiency */
@@ -1991,12 +1936,8 @@ a.selected-item:before, .side-menu a:hover:before {
 
 	.testmonials .opinion p { width: 100%; }
 
-	.tools-carousel-shell {
-		mask-image: none;
-		-webkit-mask-image: none;
-	}
-	.tools-carousel-track {
-		animation-duration: 28s;
+	.tools-group-title {
+		margin-bottom: 10px;
 	}
 	.tool-item {
 		min-width: 100px;
@@ -2011,13 +1952,9 @@ a.selected-item:before, .side-menu a:hover:before {
 		transition-duration: 0.01ms !important;
 		scroll-behavior: auto !important;
 	}
-	.tools-carousel-shell {
-		overflow-x: auto;
-		mask-image: none;
-		-webkit-mask-image: none;
-	}
-	.tools-carousel-track {
-		animation: none;
+	.tools-groups {
+		opacity: 1;
+		transform: none;
 	}
 }
 
