@@ -304,9 +304,9 @@ function initSkills(): void {
         setTimeout(() => card.classList.add('visible'), i * 120);
       });
 
-      const toolsGroups = skillsSection.querySelector<HTMLElement>('.tools-groups');
-      if (toolsGroups) {
-        setTimeout(() => toolsGroups.classList.add('visible'), 260);
+      const toolsCarousel = skillsSection.querySelector<HTMLElement>('.tools-carousel');
+      if (toolsCarousel) {
+        setTimeout(() => toolsCarousel.classList.add('visible'), 260);
       }
 
       skillsSection.querySelectorAll<HTMLElement>('.lang-row').forEach((row, i) => {

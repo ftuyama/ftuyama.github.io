@@ -760,9 +760,9 @@ a.selected-item:before, .side-menu a:hover:before {
 ----------------------------------------- */
 
 .technical-skills {
-	/* Dark scrim keeps the text and cards readable over the photo */
+	/* Light scrim keeps the text readable while the photo still shows through */
 	background:
-		linear-gradient(180deg, rgba(9, 9, 11, 0.85) 0%, rgba(9, 9, 11, 0.94) 100%),
+		linear-gradient(180deg, rgba(9, 9, 11, 0.72) 0%, rgba(9, 9, 11, 0.86) 100%),
 		url('/public/images/coding-min.webp') no-repeat 50% 80% fixed;
 	background-size: cover;
 	position: relative;
@@ -840,6 +840,13 @@ a.selected-item:before, .side-menu a:hover:before {
 	white-space: nowrap;
 	transition: background var(--transition-fast), border-color var(--transition-fast);
 }
+.tech-chip i {
+	display: inline-block;
+	font-size: 0.95rem;
+	line-height: 1;
+	margin-right: 5px;
+	vertical-align: -2px;
+}
 .tech-chip:hover {
 	background: rgba(85, 170, 238, 0.25);
 	border-color: rgba(85, 170, 238, 0.4);
@@ -850,33 +857,39 @@ a.selected-item:before, .side-menu a:hover:before {
 	margin-left: 2px;
 }
 
-/* Technologies grouped by area */
-.tools-groups {
-	display: flex;
-	flex-direction: column;
-	gap: 32px;
+/* Technologies carousel */
+.tools-carousel {
 	margin-top: 40px;
+	position: relative;
+	overflow: hidden;
+	mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+	-webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
 	opacity: 0;
 	transform: translateY(18px);
 }
-.tools-groups.visible {
+.tools-carousel.visible {
 	opacity: 1;
 	transform: translateY(0);
 	transition: opacity 0.5s ease, transform 0.5s ease;
 }
-.tools-group-title {
-	margin-bottom: 14px;
-	font-size: 0.78rem;
-	font-weight: 600;
-	letter-spacing: 0.18em;
-	text-transform: uppercase;
-	color: var(--accent);
-}
-.tool-row {
+.tools-carousel-track {
 	display: flex;
-	flex-wrap: wrap;
-	justify-content: center;
+	align-items: center;
 	gap: 14px;
+	width: max-content;
+	padding: 8px 0;
+	animation: toolsCarouselScroll 46s linear infinite;
+}
+.tools-carousel:hover .tools-carousel-track {
+	animation-play-state: paused;
+}
+@keyframes toolsCarouselScroll {
+	0% {
+		transform: translateX(0);
+	}
+	100% {
+		transform: translateX(-50%);
+	}
 }
 .tool-item {
 	display: flex;
@@ -1218,6 +1231,7 @@ a.selected-item:before, .side-menu a:hover:before {
 	display: flex;
 	min-height: 260px;
 	flex-direction: column;
+	position: relative;
 	padding: 0 24px 24px;
 	border: 1px solid var(--border-subtle);
 	border-radius: var(--radius-md);
@@ -1282,6 +1296,23 @@ a.selected-item:before, .side-menu a:hover:before {
 	font-size: 1.2rem;
 	overflow-wrap: anywhere;
 }
+/* The title link stretches over the whole card so any click opens the repo;
+   the footer links stay above it and keep their own targets. */
+.project-card-title {
+	color: inherit;
+}
+.project-card-title::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	border-radius: var(--radius-md);
+}
+.project-card-title:focus-visible { outline: none; }
+.project-card-title:focus-visible::after {
+	outline: 2px solid var(--accent);
+	outline-offset: 2px;
+}
 .project-language {
 	flex-shrink: 0;
 	padding: 4px 8px;
@@ -1322,6 +1353,8 @@ a.selected-item:before, .side-menu a:hover:before {
 	flex-wrap: wrap;
 	gap: 16px;
 	margin-top: 20px;
+	position: relative;
+	z-index: 2;
 }
 .project-links a {
 	color: var(--accent);
@@ -1712,6 +1745,19 @@ a.selected-item:before, .side-menu a:hover:before {
 	height: 48px;
 	background: url(/public/fonts/stackoverflow.svg) no-repeat center / 28px 28px;
 }
+/* Ionicons has no Medium glyph either, so the SVG is painted on both layers. */
+.icon-wrapper .icon.medium {
+	content: none;
+	padding: 0;
+}
+.icon-wrapper .icon.medium:before,
+.icon-wrapper .icon.medium:after {
+	content: '';
+	display: inline-block;
+	height: 48px;
+	background: url(/public/fonts/medium.svg) no-repeat center / 23px 23px;
+}
+.icon-wrapper .icon.medium:hover { background: #000; color: #fff; }
 .icon-wrapper .icon.fb:after { content: "\f231"; }
 .icon-wrapper .icon.kofi:after { content: "\f272"; }
 .icon-wrapper .icon.gh:after { content: "\f233"; }
@@ -1938,8 +1984,12 @@ a.selected-item:before, .side-menu a:hover:before {
 
 	.testmonials .opinion p { width: 100%; }
 
-	.tools-group-title {
-		margin-bottom: 10px;
+	.tools-carousel {
+		mask-image: none;
+		-webkit-mask-image: none;
+	}
+	.tools-carousel-track {
+		animation-duration: 34s;
 	}
 	.tool-item {
 		min-width: 100px;
@@ -1954,9 +2004,15 @@ a.selected-item:before, .side-menu a:hover:before {
 		transition-duration: 0.01ms !important;
 		scroll-behavior: auto !important;
 	}
-	.tools-groups {
+	.tools-carousel {
+		overflow-x: auto;
+		mask-image: none;
+		-webkit-mask-image: none;
 		opacity: 1;
 		transform: none;
+	}
+	.tools-carousel-track {
+		animation: none;
 	}
 }
 

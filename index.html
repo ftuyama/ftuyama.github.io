@@ -55,181 +55,199 @@
 
     <!-- Structured data -->
     <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@graph": [
         {
-            "@context": "https://schema.org",
-            "@graph": [
+            "@type": "Person",
+            "@id": "https://ftuyama.github.io/#person",
+            "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "SP",
+                "addressRegion": "BR"
+            },
+            "image": "https://ftuyama.github.io/public/images/me.webp",
+            "jobTitle": "Senior Software Engineer",
+            "name": "Felipe Tuyama",
+            "alumniOf": [
+                "Instituto Tecnológico de Aeronáutica",
+                "Munster Technological University"
+            ],
+            "worksFor": {
+                "@type": "Organization",
+                "name": "The Reformation",
+                "url": "https://www.thereformation.com/"
+            },
+            "knowsAbout": [
+                "Ruby",
+                "Vue.js",
+                "TypeScript",
+                "AI Engineering",
+                "Software Architecture"
+            ],
+            "birthPlace": "Belo Horizonte, BH",
+            "birthDate": "1994-11-10",
+            "gender": "male",
+            "nationality": "Brazilian",
+            "url": "https://ftuyama.github.io/",
+            "sameAs": [
+                "https://www.linkedin.com/in/felipe-tuyama",
+                "https://github.com/ftuyama",
+                "https://stackoverflow.com/users/6275081/felipe-tuyama",
+                "https://www.youtube.com/channel/UCde9tQl7PSeTdMRMtcv-HTw"
+            ]
+        },
+        {
+            "@type": "WebSite",
+            "@id": "https://ftuyama.github.io/#website",
+            "url": "https://ftuyama.github.io/",
+            "name": "Felipe Tuyama",
+            "description": "Personal portfolio of Felipe Tuyama, remote Senior Software Engineer specializing in Ruby, Vue.js, TypeScript, and AI engineering.",
+            "author": {
+                "@id": "https://ftuyama.github.io/#person"
+            }
+        },
+        {
+            "@type": "ItemList",
+            "@id": "https://ftuyama.github.io/#projects",
+            "name": "Featured GitHub projects",
+            "itemListElement": [
                 {
-                    "@type": "Person",
-                    "@id": "https://ftuyama.github.io/#person",
-                    "address": {
-                        "@type": "PostalAddress",
-                        "addressLocality": "SP",
-                        "addressRegion": "BR"
-                    },
-                    "image": "https://ftuyama.github.io/public/images/me.webp",
-                    "jobTitle": "Senior Software Engineer",
-                    "name": "Felipe Tuyama",
-                    "alumniOf": [
-                        "Instituto Tecnológico de Aeronáutica",
-                        "Munster Technological University"
-                    ],
-                    "worksFor": {
-                        "@type": "Organization",
-                        "name": "The Reformation",
-                        "url": "https://www.thereformation.com/"
-                    },
-                    "knowsAbout": [
-                        "Ruby",
-                        "Vue.js",
-                        "TypeScript",
-                        "AI Engineering",
-                        "Software Architecture"
-                    ],
-                    "birthPlace": "Belo Horizonte, BH",
-                    "birthDate": "1994-11-10",
-                    "gender": "male",
-                    "nationality": "Brazilian",
-                    "url": "https://ftuyama.github.io/",
-                    "sameAs": [
-                        "https://www.linkedin.com/in/felipe-tuyama",
-                        "https://github.com/ftuyama",
-                        "https://stackoverflow.com/users/6275081/felipe-tuyama",
-                        "https://www.youtube.com/channel/UCde9tQl7PSeTdMRMtcv-HTw"
-                    ]
-                },
-                {
-                    "@type": "WebSite",
-                    "@id": "https://ftuyama.github.io/#website",
-                    "url": "https://ftuyama.github.io/",
-                    "name": "Felipe Tuyama",
-                    "description": "Personal portfolio of Felipe Tuyama, remote Senior Software Engineer specializing in Ruby, Vue.js, TypeScript, and AI engineering.",
-                    "author": {
-                        "@id": "https://ftuyama.github.io/#person"
+                    "@type": "ListItem",
+                    "position": 1,
+                    "item": {
+                        "@type": "SoftwareApplication",
+                        "name": "git-light",
+                        "applicationCategory": "DeveloperApplication",
+                        "operatingSystem": "macOS, Windows, Linux",
+                        "description": "Free, open-source desktop Git client with a commit graph, branch sidebar, and interactive rebase.",
+                        "url": "https://ftuyama.github.io/git-light/",
+                        "codeRepository": "https://github.com/ftuyama/git-light",
+                        "author": {
+                            "@id": "https://ftuyama.github.io/#person"
+                        }
                     }
                 },
                 {
-                    "@type": "ItemList",
-                    "@id": "https://ftuyama.github.io/#projects",
-                    "name": "Featured GitHub projects",
-                    "itemListElement": [
-                        {
-                            "@type": "ListItem",
-                            "position": 1,
-                            "item": {
-                                "@type": "SoftwareApplication",
-                                "name": "git-light",
-                                "applicationCategory": "DeveloperApplication",
-                                "operatingSystem": "macOS, Windows, Linux",
-                                "description": "Free, open-source desktop Git client with a commit graph, branch sidebar, and interactive rebase.",
-                                "url": "https://ftuyama.github.io/git-light/",
-                                "codeRepository": "https://github.com/ftuyama/git-light",
-                                "author": { "@id": "https://ftuyama.github.io/#person" }
-                            }
-                        },
-                        {
-                            "@type": "ListItem",
-                            "position": 2,
-                            "item": {
-                                "@type": "SoftwareApplication",
-                                "name": "stonks",
-                                "applicationCategory": "FinanceApplication",
-                                "description": "Portfolio dashboard for B3 stocks and crypto: Python builds the data, a static front end renders it.",
-                                "url": "https://ftuyama.github.io/stonks/",
-                                "codeRepository": "https://github.com/ftuyama/stonks",
-                                "author": { "@id": "https://ftuyama.github.io/#person" }
-                            }
-                        },
-                        {
-                            "@type": "ListItem",
-                            "position": 3,
-                            "item": {
-                                "@type": "SoftwareApplication",
-                                "name": "silent-dungeon",
-                                "applicationCategory": "Game",
-                                "description": "Interactive tabletop RPG with a narrative game master, built with Vite and TypeScript.",
-                                "url": "https://ftuyama.github.io/silent-dungeon/",
-                                "codeRepository": "https://github.com/ftuyama/silent-dungeon",
-                                "author": { "@id": "https://ftuyama.github.io/#person" }
-                            }
-                        },
-                        {
-                            "@type": "ListItem",
-                            "position": 4,
-                            "item": {
-                                "@type": "SoftwareApplication",
-                                "name": "google-reauth-extension",
-                                "applicationCategory": "BrowserApplication",
-                                "operatingSystem": "Brave, Chromium",
-                                "description": "Browser extension that clicks through Google's daily re-authentication page.",
-                                "url": "https://ftuyama.github.io/google-reauth-extension/",
-                                "codeRepository": "https://github.com/ftuyama/google-reauth-extension",
-                                "author": { "@id": "https://ftuyama.github.io/#person" }
-                            }
-                        },
-                        {
-                            "@type": "ListItem",
-                            "position": 5,
-                            "item": {
-                                "@type": "WebSite",
-                                "name": "Cracking the tech interview",
-                                "description": "Live study library of technical interview questions and answers.",
-                                "url": "https://ftuyama.github.io/cracking-the-tech-interview/",
-                                "author": { "@id": "https://ftuyama.github.io/#person" }
-                            }
-                        },
-                        {
-                            "@type": "ListItem",
-                            "position": 6,
-                            "item": {
-                                "@type": "WebSite",
-                                "name": "estoico",
-                                "description": "Memento: a small daily ritual of clarity inspired by Stoicism and cognitive psychology.",
-                                "url": "https://ftuyama.github.io/estoico/",
-                                "author": { "@id": "https://ftuyama.github.io/#person" }
-                            }
-                        },
-                        {
-                            "@type": "ListItem",
-                            "position": 7,
-                            "item": {
-                                "@type": "SoftwareApplication",
-                                "name": "arcania",
-                                "applicationCategory": "Game",
-                                "description": "Dark fantasy 2D Metroidvania in Godot 4.",
-                                "url": "https://lelouchiee.itch.io/arcania",
-                                "codeRepository": "https://github.com/ftuyama/arcania",
-                                "author": { "@id": "https://ftuyama.github.io/#person" }
-                            }
-                        },
-                        {
-                            "@type": "ListItem",
-                            "position": 8,
-                            "item": {
-                                "@type": "SoftwareApplication",
-                                "name": "scroll-closing-your-eyes",
-                                "applicationCategory": "UtilitiesApplication",
-                                "description": "Hands-free scrolling for musicians, driven by eye tracking.",
-                                "codeRepository": "https://github.com/ftuyama/scroll-closing-your-eyes",
-                                "author": { "@id": "https://ftuyama.github.io/#person" }
-                            }
-                        },
-                        {
-                            "@type": "ListItem",
-                            "position": 9,
-                            "item": {
-                                "@type": "SoftwareApplication",
-                                "name": "flaky-rspec-reporter",
-                                "applicationCategory": "DeveloperApplication",
-                                "description": "GitHub Actions reporter that detects and tracks flaky RSpec specs.",
-                                "url": "https://ftuyama.github.io/flaky-rspec-reporter/",
-                                "codeRepository": "https://github.com/ftuyama/flaky-rspec-reporter",
-                                "author": { "@id": "https://ftuyama.github.io/#person" }
-                            }
+                    "@type": "ListItem",
+                    "position": 2,
+                    "item": {
+                        "@type": "WebSite",
+                        "name": "Cracking the tech interview",
+                        "description": "Live study library of technical interview questions and answers.",
+                        "url": "https://ftuyama.github.io/cracking-the-tech-interview/",
+                        "author": {
+                            "@id": "https://ftuyama.github.io/#person"
                         }
-                    ]
+                    }
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 3,
+                    "item": {
+                        "@type": "SoftwareApplication",
+                        "name": "arcania",
+                        "applicationCategory": "Game",
+                        "description": "Dark fantasy 2D Metroidvania in Godot 4.",
+                        "url": "https://lelouchiee.itch.io/arcania",
+                        "codeRepository": "https://github.com/ftuyama/arcania",
+                        "author": {
+                            "@id": "https://ftuyama.github.io/#person"
+                        }
+                    }
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 4,
+                    "item": {
+                        "@type": "SoftwareApplication",
+                        "name": "scroll-closing-your-eyes",
+                        "applicationCategory": "UtilitiesApplication",
+                        "description": "Hands-free scrolling for musicians, driven by eye tracking.",
+                        "codeRepository": "https://github.com/ftuyama/scroll-closing-your-eyes",
+                        "author": {
+                            "@id": "https://ftuyama.github.io/#person"
+                        }
+                    }
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 5,
+                    "item": {
+                        "@type": "SoftwareApplication",
+                        "name": "flaky-rspec-reporter",
+                        "applicationCategory": "DeveloperApplication",
+                        "description": "GitHub Actions reporter that detects and tracks flaky RSpec specs.",
+                        "url": "https://ftuyama.github.io/flaky-rspec-reporter/",
+                        "codeRepository": "https://github.com/ftuyama/flaky-rspec-reporter",
+                        "author": {
+                            "@id": "https://ftuyama.github.io/#person"
+                        }
+                    }
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 6,
+                    "item": {
+                        "@type": "SoftwareApplication",
+                        "name": "stonks",
+                        "applicationCategory": "FinanceApplication",
+                        "description": "Portfolio dashboard for B3 stocks and crypto: Python builds the data, a static front end renders it.",
+                        "url": "https://ftuyama.github.io/stonks/",
+                        "codeRepository": "https://github.com/ftuyama/stonks",
+                        "author": {
+                            "@id": "https://ftuyama.github.io/#person"
+                        }
+                    }
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 7,
+                    "item": {
+                        "@type": "SoftwareApplication",
+                        "name": "silent-dungeon",
+                        "applicationCategory": "Game",
+                        "description": "Interactive tabletop RPG with a narrative game master, built with Vite and TypeScript.",
+                        "url": "https://ftuyama.github.io/silent-dungeon/",
+                        "codeRepository": "https://github.com/ftuyama/silent-dungeon",
+                        "author": {
+                            "@id": "https://ftuyama.github.io/#person"
+                        }
+                    }
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 8,
+                    "item": {
+                        "@type": "SoftwareApplication",
+                        "name": "google-reauth-extension",
+                        "applicationCategory": "BrowserApplication",
+                        "operatingSystem": "Brave, Chromium",
+                        "description": "Browser extension that clicks through Google's daily re-authentication page.",
+                        "url": "https://ftuyama.github.io/google-reauth-extension/",
+                        "codeRepository": "https://github.com/ftuyama/google-reauth-extension",
+                        "author": {
+                            "@id": "https://ftuyama.github.io/#person"
+                        }
+                    }
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 9,
+                    "item": {
+                        "@type": "WebSite",
+                        "name": "estoico",
+                        "description": "Memento: a small daily ritual of clarity inspired by Stoicism and cognitive psychology.",
+                        "url": "https://ftuyama.github.io/estoico/",
+                        "author": {
+                            "@id": "https://ftuyama.github.io/#person"
+                        }
+                    }
                 }
             ]
         }
+    ]
+}
     </script>
 
 </head>
@@ -721,61 +739,31 @@
             <div class="project-grid">
                 <article class="project-card project-card--git-light">
                     <div class="project-cover" aria-hidden="true"><i class="ion-merge"></i><span>git-light</span></div>
-                    <div class="project-card-header"><h3>git-light</h3><span class="project-language">TypeScript</span></div>
+                    <div class="project-card-header"><h3><a class="project-card-title" target="_blank" rel="noopener noreferrer" href="https://github.com/ftuyama/git-light">git-light</a></h3><span class="project-language">TypeScript</span></div>
                     <p>Free, open-source desktop Git client with a commit graph, branch sidebar, and interactive rebase, built with Tauri 2, Vue 3, TypeScript, and Rust.</p>
                     <ul class="project-topics" aria-label="Technologies"><li>Tauri</li><li>Vue 3</li><li>Git</li></ul>
                     <div class="project-stats" aria-label="20 GitHub stars"><i class="ion-star" aria-hidden="true"></i> 20</div>
                     <div class="project-links"><a target="_blank" rel="noopener noreferrer" href="https://github.com/ftuyama/git-light" aria-label="View git-light on GitHub">GitHub <i class="ion-social-github" aria-hidden="true"></i></a><a target="_blank" rel="noopener noreferrer" href="https://ftuyama.github.io/git-light/" aria-label="Open git-light demo">Demo <i class="ion-android-open" aria-hidden="true"></i></a></div>
                 </article>
-                <article class="project-card project-card--stonks">
-                    <div class="project-cover" aria-hidden="true"><i class="ion-stats-bars"></i><span>stonks</span></div>
-                    <div class="project-card-header"><h3>stonks</h3><span class="project-language">JavaScript</span></div>
-                    <p>Portfolio dashboard for B3 stocks and crypto: Python builds the data, a static front end renders it.</p>
-                    <ul class="project-topics" aria-label="Topics"><li>Investing</li><li>Data</li><li>GitHub Pages</li></ul>
-                    <div class="project-stats" aria-label="1 GitHub star"><i class="ion-star" aria-hidden="true"></i> 1</div>
-                    <div class="project-links"><a target="_blank" rel="noopener noreferrer" href="https://github.com/ftuyama/stonks" aria-label="View stonks on GitHub">GitHub <i class="ion-social-github" aria-hidden="true"></i></a><a target="_blank" rel="noopener noreferrer" href="https://ftuyama.github.io/stonks/" aria-label="Open stonks demo">Demo <i class="ion-android-open" aria-hidden="true"></i></a></div>
-                </article>
-                <article class="project-card project-card--silent-dungeon">
-                    <div class="project-cover" aria-hidden="true"><i class="ion-chatbubbles"></i><span>silent-dungeon</span></div>
-                    <div class="project-card-header"><h3>silent-dungeon</h3><span class="project-language">TypeScript</span></div>
-                    <p>Interactive tabletop RPG with a narrative game master, built with Vite and TypeScript.</p>
-                    <ul class="project-topics" aria-label="Topics"><li>RPG</li><li>Storytelling</li><li>Game master</li></ul>
-                    <div class="project-stats" aria-label="1 GitHub star"><i class="ion-star" aria-hidden="true"></i> 1</div>
-                    <div class="project-links"><a target="_blank" rel="noopener noreferrer" href="https://github.com/ftuyama/silent-dungeon" aria-label="View silent-dungeon on GitHub">GitHub <i class="ion-social-github" aria-hidden="true"></i></a><a target="_blank" rel="noopener noreferrer" href="https://ftuyama.github.io/silent-dungeon" aria-label="Open silent-dungeon demo">Demo <i class="ion-android-open" aria-hidden="true"></i></a></div>
-                </article>
-                <article class="project-card project-card--reauth">
-                    <div class="project-cover" aria-hidden="true"><i class="ion-locked"></i><span>reauth</span></div>
-                    <div class="project-card-header"><h3>google-reauth-extension</h3><span class="project-language">JavaScript</span></div>
-                    <p>Automatically clicks through Google’s daily “Verify it’s you” re-authentication page in Brave and Chromium.</p>
-                    <div class="project-stats" aria-label="1 GitHub star"><i class="ion-star" aria-hidden="true"></i> 1</div>
-                    <div class="project-links"><a target="_blank" rel="noopener noreferrer" href="https://github.com/ftuyama/google-reauth-extension" aria-label="View google-reauth-extension on GitHub">GitHub <i class="ion-social-github" aria-hidden="true"></i></a><a target="_blank" rel="noopener noreferrer" href="https://ftuyama.github.io/google-reauth-extension/" aria-label="Open google-reauth-extension demo">Demo <i class="ion-android-open" aria-hidden="true"></i></a></div>
-                </article>
                 <article class="project-card project-card--ctc">
                     <div class="project-cover" aria-hidden="true"><i class="ion-clipboard"></i><span>interviews</span></div>
-                    <div class="project-card-header"><h3>cracking-the-tech-interview</h3><span class="project-language">Ruby</span></div>
+                    <div class="project-card-header"><h3><a class="project-card-title" target="_blank" rel="noopener noreferrer" href="https://github.com/ftuyama/cracking-the-tech-interview">cracking-the-tech-interview</a></h3><span class="project-language">Ruby</span></div>
                     <p>Live study library of technical interview questions and answers across languages, architecture, and soft skills.</p>
                     <ul class="project-topics" aria-label="Topics"><li>Interviews</li><li>Study guide</li><li>Jekyll</li></ul>
                     <div class="project-stats" aria-label="6 GitHub stars"><i class="ion-star" aria-hidden="true"></i> 6</div>
                     <div class="project-links"><a target="_blank" rel="noopener noreferrer" href="https://github.com/ftuyama/cracking-the-tech-interview" aria-label="View cracking-the-tech-interview on GitHub">GitHub <i class="ion-social-github" aria-hidden="true"></i></a><a target="_blank" rel="noopener noreferrer" href="https://ftuyama.github.io/cracking-the-tech-interview/" aria-label="Open cracking-the-tech-interview demo">Demo <i class="ion-android-open" aria-hidden="true"></i></a></div>
                 </article>
-                <article class="project-card project-card--estoico">
-                    <div class="project-cover" aria-hidden="true"><i class="ion-leaf"></i><span>estoico</span></div>
-                    <div class="project-card-header"><h3>estoico</h3><span class="project-language">JavaScript</span></div>
-                    <p>Memento: a small daily ritual of clarity inspired by Stoicism and cognitive psychology.</p>
-                    <ul class="project-topics" aria-label="Topics"><li>Stoicism</li><li>Daily ritual</li><li>Vanilla JS</li></ul>
-                    <div class="project-stats" aria-label="0 GitHub stars"><i class="ion-star" aria-hidden="true"></i> 0</div>
-                    <div class="project-links"><a target="_blank" rel="noopener noreferrer" href="https://github.com/ftuyama/estoico" aria-label="View estoico on GitHub">GitHub <i class="ion-social-github" aria-hidden="true"></i></a><a target="_blank" rel="noopener noreferrer" href="https://ftuyama.github.io/estoico/" aria-label="Open estoico demo">Demo <i class="ion-android-open" aria-hidden="true"></i></a></div>
-                </article>
                 <article class="project-card project-card--arcania">
                     <div class="project-cover" aria-hidden="true"><i class="ion-flame"></i><span>arcania</span></div>
-                    <div class="project-card-header"><h3>arcania</h3><span class="project-language">GDScript</span></div>
+                    <div class="project-card-header"><h3><a class="project-card-title" target="_blank" rel="noopener noreferrer" href="https://github.com/ftuyama/arcania">arcania</a></h3><span class="project-language">GDScript</span></div>
                     <p>Dark fantasy 2D Metroidvania in Godot 4 with dual-purpose magic and an interconnected world.</p>
+                    <ul class="project-topics" aria-label="Technologies"><li>Godot 4</li><li>Metroidvania</li><li>GDScript</li></ul>
                     <div class="project-stats" aria-label="3 GitHub stars"><i class="ion-star" aria-hidden="true"></i> 3</div>
                     <div class="project-links"><a target="_blank" rel="noopener noreferrer" href="https://github.com/ftuyama/arcania" aria-label="View arcania on GitHub">GitHub <i class="ion-social-github" aria-hidden="true"></i></a><a target="_blank" rel="noopener noreferrer" href="https://lelouchiee.itch.io/arcania" aria-label="Open arcania demo">Demo <i class="ion-android-open" aria-hidden="true"></i></a></div>
                 </article>
                 <article class="project-card project-card--scroll">
                     <div class="project-cover" aria-hidden="true"><i class="ion-eye"></i><span>hands-free</span></div>
-                    <div class="project-card-header"><h3>scroll-closing-your-eyes</h3><span class="project-language">Python</span></div>
+                    <div class="project-card-header"><h3><a class="project-card-title" target="_blank" rel="noopener noreferrer" href="https://github.com/ftuyama/scroll-closing-your-eyes">scroll-closing-your-eyes</a></h3><span class="project-language">Python</span></div>
                     <p>Hands-free scrolling that detects a closed left or right eye, designed for musicians reading sheet music.</p>
                     <ul class="project-topics" aria-label="Topics"><li>Accessibility</li><li>Eye tracking</li><li>Webcam</li></ul>
                     <div class="project-stats" aria-label="3 GitHub stars"><i class="ion-star" aria-hidden="true"></i> 3</div>
@@ -783,14 +771,45 @@
                 </article>
                 <article class="project-card project-card--rspec">
                     <div class="project-cover" aria-hidden="true"><i class="ion-bug"></i><span>rspec</span></div>
-                    <div class="project-card-header"><h3>flaky-rspec-reporter</h3><span class="project-language">Ruby</span></div>
+                    <div class="project-card-header"><h3><a class="project-card-title" target="_blank" rel="noopener noreferrer" href="https://github.com/ftuyama/flaky-rspec-reporter">flaky-rspec-reporter</a></h3><span class="project-language">Ruby</span></div>
                     <p>GitHub Actions reporter that detects and tracks flaky RSpec specs across branches.</p>
                     <ul class="project-topics" aria-label="Topics"><li>RSpec</li><li>GitHub Actions</li><li>Flaky tests</li></ul>
                     <div class="project-stats" aria-label="3 GitHub stars"><i class="ion-star" aria-hidden="true"></i> 3</div>
                     <div class="project-links"><a target="_blank" rel="noopener noreferrer" href="https://github.com/ftuyama/flaky-rspec-reporter" aria-label="View flaky-rspec-reporter on GitHub">GitHub <i class="ion-social-github" aria-hidden="true"></i></a><a target="_blank" rel="noopener noreferrer" href="https://ftuyama.github.io/flaky-rspec-reporter/" aria-label="Open flaky-rspec-reporter demo">Demo <i class="ion-android-open" aria-hidden="true"></i></a></div>
                 </article>
+                <article class="project-card project-card--stonks">
+                    <div class="project-cover" aria-hidden="true"><i class="ion-stats-bars"></i><span>stonks</span></div>
+                    <div class="project-card-header"><h3><a class="project-card-title" target="_blank" rel="noopener noreferrer" href="https://github.com/ftuyama/stonks">stonks</a></h3><span class="project-language">JavaScript</span></div>
+                    <p>Portfolio dashboard for B3 stocks and crypto: Python builds the data, a static front end renders it.</p>
+                    <ul class="project-topics" aria-label="Topics"><li>Investing</li><li>Data</li><li>GitHub Pages</li></ul>
+                    <div class="project-stats" aria-label="1 GitHub star"><i class="ion-star" aria-hidden="true"></i> 1</div>
+                    <div class="project-links"><a target="_blank" rel="noopener noreferrer" href="https://github.com/ftuyama/stonks" aria-label="View stonks on GitHub">GitHub <i class="ion-social-github" aria-hidden="true"></i></a><a target="_blank" rel="noopener noreferrer" href="https://ftuyama.github.io/stonks/" aria-label="Open stonks demo">Demo <i class="ion-android-open" aria-hidden="true"></i></a></div>
+                </article>
+                <article class="project-card project-card--silent-dungeon">
+                    <div class="project-cover" aria-hidden="true"><i class="ion-chatbubbles"></i><span>silent-dungeon</span></div>
+                    <div class="project-card-header"><h3><a class="project-card-title" target="_blank" rel="noopener noreferrer" href="https://github.com/ftuyama/silent-dungeon">silent-dungeon</a></h3><span class="project-language">TypeScript</span></div>
+                    <p>Interactive tabletop RPG with a narrative game master, built with Vite and TypeScript.</p>
+                    <ul class="project-topics" aria-label="Topics"><li>RPG</li><li>Storytelling</li><li>Game master</li></ul>
+                    <div class="project-stats" aria-label="1 GitHub star"><i class="ion-star" aria-hidden="true"></i> 1</div>
+                    <div class="project-links"><a target="_blank" rel="noopener noreferrer" href="https://github.com/ftuyama/silent-dungeon" aria-label="View silent-dungeon on GitHub">GitHub <i class="ion-social-github" aria-hidden="true"></i></a><a target="_blank" rel="noopener noreferrer" href="https://ftuyama.github.io/silent-dungeon" aria-label="Open silent-dungeon demo">Demo <i class="ion-android-open" aria-hidden="true"></i></a></div>
+                </article>
+                <article class="project-card project-card--reauth">
+                    <div class="project-cover" aria-hidden="true"><i class="ion-locked"></i><span>reauth</span></div>
+                    <div class="project-card-header"><h3><a class="project-card-title" target="_blank" rel="noopener noreferrer" href="https://github.com/ftuyama/google-reauth-extension">google-reauth-extension</a></h3><span class="project-language">JavaScript</span></div>
+                    <p>Automatically clicks through Google’s daily “Verify it’s you” re-authentication page in Brave and Chromium.</p>
+                    <ul class="project-topics" aria-label="Technologies"><li>Chrome extension</li><li>Brave</li><li>Automation</li></ul>
+                    <div class="project-stats" aria-label="1 GitHub star"><i class="ion-star" aria-hidden="true"></i> 1</div>
+                    <div class="project-links"><a target="_blank" rel="noopener noreferrer" href="https://github.com/ftuyama/google-reauth-extension" aria-label="View google-reauth-extension on GitHub">GitHub <i class="ion-social-github" aria-hidden="true"></i></a><a target="_blank" rel="noopener noreferrer" href="https://ftuyama.github.io/google-reauth-extension/" aria-label="Open google-reauth-extension demo">Demo <i class="ion-android-open" aria-hidden="true"></i></a></div>
+                </article>
+                <article class="project-card project-card--estoico">
+                    <div class="project-cover" aria-hidden="true"><i class="ion-leaf"></i><span>estoico</span></div>
+                    <div class="project-card-header"><h3><a class="project-card-title" target="_blank" rel="noopener noreferrer" href="https://github.com/ftuyama/estoico">estoico</a></h3><span class="project-language">JavaScript</span></div>
+                    <p>Memento: a small daily ritual of clarity inspired by Stoicism and cognitive psychology.</p>
+                    <ul class="project-topics" aria-label="Topics"><li>Stoicism</li><li>Daily ritual</li><li>Vanilla JS</li></ul>
+                    <div class="project-stats" aria-label="1 GitHub star"><i class="ion-star" aria-hidden="true"></i> 1</div>
+                    <div class="project-links"><a target="_blank" rel="noopener noreferrer" href="https://github.com/ftuyama/estoico" aria-label="View estoico on GitHub">GitHub <i class="ion-social-github" aria-hidden="true"></i></a><a target="_blank" rel="noopener noreferrer" href="https://ftuyama.github.io/estoico/" aria-label="Open estoico demo">Demo <i class="ion-android-open" aria-hidden="true"></i></a></div>
+                </article>
             </div>
-        </div>
 
         <!-- Certificates -->
         <div class="certificates center" hidden>
@@ -821,12 +840,12 @@
                         <i class="skill-card-icon ion-code-working"></i>
                         <h3>Backend</h3>
                         <div class="tech-chips">
-                            <span class="tech-chip">Ruby <span class="years">8yr</span></span>
-                            <span class="tech-chip">Python <span class="years">4yr</span></span>
-                            <span class="tech-chip">Elixir <span class="years">3yr</span></span>
-                            <span class="tech-chip">Rust</span>
-                            <span class="tech-chip">Rails</span>
-                            <span class="tech-chip">Sidekiq</span>
+                            <span class="tech-chip"><i class="devicon-ruby-plain colored" aria-hidden="true"></i>Ruby <span class="years">8yr</span></span>
+                            <span class="tech-chip"><i class="devicon-python-plain colored" aria-hidden="true"></i>Python <span class="years">4yr</span></span>
+                            <span class="tech-chip"><i class="devicon-elixir-plain colored" aria-hidden="true"></i>Elixir <span class="years">3yr</span></span>
+                            <span class="tech-chip"><i class="devicon-rust-plain" aria-hidden="true"></i>Rust</span>
+                            <span class="tech-chip"><i class="devicon-rails-plain colored" aria-hidden="true"></i>Rails</span>
+                            <span class="tech-chip"><i class="ion-gear-b" aria-hidden="true"></i>Sidekiq</span>
                         </div>
                     </div>
                 </div>
@@ -835,10 +854,10 @@
                         <i class="skill-card-icon ion-monitor"></i>
                         <h3>Frontend</h3>
                         <div class="tech-chips">
-                            <span class="tech-chip">TypeScript <span class="years">7yr</span></span>
-                            <span class="tech-chip">Vue.js <span class="years">5yr</span></span>
-                            <span class="tech-chip">React <span class="years">3yr</span></span>
-                            <span class="tech-chip">HTML/CSS</span>
+                            <span class="tech-chip"><i class="devicon-typescript-plain colored" aria-hidden="true"></i>TypeScript <span class="years">7yr</span></span>
+                            <span class="tech-chip"><i class="devicon-vuejs-plain colored" aria-hidden="true"></i>Vue.js <span class="years">5yr</span></span>
+                            <span class="tech-chip"><i class="devicon-react-original colored" aria-hidden="true"></i>React <span class="years">3yr</span></span>
+                            <span class="tech-chip"><i class="devicon-html5-plain colored" aria-hidden="true"></i><i class="devicon-css3-plain colored" aria-hidden="true"></i>HTML/CSS</span>
                         </div>
                     </div>
                 </div>
@@ -847,12 +866,12 @@
                         <i class="skill-card-icon ion-ios-lightbulb"></i>
                         <h3>AI &amp; ML</h3>
                         <div class="tech-chips">
-                            <span class="tech-chip">LangChain</span>
-                            <span class="tech-chip">RAG</span>
-                            <span class="tech-chip">Cursor</span>
-                            <span class="tech-chip">Claude</span>
-                            <span class="tech-chip">Ollama</span>
-                            <span class="tech-chip">MCP</span>
+                            <span class="tech-chip"><i class="ion-link" aria-hidden="true"></i>LangChain</span>
+                            <span class="tech-chip"><i class="ion-ios-search" aria-hidden="true"></i>RAG</span>
+                            <span class="tech-chip"><i class="devicon-cursor-plain" aria-hidden="true"></i>Cursor</span>
+                            <span class="tech-chip"><i class="devicon-claude-plain colored" aria-hidden="true"></i>Claude</span>
+                            <span class="tech-chip"><i class="devicon-ollama-plain" aria-hidden="true"></i>Ollama</span>
+                            <span class="tech-chip"><i class="ion-network" aria-hidden="true"></i>MCP</span>
                         </div>
                     </div>
                 </div>
@@ -861,26 +880,25 @@
                         <i class="skill-card-icon ion-cloud"></i>
                         <h3>DevOps</h3>
                         <div class="tech-chips">
-                            <span class="tech-chip">AWS <span class="years">6yr</span></span>
-                            <span class="tech-chip">Docker</span>
-                            <span class="tech-chip">Datadog</span>
-                            <span class="tech-chip">New Relic</span>
-                            <span class="tech-chip">PostgreSQL</span>
+                            <span class="tech-chip"><i class="devicon-amazonwebservices-original-wordmark colored" aria-hidden="true"></i>AWS <span class="years">6yr</span></span>
+                            <span class="tech-chip"><i class="devicon-docker-plain colored" aria-hidden="true"></i>Docker</span>
+                            <span class="tech-chip"><i class="devicon-datadog-original colored" aria-hidden="true"></i>Datadog</span>
+                            <span class="tech-chip"><i class="devicon-newrelic-plain" aria-hidden="true"></i>New Relic</span>
+                            <span class="tech-chip"><i class="devicon-postgresql-plain colored" aria-hidden="true"></i>PostgreSQL</span>
                         </div>
                     </div>
                 </div>
             </div>
             <!-- End skill cards -->
-            <div class="tools-groups">
-                <div class="tools-group">
-                    <p class="tools-group-title">backend</p>
-                    <div class="tool-row">
+            <!-- Technologies carousel -->
+            <div class="tools-carousel">
+                <div class="tools-carousel-track">
                         <div class="tool-item" aria-label="Ruby">
-                            <i class="devicon-ruby-plain"></i>
+                            <i class="devicon-ruby-plain colored"></i>
                             <span>Ruby</span>
                         </div>
                         <div class="tool-item" aria-label="Python">
-                            <i class="devicon-python-plain"></i>
+                            <i class="devicon-python-plain colored"></i>
                             <span>Python</span>
                         </div>
                         <div class="tool-item" aria-label="Rust">
@@ -888,65 +906,59 @@
                             <span>Rust</span>
                         </div>
                         <div class="tool-item" aria-label="Elixir">
-                            <i class="devicon-elixir-plain"></i>
+                            <i class="devicon-elixir-plain colored"></i>
                             <span>Elixir</span>
                         </div>
                         <div class="tool-item" aria-label="Rails">
-                            <i class="devicon-rails-plain"></i>
+                            <i class="devicon-rails-plain colored"></i>
                             <span>Rails</span>
                         </div>
                         <div class="tool-item" aria-label="PostgreSQL">
-                            <i class="devicon-postgresql-plain"></i>
+                            <i class="devicon-postgresql-plain colored"></i>
                             <span>PostgreSQL</span>
                         </div>
                         <div class="tool-item" aria-label="Redis">
-                            <i class="devicon-redis-plain"></i>
+                            <i class="devicon-redis-plain colored"></i>
                             <span>Redis</span>
                         </div>
-                    </div>
-                </div>
-                <div class="tools-group">
-                    <p class="tools-group-title">frontend</p>
-                    <div class="tool-row">
+                        <div class="tool-item" aria-label="Sidekiq">
+                            <i class="ion-gear-b"></i>
+                            <span>Sidekiq</span>
+                        </div>
                         <div class="tool-item" aria-label="TypeScript">
-                            <i class="devicon-typescript-plain"></i>
+                            <i class="devicon-typescript-plain colored"></i>
                             <span>TypeScript</span>
                         </div>
                         <div class="tool-item" aria-label="JavaScript">
-                            <i class="devicon-javascript-plain"></i>
+                            <i class="devicon-javascript-plain colored"></i>
                             <span>JavaScript</span>
                         </div>
                         <div class="tool-item" aria-label="Vue.js">
-                            <i class="devicon-vuejs-plain"></i>
+                            <i class="devicon-vuejs-plain colored"></i>
                             <span>Vue.js</span>
                         </div>
                         <div class="tool-item" aria-label="React">
-                            <i class="devicon-react-original"></i>
+                            <i class="devicon-react-original colored"></i>
                             <span>React</span>
                         </div>
                         <div class="tool-item" aria-label="HTML">
-                            <i class="devicon-html5-plain"></i>
+                            <i class="devicon-html5-plain colored"></i>
                             <span>HTML</span>
                         </div>
                         <div class="tool-item" aria-label="CSS">
-                            <i class="devicon-css3-plain"></i>
+                            <i class="devicon-css3-plain colored"></i>
                             <span>CSS</span>
                         </div>
-                    </div>
-                </div>
-                <div class="tools-group">
-                    <p class="tools-group-title">cloud</p>
-                    <div class="tool-row">
                         <div class="tool-item" aria-label="AWS">
-                            <i class="devicon-amazonwebservices-plain-wordmark"></i>
+                            <i class="devicon-amazonwebservices-plain-wordmark colored"></i>
                             <span>AWS</span>
                         </div>
                         <div class="tool-item" aria-label="Docker">
-                            <i class="devicon-docker-plain"></i>
+                            <i class="devicon-docker-plain colored"></i>
                             <span>Docker</span>
                         </div>
                         <div class="tool-item" aria-label="Terraform">
-                            <i class="devicon-terraform-plain"></i>
+                            <i class="devicon-terraform-plain colored"></i>
                             <span>Terraform</span>
                         </div>
                         <div class="tool-item" aria-label="GitHub">
@@ -958,16 +970,11 @@
                             <span>New Relic</span>
                         </div>
                         <div class="tool-item" aria-label="Datadog">
-                            <i class="devicon-datadog-original"></i>
+                            <i class="devicon-datadog-original colored"></i>
                             <span>Datadog</span>
                         </div>
-                    </div>
-                </div>
-                <div class="tools-group">
-                    <p class="tools-group-title">AI</p>
-                    <div class="tool-row">
                         <div class="tool-item" aria-label="Claude">
-                            <i class="devicon-claude-plain"></i>
+                            <i class="devicon-claude-plain colored"></i>
                             <span>Claude</span>
                         </div>
                         <div class="tool-item" aria-label="Cursor">
@@ -978,7 +985,114 @@
                             <i class="devicon-ollama-plain"></i>
                             <span>Ollama</span>
                         </div>
-                    </div>
+                        <div class="tool-item" aria-label="LangChain">
+                            <i class="ion-link"></i>
+                            <span>LangChain</span>
+                        </div>
+                        <div class="tool-item" aria-label="MCP">
+                            <i class="ion-network"></i>
+                            <span>MCP</span>
+                        </div>
+                        <div class="tool-item" aria-label="Ruby" aria-hidden="true">
+                            <i class="devicon-ruby-plain colored"></i>
+                            <span>Ruby</span>
+                        </div>
+                        <div class="tool-item" aria-label="Python" aria-hidden="true">
+                            <i class="devicon-python-plain colored"></i>
+                            <span>Python</span>
+                        </div>
+                        <div class="tool-item" aria-label="Rust" aria-hidden="true">
+                            <i class="devicon-rust-plain"></i>
+                            <span>Rust</span>
+                        </div>
+                        <div class="tool-item" aria-label="Elixir" aria-hidden="true">
+                            <i class="devicon-elixir-plain colored"></i>
+                            <span>Elixir</span>
+                        </div>
+                        <div class="tool-item" aria-label="Rails" aria-hidden="true">
+                            <i class="devicon-rails-plain colored"></i>
+                            <span>Rails</span>
+                        </div>
+                        <div class="tool-item" aria-label="PostgreSQL" aria-hidden="true">
+                            <i class="devicon-postgresql-plain colored"></i>
+                            <span>PostgreSQL</span>
+                        </div>
+                        <div class="tool-item" aria-label="Redis" aria-hidden="true">
+                            <i class="devicon-redis-plain colored"></i>
+                            <span>Redis</span>
+                        </div>
+                        <div class="tool-item" aria-label="Sidekiq" aria-hidden="true">
+                            <i class="ion-gear-b"></i>
+                            <span>Sidekiq</span>
+                        </div>
+                        <div class="tool-item" aria-label="TypeScript" aria-hidden="true">
+                            <i class="devicon-typescript-plain colored"></i>
+                            <span>TypeScript</span>
+                        </div>
+                        <div class="tool-item" aria-label="JavaScript" aria-hidden="true">
+                            <i class="devicon-javascript-plain colored"></i>
+                            <span>JavaScript</span>
+                        </div>
+                        <div class="tool-item" aria-label="Vue.js" aria-hidden="true">
+                            <i class="devicon-vuejs-plain colored"></i>
+                            <span>Vue.js</span>
+                        </div>
+                        <div class="tool-item" aria-label="React" aria-hidden="true">
+                            <i class="devicon-react-original colored"></i>
+                            <span>React</span>
+                        </div>
+                        <div class="tool-item" aria-label="HTML" aria-hidden="true">
+                            <i class="devicon-html5-plain colored"></i>
+                            <span>HTML</span>
+                        </div>
+                        <div class="tool-item" aria-label="CSS" aria-hidden="true">
+                            <i class="devicon-css3-plain colored"></i>
+                            <span>CSS</span>
+                        </div>
+                        <div class="tool-item" aria-label="AWS" aria-hidden="true">
+                            <i class="devicon-amazonwebservices-plain-wordmark colored"></i>
+                            <span>AWS</span>
+                        </div>
+                        <div class="tool-item" aria-label="Docker" aria-hidden="true">
+                            <i class="devicon-docker-plain colored"></i>
+                            <span>Docker</span>
+                        </div>
+                        <div class="tool-item" aria-label="Terraform" aria-hidden="true">
+                            <i class="devicon-terraform-plain colored"></i>
+                            <span>Terraform</span>
+                        </div>
+                        <div class="tool-item" aria-label="GitHub" aria-hidden="true">
+                            <i class="devicon-github-original"></i>
+                            <span>GitHub</span>
+                        </div>
+                        <div class="tool-item" aria-label="New Relic" aria-hidden="true">
+                            <i class="devicon-newrelic-plain"></i>
+                            <span>New Relic</span>
+                        </div>
+                        <div class="tool-item" aria-label="Datadog" aria-hidden="true">
+                            <i class="devicon-datadog-original colored"></i>
+                            <span>Datadog</span>
+                        </div>
+                        <div class="tool-item" aria-label="Claude" aria-hidden="true">
+                            <i class="devicon-claude-plain colored"></i>
+                            <span>Claude</span>
+                        </div>
+                        <div class="tool-item" aria-label="Cursor" aria-hidden="true">
+                            <i class="devicon-cursor-plain"></i>
+                            <span>Cursor</span>
+                        </div>
+                        <div class="tool-item" aria-label="Ollama" aria-hidden="true">
+                            <i class="devicon-ollama-plain"></i>
+                            <span>Ollama</span>
+                        </div>
+                        <div class="tool-item" aria-label="LangChain" aria-hidden="true">
+                            <i class="ion-link"></i>
+                            <span>LangChain</span>
+                        </div>
+                        <div class="tool-item" aria-label="MCP" aria-hidden="true">
+                            <i class="ion-network"></i>
+                            <span>MCP</span>
+                        </div>
                 </div>
             </div>
             <hr>
@@ -1098,6 +1212,7 @@
                         <a target="_blank" href="https://github.com/ftuyama" class="icon gh ion-social-github" aria-label="Github"></a>
                         <a target="_blank" href="https://www.linkedin.com/in/felipe-tuyama" class="icon li ion-social-linkedin" aria-label="LinkedIn"></a>
                         <a target="_blank" href="https://stackoverflow.com/users/6275081/felipe-tuyama" class="icon so ion-stackoverflow" aria-label="Stack Overflow"></a>
+                        <a target="_blank" href="https://medium.com/@ftuyama" class="icon medium" aria-label="Medium"></a>
                     </div>
                 </div>
 
