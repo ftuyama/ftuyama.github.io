@@ -1699,23 +1699,24 @@ a.selected-item:before, .side-menu a:hover:before {
 	left: calc(50% - 24px);
 	transform: translateY(70px);
 }
-.ion-stackoverflow {
-	content: url(/public/fonts/stackoverflow.svg);
-	padding: 10px;
+/* Ionicons ships no Stack Overflow glyph, so the SVG is painted on both pseudo
+   layers; otherwise the slide-in copy has nothing to swap with. */
+.icon-wrapper .icon.so.ion-stackoverflow {
+	content: none;
+	padding: 0;
 }
-.ion-stackoverflow:after {
-	position: absolute;
+.icon-wrapper .icon.so:before,
+.icon-wrapper .icon.so:after {
+	content: '';
 	display: inline-block;
-	font-family: "Ionicons";
-	left: calc(50% - 24px);
-	transform: translateY(70px);
+	height: 48px;
+	background: url(/public/fonts/stackoverflow.svg) no-repeat center / 28px 28px;
 }
 .icon-wrapper .icon.fb:after { content: "\f231"; }
 .icon-wrapper .icon.kofi:after { content: "\f272"; }
 .icon-wrapper .icon.gh:after { content: "\f233"; }
 .icon-wrapper .icon.gp:after { content: "\f235"; }
 .icon-wrapper .icon.li:after { content: "\f239"; }
-.icon-wrapper .icon.so:after { content: url(/public/fonts/stackoverflow.svg); }
 .icon-wrapper .icon.yt:after { content: "\f24c"; }
 .icon-wrapper .icon.pin:after { content: "\f2b1"; }
 .icon-wrapper .icon.fb:hover { background: #3b5998; color: #fff; }
@@ -1771,6 +1772,7 @@ a.selected-item:before, .side-menu a:hover:before {
 	.footer .links .icon-wrapper .icon:before,
 	.footer .links .icon-wrapper .icon:after {
 		width: 44px;
+		height: 44px;
 		line-height: 44px;
 	}
 	.footer .links .icon-wrapper .icon:after { left: calc(50% - 22px); }
