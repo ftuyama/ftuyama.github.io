@@ -309,6 +309,11 @@ function initSkills(): void {
         setTimeout(() => toolsCarousel.classList.add('visible'), 260);
       }
 
+      const aiTooling = skillsSection.querySelector<HTMLElement>('.ai-tooling-section');
+      if (aiTooling) {
+        setTimeout(() => aiTooling.classList.add('visible'), 380);
+      }
+
       skillsSection.querySelectorAll<HTMLElement>('.lang-row').forEach((row, i) => {
         const level = parseInt(row.dataset.level ?? '0', 10);
         setTimeout(() => {
