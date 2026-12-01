@@ -858,8 +858,12 @@ a.selected-item:before, .side-menu a:hover:before {
 }
 
 /* Technologies carousel */
-.tools-carousel {
+.tools-carousel-title {
 	margin-top: 40px;
+	margin-bottom: 0;
+}
+.tools-carousel {
+	margin-top: 20px;
 	position: relative;
 	overflow: hidden;
 	mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
