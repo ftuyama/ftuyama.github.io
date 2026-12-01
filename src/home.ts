@@ -82,6 +82,15 @@ function initDynamicText(): void {
   document.querySelectorAll('.year').forEach((el) => {
     el.textContent = String(year);
   });
+
+  // Tech chips declare when they were first used; the year count is derived so
+  // it never goes stale. data-paused subtracts months spent not using it.
+  document.querySelectorAll<HTMLElement>('.years[data-since]').forEach((el) => {
+    const since = new Date(`${el.dataset.since}-01T00:00:00Z`).getTime();
+    const elapsed = (Date.now() - since) / (365.25 * 86400 * 1000);
+    const paused = Number(el.dataset.paused ?? 0);
+    el.textContent = `${Math.max(0, Math.trunc(elapsed - paused))}yr`;
+  });
 }
 
 // Replaces WOW.js — triggers animate.css classes on scroll via IntersectionObserver
