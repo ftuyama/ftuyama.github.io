@@ -71,15 +71,20 @@ describe('Page', () => {
           $(el).find('h3').text() === project,
         );
         assert.equal(1, card.length, `Missing ${project} project card`);
+        const repo = `https://github.com/ftuyama/${project}`;
+        const links = card.find('.project-links a').map((_j, a) => $(a).attr('href')).get();
+        assert.ok(links.includes(repo), `${project} should link to its repository`);
+        const live = links.find((href) => href !== repo);
         assert.equal(
-          `https://github.com/ftuyama/${project}`,
-          card.find('a').first().attr('href'),
+          live || repo,
+          card.find('.project-card-title').attr('href'),
+          `${project} card should open its live page when it has one`,
         );
       });
     });
 
     it('should only show demos for projects with a homepage', () => {
-      assert.equal(8, $('.project-links a').filter((_i, el) => $(el).text().includes('Demo')).length);
+      assert.equal(8, $('.project-links a').filter((_i, el) => $(el).text().includes('Live demo')).length);
     });
 
     it('should keep certificates hidden', () => {

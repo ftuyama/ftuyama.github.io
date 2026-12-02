@@ -46,11 +46,6 @@
     <!-- Favicons -->
     <link rel="shortcut icon" href="/public/favico/ruby.ico">
     <link rel="apple-touch-icon" href="/public/favico/ruby.ico">
-    <!-- Ionicon fonts css file -->
-    <link rel="preload" as="style" href="/public/css/ionicons.min.css" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript>
-        <link rel="stylesheet" href="/public/css/ionicons.min.css">
-    </noscript>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
 
     <!-- Structured data -->
@@ -253,17 +248,42 @@
 </head>
 
 <body>
-    <!-- Start Loading page -->
-    <div class="loading loaded">
-        <div class="loading-wrapper">
-            <div class="rec r1"></div>
-            <div class="rec r2"></div>
-            <div class="rec r3"></div>
-            <div class="rec r4"></div>
-            <div class="rec r5"></div>
-        </div>
-    </div>
-    <!-- End Loading page -->
+    <!-- Inline icon sprite: one vocabulary, 1.5px stroke, currentColor -->
+    <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .5C5.37.5 0 5.87 0 12.5c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.34-5.47-5.96 0-1.32.47-2.39 1.24-3.23-.12-.3-.54-1.52.12-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.23 0 4.63-2.8 5.65-5.48 5.95.43.37.81 1.1.81 2.22v3.29c0 .32.21.7.82.58A12 12 0 0 0 24 12.5C24 5.87 18.63.5 12 .5z"/></symbol>
+        <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM2.4 9.9h5.16V21H2.4zM9.6 9.9h4.94v1.52h.07c.69-1.24 2.37-2.05 4.06-2.05 4.34 0 5.14 2.68 5.14 6.16V21h-5.15v-4.63c0-1.1-.02-2.52-1.6-2.52-1.6 0-1.85 1.2-1.85 2.44V21H9.6z"/></symbol>
+        <symbol id="i-stackoverflow" viewBox="0 0 24 24"><path d="M18.986 21.865v-6.404h2.134V24H1.844v-8.539h2.13v6.404h15.012zM6.111 19.731H16.85v-2.137H6.111v2.137zm.259-4.852l10.48 2.189.451-2.07-10.478-2.189-.453 2.07zm1.359-5.056l9.705 4.53.903-1.95-9.706-4.53-.902 1.936v.014zm2.715-4.785l8.217 6.855 1.359-1.62-8.216-6.855-1.36 1.62zM15.751 0l-1.746 1.294 6.405 8.604 1.746-1.294L15.749 0h.002z"/></symbol>
+        <symbol id="i-medium" viewBox="2.93 4.25 17.2 15.66"><path d="M4.408 5.583h4.165l3.588 8.435 3.59-8.435h3.864v.146l-.019.004c-.705.16-1.063.397-1.063 1.254h-.003l.003 10.274c.06.676.424.885 1.063 1.03l.02.004v.145h-4.923v-.145l.019-.005c.639-.144.994-.353 1.054-1.03V7.267l-4.745 11.15h-.261L6.15 7.569v9.445c0 .857.358 1.094 1.063 1.253l.02.004v.147H4.405v-.147l.019-.004c.705-.16 1.065-.397 1.065-1.253V6.987c0-.857-.358-1.094-1.064-1.254l-.018-.004z"/></symbol>
+        <symbol id="i-youtube" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M23 12s0-3.3-.42-4.9a2.6 2.6 0 0 0-1.83-1.84C19.16 4.84 12 4.84 12 4.84s-7.16 0-8.75.42A2.6 2.6 0 0 0 1.42 7.1C1 8.7 1 12 1 12s0 3.3.42 4.9a2.6 2.6 0 0 0 1.83 1.84c1.59.42 8.75.42 8.75.42s7.16 0 8.75-.42a2.6 2.6 0 0 0 1.83-1.84C23 15.3 23 12 23 12zM9.75 15.02V8.98L15.5 12z"/></symbol>
+        <symbol id="i-kofi" viewBox="0 0 24 24"><path d="M7.5 9h9v5.5a4 4 0 0 1-4 4h-1a4 4 0 0 1-4-4z"/><path d="M16.5 10.5H18a2.5 2.5 0 0 1 0 5h-1.5"/><path d="M9.5 4.5c0 1-1 1-1 2M13 4.5c0 1-1 1-1 2"/></symbol>
+        <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></symbol>
+        <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+        <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
+        <symbol id="i-branch" viewBox="0 0 24 24"><circle cx="7" cy="5" r="2"/><circle cx="7" cy="19" r="2"/><circle cx="17" cy="8" r="2"/><path d="M7 7v10M17 10v1a3 3 0 0 1-3 3H7"/></symbol>
+        <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="5.5" y="4.5" width="13" height="16" rx="2"/><path d="M9 4.5h6M9 10h6M9 14h4"/></symbol>
+        <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3s5 4.5 5 9a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-2.5 1-5 1-7.5z"/></symbol>
+        <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 6 12 6s9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="3"/></symbol>
+        <symbol id="i-bug" viewBox="0 0 24 24"><circle cx="12" cy="13" r="4"/><path d="M12 9V5M8.8 10.5 5.5 8M15.2 10.5 18.5 8M8 13H3.5M16 13h4.5M8.8 15.9 5.5 18.5M15.2 15.9l3.3 2.6"/></symbol>
+        <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V12M9.5 20V6M15 20v-5M20.5 20V9"/></symbol>
+        <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-6 4z"/></symbol>
+        <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+        <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20 4c-9 0-16 3.5-16 10.5A5.5 5.5 0 0 0 9.5 20C16.5 20 20 13 20 4z"/><path d="M4 21 14 11"/></symbol>
+        <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M9 21h6M12 17v4"/></symbol>
+        <symbol id="i-code" viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></symbol>
+        <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.2 1.1 2v.2h5v-.2c0-.8.4-1.5 1.1-2A6 6 0 0 0 12 3z"/><path d="M9.5 19h5M10.5 21.5h3"/></symbol>
+        <symbol id="i-frame" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M3.5 9h17M9 3.5v17"/></symbol>
+        <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18.5a4.2 4.2 0 0 1 .5-8.3 5.6 5.6 0 0 1 10.6 1.4 3.6 3.6 0 0 1-.6 6.9z"/></symbol>
+        <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2.5 8.5 12 4l9.5 4.5L12 13z"/><path d="M6 11v3.8c0 1.6 2.7 2.9 6 2.9s6-1.3 6-2.9V11"/></symbol>
+        <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.2 20a5.8 5.8 0 0 1 11.6 0"/><path d="M16 5.4a3.2 3.2 0 0 1 0 5.2M17.4 20a6 6 0 0 0-1.7-3.9"/></symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.2V12l3.2 2"/></symbol>
+        <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17.5 8.5 12l3.5 3.5L21 6.5"/><path d="M15 6.5h6v6"/></symbol>
+        <symbol id="i-nodes" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="12" cy="18" r="2.2"/><path d="M8.2 6h7.6M7.2 8.1l3.6 7.8M16.8 8.1l-3.6 7.8"/></symbol>
+        <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9 5.5 15.5 12 9 18.5"/></symbol>
+        <symbol id="i-langchain" viewBox="0 0 24 24"><path fill="#7FC8FF" stroke="none" d="M13.796 0a6.93 6.93 0 0 0-4.91 2.019L5.451 5.455l3.273 3.27 3.432-3.432a2.284 2.284 0 0 1 3.277 0 2.28 2.28 0 0 1 0 3.275L12 12.001l3.273 3.273 3.433-3.435c2.692-2.692 2.692-7.127 0-9.82A6.92 6.92 0 0 0 13.796 0m-5.07 8.728-3.433 3.434c-2.692 2.693-2.692 7.126 0 9.819A6.92 6.92 0 0 0 10.203 24a6.93 6.93 0 0 0 4.911-2.02l3.432-3.432-3.271-3.272-3.433 3.433a2.284 2.284 0 0 1-3.277 0 2.28 2.28 0 0 1 0-3.276L12 12z"/></symbol>
+        <symbol id="i-newrelic" viewBox="0 0 24 24"><path fill="#1CE783" stroke="none" d="M8.0015 14.3091v7.384L12.0008 24V12.0008L1.6078 5.9996v4.6167ZM12.0008 0 2.8232 5.2976 6.8209 7.606l5.1799-2.9893 6.3936 3.6913v7.384l-5.1783 2.9908v4.6167l9.176-5.2991V5.9996Z"/></symbol>
+        <symbol id="i-opencode" viewBox="6 4.5 12 15"><path fill="#fff" fill-rule="evenodd" stroke="none" d="M18 19.5H6V4.5H18V19.5ZM15 7.5H9V16.5H15V7.5Z"/><path fill="#5A5858" stroke="none" d="M15 10.5V16.5H9V10.5Z"/></symbol>
+        <symbol id="i-sidekiq" viewBox="0 0 24 24"><path fill="#B1003E" stroke="none" d="M9.639 23.767C4.145 22.67 0 17.815 0 12 0 5.377 5.377 0 12 0c4.47 0 8.373 2.449 10.437 6.078-.159.124-.425.289-.625.467-.183.162-.566.362-1.149.598-.366-.328-.607-.465-.722-.411-.174.081-1.435.742-2.023.919s-2.621 1.601-3.156 1.734c-.534.132-.984.284-1.218.461-.234.176-.526.105-.857.14-.167.018-.435.303-.924.434-.062.06-.114.163-.156.308-.328.957-.564 1.586-.711 1.887-.146.3-.407.711-.784 1.232.312.356.467.6.467.733 0 .2-.034 1.332-.143 1.863-.072.353-.145 2.126-.22 5.317 0 .554-.055.896-.166 1.028-.167.197-.361.727-.361.871 0 .026-.019.064-.05.108M22.747 6.659C23.549 8.268 24 10.082 24 12c0 6.623-5.377 12-12 12-.53 0-1.052-.034-1.564-.101.26-.328.445-.295.597-.434.151-.139.425-.514.288-.677-.092-.109-.137-.347-.137-.713.207-.122.365-.184.472-.184.161 0 .03-.574.239-1.178.14-.402.471-2.497.996-6.286.321-.946.539-1.465.653-1.556s.568-.477 1.363-1.156c1.262-.781 1.966-1.235 2.111-1.361.219-.19 2.354-.798 2.646-1.185.195-.258.608-.556 1.241-.895v-.241c.398-.137.66-.205.783-.205.186 0 .435.113.567-.177.133-.291.046-.615.231-.767.075-.061.169-.141.261-.225M9.253 13.361c-.02.045-.029.074-.026.081-.047.233-.019.481 0 .615.104.721-.598.905-.598.905l.37.319c.744-.136.744-1.083.744-1.083-.035-.131-.07-.56-.052-.678.002.001.436-.513.81-1.309.192-.409.374-.921.498-1.258.12-.326.143-.536.125-.595 0 .02-.219-.072-.428-.129 0-.004.001-.007.001-.011l-.376-.345c.899-.346 1.41-.487 1.534-.423.124.064.174.152.15.265-.024.114-.121.271-.29.472-.17.201-.42.534-.75.999-.33.464-.552.833-.666 1.106-.114.274-.19.625-.228 1.054-.038.429-.024.757.042.985.07.24.086.4.049.482-.038.081-.129.145-.272.19-.143.046-.354.053-.633.021z"/></symbol>
+    </svg>
 
     <!-- Start Header Section -->
     <div class="header" id="header">
@@ -364,7 +384,7 @@
                     <h2 class="h2">About me</h2>
                     <div class="heading-line"></div>
                     <p class="introduce">talented Senior Software Engineer</p>
-                    <p class="intro">I am a <span class="age">26</span> years old remote senior software engineer
+                    <p class="intro">I am a remote senior software engineer
                         specialist in web development using Ruby
                         on Rails, Vue.js and Typescript, with <span class="exp">10</span>+ years of
                         experience.
@@ -391,9 +411,9 @@
                         <div class="center">
                             <!-- Social links -->
                             <div class="icon-wrapper reduced center">
-                                <a target="_blank" href="https://github.com/ftuyama" class="icon gh ion-social-github"></a>
-                                <a target="_blank" href="https://www.linkedin.com/in/felipe-tuyama" class="icon li ion-social-linkedin"></a>
-                                <a target="_blank" href="https://stackoverflow.com/users/6275081/felipe-tuyama" class="icon so ion-stackoverflow"></a>
+                                <a target="_blank" href="https://github.com/ftuyama" class="icon gh" aria-label="GitHub"><svg class="icon-glyph icon-glyph--brand"><use href="#i-github"/></svg></a>
+                                <a target="_blank" href="https://www.linkedin.com/in/felipe-tuyama" class="icon li" aria-label="LinkedIn"><svg class="icon-glyph icon-glyph--brand"><use href="#i-linkedin"/></svg></a>
+                                <a target="_blank" href="https://stackoverflow.com/users/6275081/felipe-tuyama" class="icon so" aria-label="Stack Overflow"><svg class="icon-glyph icon-glyph--brand"><use href="#i-stackoverflow"/></svg></a>
                             </div>
                         </div>
                     </div>
@@ -402,19 +422,19 @@
                     <!-- Start Accordion -->
                     <div class="accordion">
                         <div class="acc-item">
-                            <div class="acc-title"><i class="ion-android-navigate"></i> Who am i?</div>
+                            <div class="acc-title"><svg class="acc-chevron icon-glyph" aria-hidden="true"><use href="#i-chevron"/></svg> Who am i?</div>
                             <div class="acc-content">I'm a software engineer interested in learning new technologies and facing new challenges. Since my first C coding class at university, I'm fascinated by software.</div>
                         </div>
                         <div class="acc-item">
-                            <div class="acc-title"><i class="ion-android-navigate"></i> What I'm really good at?</div>
+                            <div class="acc-title"><svg class="acc-chevron icon-glyph" aria-hidden="true"><use href="#i-chevron"/></svg> What I'm really good at?</div>
                             <div class="acc-content">Efficiently formulate solutions using logical approach to the problems. I'm a fast learner and thinker, using my knowledge to design the best strategy ever.</div>
                         </div>
                         <div class="acc-item">
-                            <div class="acc-title"><i class="ion-android-navigate"></i> How can you contact me?</div>
+                            <div class="acc-title"><svg class="acc-chevron icon-glyph" aria-hidden="true"><use href="#i-chevron"/></svg> How can you contact me?</div>
                             <div class="acc-content">Simply send me an email or call me on LinkedIn. I'd be pleased to discuss some interesting idea or project proposal.</div>
                         </div>
                         <div class="acc-item">
-                            <div class="acc-title active"><i class="ion-android-navigate"></i> Some public appearances</div>
+                            <div class="acc-title active"><svg class="acc-chevron icon-glyph" aria-hidden="true"><use href="#i-chevron"/></svg> Some public appearances</div>
                             <div class="acc-content">
                             <ul>
                                 <li><a target="_blank" href="https://www.mtu.ie/" class="blue-link">Featured in MTU</a> - university where I completed my MSc</li>
@@ -431,47 +451,48 @@
     </div>
     <!-- End About Me Section -->
 
-    <!-- Start Fun Facts Section -->
+    <!-- Start Impact Section -->
     <div class="fun-facts center" id="facts">
         <div class="pattern"></div>
+        <div class="overlay"></div>
         <div class="container">
             <div class="row">
-                <!-- Fact No. 1 -->
+                <!-- Metric No. 1 -->
                 <div class="col-lg-3 col-md-6">
                     <div class="fact">
-                        <i class="ion-code-working"></i>
-                        <p id="number_1" class="fact-number">0</p>
-                        <span>lines of code</span>
+                        <svg class="fact-icon icon-glyph" aria-hidden="true"><use href="#i-trend"/></svg>
+                        <p class="fact-number">€137k</p>
+                        <span>monthly loss avoided</span>
                     </div>
                 </div>
-                <!-- Fact No. 2 -->
+                <!-- Metric No. 2 -->
                 <div class="col-lg-3 col-md-6">
                     <div class="fact">
-                        <i class="ion-fork-repo"></i>
-                        <p id="number_2" class="fact-number">0</p>
-                        <span>projects done</span>
+                        <svg class="fact-icon icon-glyph" aria-hidden="true"><use href="#i-users"/></svg>
+                        <p class="fact-number">600k</p>
+                        <span>customers reached daily</span>
                     </div>
                 </div>
-                <!-- Fact No. 3 -->
+                <!-- Metric No. 3 -->
                 <div class="col-lg-3 col-md-6">
                     <div class="fact">
-                        <i class="ion-coffee"></i>
-                        <p id="number_3" class="fact-number">0</p>
-                        <span>cups of coffee</span>
+                        <svg class="fact-icon icon-glyph" aria-hidden="true"><use href="#i-nodes"/></svg>
+                        <p class="fact-number">5</p>
+                        <span>carrier integrations led</span>
                     </div>
                 </div>
-                <!-- Fact No. 4 -->
+                <!-- Metric No. 4 -->
                 <div class="col-lg-3 col-md-6">
                     <div class="fact">
-                        <i class="ion-happy"></i>
-                        <p id="number_4" class="fact-number">0</p>
-                        <span>satisfied customers</span>
+                        <svg class="fact-icon icon-glyph" aria-hidden="true"><use href="#i-clock"/></svg>
+                        <p class="fact-number"><span class="exp">10</span>+</p>
+                        <span>years shipping software</span>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-    <!-- End Fun Facts Section -->
+    <!-- End Impact Section -->
 
     <!-- Start Experience Section -->
     <div class="experiences center" id="experiences">
@@ -488,7 +509,7 @@
                 <div class="timeline-block clearfix wow fadeInRight" data-wow-duration="0.25s" data-wow-offset="200">
                     <a target="_blank" href="public/maximus.pdf#page=7">
                         <div class="brand big icon">
-                            <i class="ion-university"></i>
+                            <svg class="icon-glyph" aria-hidden="true"><use href="#i-cap"/></svg>
                         </div>
                         <div class="content right round-corners">
                             <h3 class="link-effect">Maximus</h3>
@@ -751,76 +772,94 @@
             </div>
             <div class="project-grid">
                 <article class="project-card project-card--git-light">
-                    <div class="project-cover" aria-hidden="true"><i class="ion-merge"></i><span>git-light</span></div>
-                    <div class="project-card-header"><h3><a class="project-card-title" target="_blank" rel="noopener noreferrer" href="https://github.com/ftuyama/git-light">git-light</a></h3><span class="project-language">TypeScript</span></div>
+                    <div class="project-cover" aria-hidden="true"><svg class="icon-glyph" aria-hidden="true"><use href="#i-branch"/></svg><span>git-light</span></div>
+                    <div class="project-card-header"><h3><a class="project-card-title" target="_blank" rel="noopener noreferrer" href="https://ftuyama.github.io/git-light/">git-light</a></h3><span class="project-language">TypeScript</span></div>
                     <p>Free, open-source desktop Git client with a commit graph, branch sidebar, and interactive rebase, built with Tauri 2, Vue 3, TypeScript, and Rust.</p>
                     <ul class="project-topics" aria-label="Technologies"><li>Tauri</li><li>Vue 3</li><li>Git</li></ul>
-                    <div class="project-stats" aria-label="20 GitHub stars"><i class="ion-star" aria-hidden="true"></i> 20</div>
-                    <div class="project-links"><a target="_blank" rel="noopener noreferrer" href="https://github.com/ftuyama/git-light" aria-label="View git-light on GitHub">GitHub <i class="ion-social-github" aria-hidden="true"></i></a><a target="_blank" rel="noopener noreferrer" href="https://ftuyama.github.io/git-light/" aria-label="Open git-light demo">Demo <i class="ion-android-open" aria-hidden="true"></i></a></div>
+                    <div class="project-footer">
+                        <div class="project-stats" aria-label="20 GitHub stars"><svg class="icon-glyph icon-glyph--xs icon-glyph--solid" aria-hidden="true"><use href="#i-star"/></svg> 20</div>
+                        <div class="project-links"><a target="_blank" rel="noopener noreferrer" href="https://github.com/ftuyama/git-light" aria-label="View git-light on GitHub">GitHub <svg class="icon-glyph icon-glyph--xs icon-glyph--brand" aria-hidden="true"><use href="#i-github"/></svg></a><a target="_blank" rel="noopener noreferrer" href="https://ftuyama.github.io/git-light/" aria-label="Open the git-light live demo">Live demo <svg class="icon-glyph icon-glyph--xs" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></div>
+                    </div>
                 </article>
                 <article class="project-card project-card--ctc">
-                    <div class="project-cover" aria-hidden="true"><i class="ion-clipboard"></i><span>interviews</span></div>
-                    <div class="project-card-header"><h3><a class="project-card-title" target="_blank" rel="noopener noreferrer" href="https://github.com/ftuyama/cracking-the-tech-interview">cracking-the-tech-interview</a></h3><span class="project-language">Ruby</span></div>
+                    <div class="project-cover" aria-hidden="true"><svg class="icon-glyph" aria-hidden="true"><use href="#i-clipboard"/></svg><span>interviews</span></div>
+                    <div class="project-card-header"><h3><a class="project-card-title" target="_blank" rel="noopener noreferrer" href="https://ftuyama.github.io/cracking-the-tech-interview/">cracking-the-tech-interview</a></h3><span class="project-language">Ruby</span></div>
                     <p>Live study library of technical interview questions and answers across languages, architecture, and soft skills.</p>
                     <ul class="project-topics" aria-label="Topics"><li>Interviews</li><li>Study guide</li><li>Jekyll</li></ul>
-                    <div class="project-stats" aria-label="6 GitHub stars"><i class="ion-star" aria-hidden="true"></i> 6</div>
-                    <div class="project-links"><a target="_blank" rel="noopener noreferrer" href="https://github.com/ftuyama/cracking-the-tech-interview" aria-label="View cracking-the-tech-interview on GitHub">GitHub <i class="ion-social-github" aria-hidden="true"></i></a><a target="_blank" rel="noopener noreferrer" href="https://ftuyama.github.io/cracking-the-tech-interview/" aria-label="Open cracking-the-tech-interview demo">Demo <i class="ion-android-open" aria-hidden="true"></i></a></div>
+                    <div class="project-footer">
+                        <div class="project-stats" aria-label="6 GitHub stars"><svg class="icon-glyph icon-glyph--xs icon-glyph--solid" aria-hidden="true"><use href="#i-star"/></svg> 6</div>
+                        <div class="project-links"><a target="_blank" rel="noopener noreferrer" href="https://github.com/ftuyama/cracking-the-tech-interview" aria-label="View cracking-the-tech-interview on GitHub">GitHub <svg class="icon-glyph icon-glyph--xs icon-glyph--brand" aria-hidden="true"><use href="#i-github"/></svg></a><a target="_blank" rel="noopener noreferrer" href="https://ftuyama.github.io/cracking-the-tech-interview/" aria-label="Open the cracking-the-tech-interview live demo">Live demo <svg class="icon-glyph icon-glyph--xs" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></div>
+                    </div>
                 </article>
                 <article class="project-card project-card--arcania">
-                    <div class="project-cover" aria-hidden="true"><i class="ion-flame"></i><span>arcania</span></div>
-                    <div class="project-card-header"><h3><a class="project-card-title" target="_blank" rel="noopener noreferrer" href="https://github.com/ftuyama/arcania">arcania</a></h3><span class="project-language">GDScript</span></div>
+                    <div class="project-cover" aria-hidden="true"><svg class="icon-glyph" aria-hidden="true"><use href="#i-flame"/></svg><span>arcania</span></div>
+                    <div class="project-card-header"><h3><a class="project-card-title" target="_blank" rel="noopener noreferrer" href="https://lelouchiee.itch.io/arcania">arcania</a></h3><span class="project-language">GDScript</span></div>
                     <p>Dark fantasy 2D Metroidvania in Godot 4 with dual-purpose magic and an interconnected world.</p>
                     <ul class="project-topics" aria-label="Technologies"><li>Godot 4</li><li>Metroidvania</li><li>GDScript</li></ul>
-                    <div class="project-stats" aria-label="3 GitHub stars"><i class="ion-star" aria-hidden="true"></i> 3</div>
-                    <div class="project-links"><a target="_blank" rel="noopener noreferrer" href="https://github.com/ftuyama/arcania" aria-label="View arcania on GitHub">GitHub <i class="ion-social-github" aria-hidden="true"></i></a><a target="_blank" rel="noopener noreferrer" href="https://lelouchiee.itch.io/arcania" aria-label="Open arcania demo">Demo <i class="ion-android-open" aria-hidden="true"></i></a></div>
+                    <div class="project-footer">
+                        <div class="project-stats" aria-label="3 GitHub stars"><svg class="icon-glyph icon-glyph--xs icon-glyph--solid" aria-hidden="true"><use href="#i-star"/></svg> 3</div>
+                        <div class="project-links"><a target="_blank" rel="noopener noreferrer" href="https://github.com/ftuyama/arcania" aria-label="View arcania on GitHub">GitHub <svg class="icon-glyph icon-glyph--xs icon-glyph--brand" aria-hidden="true"><use href="#i-github"/></svg></a><a target="_blank" rel="noopener noreferrer" href="https://lelouchiee.itch.io/arcania" aria-label="Open the arcania live demo">Live demo <svg class="icon-glyph icon-glyph--xs" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></div>
+                    </div>
                 </article>
                 <article class="project-card project-card--scroll">
-                    <div class="project-cover" aria-hidden="true"><i class="ion-eye"></i><span>hands-free</span></div>
+                    <div class="project-cover" aria-hidden="true"><svg class="icon-glyph" aria-hidden="true"><use href="#i-eye"/></svg><span>hands-free</span></div>
                     <div class="project-card-header"><h3><a class="project-card-title" target="_blank" rel="noopener noreferrer" href="https://github.com/ftuyama/scroll-closing-your-eyes">scroll-closing-your-eyes</a></h3><span class="project-language">Python</span></div>
                     <p>Hands-free scrolling that detects a closed left or right eye, designed for musicians reading sheet music.</p>
                     <ul class="project-topics" aria-label="Topics"><li>Accessibility</li><li>Eye tracking</li><li>Webcam</li></ul>
-                    <div class="project-stats" aria-label="3 GitHub stars"><i class="ion-star" aria-hidden="true"></i> 3</div>
-                    <div class="project-links"><a target="_blank" rel="noopener noreferrer" href="https://github.com/ftuyama/scroll-closing-your-eyes" aria-label="View scroll-closing-your-eyes on GitHub">GitHub <i class="ion-social-github" aria-hidden="true"></i></a></div>
+                    <div class="project-footer">
+                        <div class="project-stats" aria-label="3 GitHub stars"><svg class="icon-glyph icon-glyph--xs icon-glyph--solid" aria-hidden="true"><use href="#i-star"/></svg> 3</div>
+                        <div class="project-links"><a target="_blank" rel="noopener noreferrer" href="https://github.com/ftuyama/scroll-closing-your-eyes" aria-label="View scroll-closing-your-eyes on GitHub">GitHub <svg class="icon-glyph icon-glyph--xs icon-glyph--brand" aria-hidden="true"><use href="#i-github"/></svg></a></div>
+                    </div>
                 </article>
                 <article class="project-card project-card--rspec">
-                    <div class="project-cover" aria-hidden="true"><i class="ion-bug"></i><span>rspec</span></div>
-                    <div class="project-card-header"><h3><a class="project-card-title" target="_blank" rel="noopener noreferrer" href="https://github.com/ftuyama/flaky-rspec-reporter">flaky-rspec-reporter</a></h3><span class="project-language">Ruby</span></div>
+                    <div class="project-cover" aria-hidden="true"><svg class="icon-glyph" aria-hidden="true"><use href="#i-bug"/></svg><span>rspec</span></div>
+                    <div class="project-card-header"><h3><a class="project-card-title" target="_blank" rel="noopener noreferrer" href="https://ftuyama.github.io/flaky-rspec-reporter/">flaky-rspec-reporter</a></h3><span class="project-language">Ruby</span></div>
                     <p>GitHub Actions reporter that detects and tracks flaky RSpec specs across branches.</p>
                     <ul class="project-topics" aria-label="Topics"><li>RSpec</li><li>GitHub Actions</li><li>Flaky tests</li></ul>
-                    <div class="project-stats" aria-label="3 GitHub stars"><i class="ion-star" aria-hidden="true"></i> 3</div>
-                    <div class="project-links"><a target="_blank" rel="noopener noreferrer" href="https://github.com/ftuyama/flaky-rspec-reporter" aria-label="View flaky-rspec-reporter on GitHub">GitHub <i class="ion-social-github" aria-hidden="true"></i></a><a target="_blank" rel="noopener noreferrer" href="https://ftuyama.github.io/flaky-rspec-reporter/" aria-label="Open flaky-rspec-reporter demo">Demo <i class="ion-android-open" aria-hidden="true"></i></a></div>
+                    <div class="project-footer">
+                        <div class="project-stats" aria-label="3 GitHub stars"><svg class="icon-glyph icon-glyph--xs icon-glyph--solid" aria-hidden="true"><use href="#i-star"/></svg> 3</div>
+                        <div class="project-links"><a target="_blank" rel="noopener noreferrer" href="https://github.com/ftuyama/flaky-rspec-reporter" aria-label="View flaky-rspec-reporter on GitHub">GitHub <svg class="icon-glyph icon-glyph--xs icon-glyph--brand" aria-hidden="true"><use href="#i-github"/></svg></a><a target="_blank" rel="noopener noreferrer" href="https://ftuyama.github.io/flaky-rspec-reporter/" aria-label="Open the flaky-rspec-reporter live demo">Live demo <svg class="icon-glyph icon-glyph--xs" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></div>
+                    </div>
                 </article>
                 <article class="project-card project-card--stonks">
-                    <div class="project-cover" aria-hidden="true"><i class="ion-stats-bars"></i><span>stonks</span></div>
-                    <div class="project-card-header"><h3><a class="project-card-title" target="_blank" rel="noopener noreferrer" href="https://github.com/ftuyama/stonks">stonks</a></h3><span class="project-language">JavaScript</span></div>
+                    <div class="project-cover" aria-hidden="true"><svg class="icon-glyph" aria-hidden="true"><use href="#i-chart"/></svg><span>stonks</span></div>
+                    <div class="project-card-header"><h3><a class="project-card-title" target="_blank" rel="noopener noreferrer" href="https://ftuyama.github.io/stonks/">stonks</a></h3><span class="project-language">JavaScript</span></div>
                     <p>Portfolio dashboard for B3 stocks and crypto: Python builds the data, a static front end renders it.</p>
                     <ul class="project-topics" aria-label="Topics"><li>Investing</li><li>Data</li><li>GitHub Pages</li></ul>
-                    <div class="project-stats" aria-label="1 GitHub star"><i class="ion-star" aria-hidden="true"></i> 1</div>
-                    <div class="project-links"><a target="_blank" rel="noopener noreferrer" href="https://github.com/ftuyama/stonks" aria-label="View stonks on GitHub">GitHub <i class="ion-social-github" aria-hidden="true"></i></a><a target="_blank" rel="noopener noreferrer" href="https://ftuyama.github.io/stonks/" aria-label="Open stonks demo">Demo <i class="ion-android-open" aria-hidden="true"></i></a></div>
+                    <div class="project-footer">
+                        <div class="project-stats" aria-label="1 GitHub star"><svg class="icon-glyph icon-glyph--xs icon-glyph--solid" aria-hidden="true"><use href="#i-star"/></svg> 1</div>
+                        <div class="project-links"><a target="_blank" rel="noopener noreferrer" href="https://github.com/ftuyama/stonks" aria-label="View stonks on GitHub">GitHub <svg class="icon-glyph icon-glyph--xs icon-glyph--brand" aria-hidden="true"><use href="#i-github"/></svg></a><a target="_blank" rel="noopener noreferrer" href="https://ftuyama.github.io/stonks/" aria-label="Open the stonks live demo">Live demo <svg class="icon-glyph icon-glyph--xs" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></div>
+                    </div>
                 </article>
                 <article class="project-card project-card--silent-dungeon">
-                    <div class="project-cover" aria-hidden="true"><i class="ion-chatbubbles"></i><span>silent-dungeon</span></div>
-                    <div class="project-card-header"><h3><a class="project-card-title" target="_blank" rel="noopener noreferrer" href="https://github.com/ftuyama/silent-dungeon">silent-dungeon</a></h3><span class="project-language">TypeScript</span></div>
+                    <div class="project-cover" aria-hidden="true"><svg class="icon-glyph" aria-hidden="true"><use href="#i-chat"/></svg><span>silent-dungeon</span></div>
+                    <div class="project-card-header"><h3><a class="project-card-title" target="_blank" rel="noopener noreferrer" href="https://ftuyama.github.io/silent-dungeon">silent-dungeon</a></h3><span class="project-language">TypeScript</span></div>
                     <p>Interactive tabletop RPG with a narrative game master, built with Vite and TypeScript.</p>
                     <ul class="project-topics" aria-label="Topics"><li>RPG</li><li>Storytelling</li><li>Game master</li></ul>
-                    <div class="project-stats" aria-label="1 GitHub star"><i class="ion-star" aria-hidden="true"></i> 1</div>
-                    <div class="project-links"><a target="_blank" rel="noopener noreferrer" href="https://github.com/ftuyama/silent-dungeon" aria-label="View silent-dungeon on GitHub">GitHub <i class="ion-social-github" aria-hidden="true"></i></a><a target="_blank" rel="noopener noreferrer" href="https://ftuyama.github.io/silent-dungeon" aria-label="Open silent-dungeon demo">Demo <i class="ion-android-open" aria-hidden="true"></i></a></div>
+                    <div class="project-footer">
+                        <div class="project-stats" aria-label="1 GitHub star"><svg class="icon-glyph icon-glyph--xs icon-glyph--solid" aria-hidden="true"><use href="#i-star"/></svg> 1</div>
+                        <div class="project-links"><a target="_blank" rel="noopener noreferrer" href="https://github.com/ftuyama/silent-dungeon" aria-label="View silent-dungeon on GitHub">GitHub <svg class="icon-glyph icon-glyph--xs icon-glyph--brand" aria-hidden="true"><use href="#i-github"/></svg></a><a target="_blank" rel="noopener noreferrer" href="https://ftuyama.github.io/silent-dungeon" aria-label="Open the silent-dungeon live demo">Live demo <svg class="icon-glyph icon-glyph--xs" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></div>
+                    </div>
                 </article>
                 <article class="project-card project-card--reauth">
-                    <div class="project-cover" aria-hidden="true"><i class="ion-locked"></i><span>reauth</span></div>
-                    <div class="project-card-header"><h3><a class="project-card-title" target="_blank" rel="noopener noreferrer" href="https://github.com/ftuyama/google-reauth-extension">google-reauth-extension</a></h3><span class="project-language">JavaScript</span></div>
+                    <div class="project-cover" aria-hidden="true"><svg class="icon-glyph" aria-hidden="true"><use href="#i-lock"/></svg><span>reauth</span></div>
+                    <div class="project-card-header"><h3><a class="project-card-title" target="_blank" rel="noopener noreferrer" href="https://ftuyama.github.io/google-reauth-extension/">google-reauth-extension</a></h3><span class="project-language">JavaScript</span></div>
                     <p>Automatically clicks through Google’s daily “Verify it’s you” re-authentication page in Brave and Chromium.</p>
                     <ul class="project-topics" aria-label="Technologies"><li>Chrome extension</li><li>Brave</li><li>Automation</li></ul>
-                    <div class="project-stats" aria-label="1 GitHub star"><i class="ion-star" aria-hidden="true"></i> 1</div>
-                    <div class="project-links"><a target="_blank" rel="noopener noreferrer" href="https://github.com/ftuyama/google-reauth-extension" aria-label="View google-reauth-extension on GitHub">GitHub <i class="ion-social-github" aria-hidden="true"></i></a><a target="_blank" rel="noopener noreferrer" href="https://ftuyama.github.io/google-reauth-extension/" aria-label="Open google-reauth-extension demo">Demo <i class="ion-android-open" aria-hidden="true"></i></a></div>
+                    <div class="project-footer">
+                        <div class="project-stats" aria-label="1 GitHub star"><svg class="icon-glyph icon-glyph--xs icon-glyph--solid" aria-hidden="true"><use href="#i-star"/></svg> 1</div>
+                        <div class="project-links"><a target="_blank" rel="noopener noreferrer" href="https://github.com/ftuyama/google-reauth-extension" aria-label="View google-reauth-extension on GitHub">GitHub <svg class="icon-glyph icon-glyph--xs icon-glyph--brand" aria-hidden="true"><use href="#i-github"/></svg></a><a target="_blank" rel="noopener noreferrer" href="https://ftuyama.github.io/google-reauth-extension/" aria-label="Open the google-reauth-extension live demo">Live demo <svg class="icon-glyph icon-glyph--xs" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></div>
+                    </div>
                 </article>
                 <article class="project-card project-card--estoico">
-                    <div class="project-cover" aria-hidden="true"><i class="ion-leaf"></i><span>estoico</span></div>
-                    <div class="project-card-header"><h3><a class="project-card-title" target="_blank" rel="noopener noreferrer" href="https://github.com/ftuyama/estoico">estoico</a></h3><span class="project-language">JavaScript</span></div>
+                    <div class="project-cover" aria-hidden="true"><svg class="icon-glyph" aria-hidden="true"><use href="#i-leaf"/></svg><span>estoico</span></div>
+                    <div class="project-card-header"><h3><a class="project-card-title" target="_blank" rel="noopener noreferrer" href="https://ftuyama.github.io/estoico/">estoico</a></h3><span class="project-language">JavaScript</span></div>
                     <p>Memento: a small daily ritual of clarity inspired by Stoicism and cognitive psychology.</p>
                     <ul class="project-topics" aria-label="Topics"><li>Stoicism</li><li>Daily ritual</li><li>Vanilla JS</li></ul>
-                    <div class="project-stats" aria-label="1 GitHub star"><i class="ion-star" aria-hidden="true"></i> 1</div>
-                    <div class="project-links"><a target="_blank" rel="noopener noreferrer" href="https://github.com/ftuyama/estoico" aria-label="View estoico on GitHub">GitHub <i class="ion-social-github" aria-hidden="true"></i></a><a target="_blank" rel="noopener noreferrer" href="https://ftuyama.github.io/estoico/" aria-label="Open estoico demo">Demo <i class="ion-android-open" aria-hidden="true"></i></a></div>
+                    <div class="project-footer">
+                        <div class="project-stats" aria-label="1 GitHub star"><svg class="icon-glyph icon-glyph--xs icon-glyph--solid" aria-hidden="true"><use href="#i-star"/></svg> 1</div>
+                        <div class="project-links"><a target="_blank" rel="noopener noreferrer" href="https://github.com/ftuyama/estoico" aria-label="View estoico on GitHub">GitHub <svg class="icon-glyph icon-glyph--xs icon-glyph--brand" aria-hidden="true"><use href="#i-github"/></svg></a><a target="_blank" rel="noopener noreferrer" href="https://ftuyama.github.io/estoico/" aria-label="Open the estoico live demo">Live demo <svg class="icon-glyph icon-glyph--xs" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></div>
+                    </div>
                 </article>
             </div>
 
@@ -850,7 +889,7 @@
             <div class="skills-wrapper row">
                 <div class="col-lg-3 col-md-6">
                     <div class="skill-card">
-                        <i class="skill-card-icon ion-code-working"></i>
+                        <svg class="skill-card-icon icon-glyph" aria-hidden="true"><use href="#i-code"/></svg>
                         <h3>Backend</h3>
                         <div class="tech-chips">
                             <span class="tech-chip"><i class="devicon-ruby-plain colored" aria-hidden="true"></i>Ruby <span class="years" data-since="2017-01" data-paused="0.67">9yr</span></span>
@@ -858,13 +897,13 @@
                             <span class="tech-chip"><i class="devicon-elixir-plain colored" aria-hidden="true"></i>Elixir <span class="years">3yr</span></span>
                             <span class="tech-chip"><i class="devicon-rust-plain" aria-hidden="true"></i>Rust</span>
                             <span class="tech-chip"><i class="devicon-rails-plain colored" aria-hidden="true"></i>Rails</span>
-                            <span class="tech-chip"><i class="ion-gear-b" aria-hidden="true"></i>Sidekiq</span>
+                            <span class="tech-chip"><svg class="icon-glyph" aria-hidden="true"><use href="#i-sidekiq"/></svg>Sidekiq</span>
                         </div>
                     </div>
                 </div>
                 <div class="col-lg-3 col-md-6">
                     <div class="skill-card">
-                        <i class="skill-card-icon ion-monitor"></i>
+                        <svg class="skill-card-icon icon-glyph" aria-hidden="true"><use href="#i-monitor"/></svg>
                         <h3>Frontend</h3>
                         <div class="tech-chips">
                             <span class="tech-chip"><i class="devicon-typescript-plain colored" aria-hidden="true"></i>TypeScript <span class="years" data-since="2019-06">7yr</span></span>
@@ -876,27 +915,26 @@
                 </div>
                 <div class="col-lg-3 col-md-6">
                     <div class="skill-card">
-                        <i class="skill-card-icon ion-ios-lightbulb"></i>
-                        <h3>AI &amp; ML</h3>
+                        <svg class="skill-card-icon icon-glyph" aria-hidden="true"><use href="#i-bulb"/></svg>
+                        <h3>AI</h3>
                         <div class="tech-chips">
-                            <span class="tech-chip"><i class="ion-link" aria-hidden="true"></i>LangChain</span>
-                            <span class="tech-chip"><i class="ion-ios-search" aria-hidden="true"></i>RAG</span>
+                            <span class="tech-chip"><svg class="icon-glyph" aria-hidden="true"><use href="#i-langchain"/></svg>LangChain</span>
                             <span class="tech-chip"><i class="devicon-cursor-plain" aria-hidden="true"></i>Cursor</span>
                             <span class="tech-chip"><i class="devicon-claude-plain colored" aria-hidden="true"></i>Claude</span>
+                            <span class="tech-chip"><svg class="icon-glyph" aria-hidden="true"><use href="#i-opencode"/></svg>OpenCode</span>
                             <span class="tech-chip"><i class="devicon-ollama-plain" aria-hidden="true"></i>Ollama</span>
-                            <span class="tech-chip"><i class="ion-network" aria-hidden="true"></i>MCP</span>
                         </div>
                     </div>
                 </div>
                 <div class="col-lg-3 col-md-6">
                     <div class="skill-card">
-                        <i class="skill-card-icon ion-cloud"></i>
+                        <svg class="skill-card-icon icon-glyph" aria-hidden="true"><use href="#i-cloud"/></svg>
                         <h3>DevOps</h3>
                         <div class="tech-chips">
-                            <span class="tech-chip"><i class="devicon-amazonwebservices-original-wordmark colored" aria-hidden="true"></i>AWS <span class="years" data-since="2017-01">9yr</span></span>
+                            <span class="tech-chip"><i class="devicon-amazonwebservices-plain colored" aria-hidden="true"></i>AWS <span class="years" data-since="2017-01">9yr</span></span>
                             <span class="tech-chip"><i class="devicon-docker-plain colored" aria-hidden="true"></i>Docker</span>
                             <span class="tech-chip"><i class="devicon-datadog-original colored" aria-hidden="true"></i>Datadog</span>
-                            <span class="tech-chip">New Relic <span class="years" data-since="2017-01">9yr</span></span>
+                            <span class="tech-chip"><svg class="icon-glyph" aria-hidden="true"><use href="#i-newrelic"/></svg>New Relic <span class="years" data-since="2017-01">9yr</span></span>
                             <span class="tech-chip"><i class="devicon-postgresql-plain colored" aria-hidden="true"></i>PostgreSQL <span class="years" data-since="2017-01">9yr</span>
                         </div>
                     </div>
@@ -936,7 +974,7 @@
                             <span>Redis</span>
                         </div>
                         <div class="tool-item" aria-label="Sidekiq">
-                            <i class="ion-gear-b"></i>
+                            <svg class="icon-glyph" aria-hidden="true"><use href="#i-sidekiq"/></svg>
                             <span>Sidekiq</span>
                         </div>
                         <div class="tool-item" aria-label="TypeScript">
@@ -980,7 +1018,7 @@
                             <span>GitHub</span>
                         </div>
                         <div class="tool-item" aria-label="New Relic">
-                            <i class="devicon-newrelic-plain"></i>
+                            <svg class="icon-glyph" aria-hidden="true"><use href="#i-newrelic"/></svg>
                             <span>New Relic</span>
                         </div>
                         <div class="tool-item" aria-label="Datadog">
@@ -999,13 +1037,13 @@
                             <i class="devicon-ollama-plain"></i>
                             <span>Ollama</span>
                         </div>
-                        <div class="tool-item" aria-label="LangChain">
-                            <i class="ion-link"></i>
-                            <span>LangChain</span>
+                        <div class="tool-item" aria-label="OpenCode">
+                            <svg class="icon-glyph" aria-hidden="true"><use href="#i-opencode"/></svg>
+                            <span>OpenCode</span>
                         </div>
-                        <div class="tool-item" aria-label="MCP">
-                            <i class="ion-network"></i>
-                            <span>MCP</span>
+                        <div class="tool-item" aria-label="LangChain">
+                            <svg class="icon-glyph" aria-hidden="true"><use href="#i-langchain"/></svg>
+                            <span>LangChain</span>
                         </div>
                         <div class="tool-item" aria-label="Ruby" aria-hidden="true">
                             <i class="devicon-ruby-plain colored"></i>
@@ -1036,7 +1074,7 @@
                             <span>Redis</span>
                         </div>
                         <div class="tool-item" aria-label="Sidekiq" aria-hidden="true">
-                            <i class="ion-gear-b"></i>
+                            <svg class="icon-glyph" aria-hidden="true"><use href="#i-sidekiq"/></svg>
                             <span>Sidekiq</span>
                         </div>
                         <div class="tool-item" aria-label="TypeScript" aria-hidden="true">
@@ -1080,7 +1118,7 @@
                             <span>GitHub</span>
                         </div>
                         <div class="tool-item" aria-label="New Relic" aria-hidden="true">
-                            <i class="devicon-newrelic-plain"></i>
+                            <svg class="icon-glyph" aria-hidden="true"><use href="#i-newrelic"/></svg>
                             <span>New Relic</span>
                         </div>
                         <div class="tool-item" aria-label="Datadog" aria-hidden="true">
@@ -1099,13 +1137,13 @@
                             <i class="devicon-ollama-plain"></i>
                             <span>Ollama</span>
                         </div>
-                        <div class="tool-item" aria-label="LangChain" aria-hidden="true">
-                            <i class="ion-link"></i>
-                            <span>LangChain</span>
+                        <div class="tool-item" aria-label="OpenCode" aria-hidden="true">
+                            <svg class="icon-glyph" aria-hidden="true"><use href="#i-opencode"/></svg>
+                            <span>OpenCode</span>
                         </div>
-                        <div class="tool-item" aria-label="MCP" aria-hidden="true">
-                            <i class="ion-network"></i>
-                            <span>MCP</span>
+                        <div class="tool-item" aria-label="LangChain" aria-hidden="true">
+                            <svg class="icon-glyph" aria-hidden="true"><use href="#i-langchain"/></svg>
+                            <span>LangChain</span>
                         </div>
                 </div>
             </div>
@@ -1114,42 +1152,32 @@
             <div class="language-section">
                 <h2 class="h2">languages</h2>
                 <div class="heading-line"></div>
-                <p class="title">Programming and spoken languages I use in my daily work.</p>
+                <p class="title">Languages I speak, rated on the CEFR scale.</p>
                 <div class="language-grid">
-                    <div class="lang-row" data-level="5">
+                    <div class="lang-row">
                         <span class="lang-name">Portuguese</span>
                         <span class="lang-level">Native</span>
-                        <span class="proficiency-dots">
-                            <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
-                        </span>
+                        <span class="lang-cefr">C2</span>
                     </div>
-                    <div class="lang-row" data-level="5">
+                    <div class="lang-row">
                         <span class="lang-name">English</span>
-                        <span class="lang-level">Fluent</span>
-                        <span class="proficiency-dots">
-                            <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
-                        </span>
+                        <span class="lang-level">Full professional</span>
+                        <span class="lang-cefr">C2</span>
                     </div>
-                    <div class="lang-row" data-level="2">
+                    <div class="lang-row">
                         <span class="lang-name">Japanese</span>
-                        <span class="lang-level">Basic</span>
-                        <span class="proficiency-dots">
-                            <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
-                        </span>
+                        <span class="lang-level">Elementary</span>
+                        <span class="lang-cefr">A2</span>
                     </div>
-                    <div class="lang-row" data-level="2">
+                    <div class="lang-row">
                         <span class="lang-name">Spanish</span>
-                        <span class="lang-level">Basic</span>
-                        <span class="proficiency-dots">
-                            <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
-                        </span>
+                        <span class="lang-level">Elementary</span>
+                        <span class="lang-cefr">A2</span>
                     </div>
-                    <div class="lang-row" data-level="1">
+                    <div class="lang-row">
                         <span class="lang-name">German</span>
-                        <span class="lang-level">Basic</span>
-                        <span class="proficiency-dots">
-                            <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
-                        </span>
+                        <span class="lang-level">Beginner</span>
+                        <span class="lang-cefr">A1</span>
                     </div>
                 </div>
             </div>
@@ -1171,7 +1199,7 @@
                 <div class="col-lg-3 col-md-6">
                     <article class="service-card wow fadeInUp" data-wow-duration="0.5s" data-wow-offset="200">
                         <div class="service-head">
-                            <span class="service-icon"><i class="ion-ios-lightbulb-outline" aria-hidden="true"></i></span>
+                            <span class="service-icon"><svg class="icon-glyph" aria-hidden="true"><use href="#i-bulb"/></svg></span>
                             <span class="service-index">01</span>
                         </div>
                         <h3>AI-powered solutions</h3>
@@ -1186,7 +1214,7 @@
                 <div class="col-lg-3 col-md-6">
                     <article class="service-card wow fadeInUp" data-wow-duration="0.6s" data-wow-offset="200">
                         <div class="service-head">
-                            <span class="service-icon"><i class="ion-monitor" aria-hidden="true"></i></span>
+                            <span class="service-icon"><svg class="icon-glyph" aria-hidden="true"><use href="#i-monitor"/></svg></span>
                             <span class="service-index">02</span>
                         </div>
                         <h3>Product engineering</h3>
@@ -1201,7 +1229,7 @@
                 <div class="col-lg-3 col-md-6">
                     <article class="service-card wow fadeInUp" data-wow-duration="0.7s" data-wow-offset="200">
                         <div class="service-head">
-                            <span class="service-icon"><i class="ion-code" aria-hidden="true"></i></span>
+                            <span class="service-icon"><svg class="icon-glyph" aria-hidden="true"><use href="#i-code"/></svg></span>
                             <span class="service-index">03</span>
                         </div>
                         <h3>Software architecture</h3>
@@ -1216,7 +1244,7 @@
                 <div class="col-lg-3 col-md-6">
                     <article class="service-card wow fadeInUp" data-wow-duration="0.8s" data-wow-offset="200">
                         <div class="service-head">
-                            <span class="service-icon"><i class="ion-android-color-palette" aria-hidden="true"></i></span>
+                            <span class="service-icon"><svg class="icon-glyph" aria-hidden="true"><use href="#i-frame"/></svg></span>
                             <span class="service-index">04</span>
                         </div>
                         <h3>Design &amp; experience</h3>
@@ -1232,10 +1260,19 @@
     </div>
     <!-- End Services Section -->
 
-    <!-- Google Map -->
-    <div style="position: relative; overflow: hidden; width: 100%;">
-        <iframe title="Google Maps" style="width: 100%; display: block; filter: invert(0.9) hue-rotate(180deg);" height="500" frameborder="0" scrolling="no" marginheight="0" marginwidth="0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?width=1000&amp;height=500&amp;hl=en&amp;q=%20S%C3%A3o%20Jos%C3%A9%20dos%20Campos+()&amp;t=&amp;z=3&amp;ie=UTF8&amp;iwloc=B&amp;output=embed">
-        </iframe>
+    <!-- Location -->
+    <div class="location" id="location">
+        <div class="container location-inner">
+            <div class="location-head">
+                <p class="location-eyebrow">Location</p>
+                <h2 class="location-title">São José dos Campos, Brazil</h2>
+                <p class="location-meta"><span>23°S 45°W</span><span>UTC−03</span><span>Remote-first since 2020</span></p>
+            </div>
+            <div class="location-body">
+                <p class="location-copy">Three hours behind UTC, my mornings overlap with Lisbon and London, my afternoons with most of the United States. Distance has never been the constraint.</p>
+                <a class="location-link" target="_blank" rel="noopener" href="https://www.openstreetmap.org/#map=11/-23.18/-45.88">Open in OpenStreetMap<svg class="icon-glyph icon-glyph--xs" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+            </div>
+        </div>
     </div>
     </main>
 
@@ -1250,12 +1287,12 @@
                 <div class="col-lg-12 col-12 links" aria-labelledby="footer-social-label">
                     <!-- Social links -->
                     <div class="icon-wrapper center">
-                        <a target="_blank" href="https://ko-fi.com/lelouchiee" class="icon kofi ion-coffee" aria-label="Ko-fi"></a>
-                        <a target="_blank" href="https://www.youtube.com/channel/UCde9tQl7PSeTdMRMtcv-HTw" class="icon yt ion-social-youtube" aria-label="Youtube"></a>
-                        <a target="_blank" href="https://github.com/ftuyama" class="icon gh ion-social-github" aria-label="Github"></a>
-                        <a target="_blank" href="https://www.linkedin.com/in/felipe-tuyama" class="icon li ion-social-linkedin" aria-label="LinkedIn"></a>
-                        <a target="_blank" href="https://stackoverflow.com/users/6275081/felipe-tuyama" class="icon so ion-stackoverflow" aria-label="Stack Overflow"></a>
-                        <a target="_blank" href="https://medium.com/@ftuyama" class="icon medium" aria-label="Medium"></a>
+                        <a target="_blank" href="https://ko-fi.com/lelouchiee" class="icon kofi" aria-label="Ko-fi"><svg class="icon-glyph"><use href="#i-kofi"/></svg></a>
+                        <a target="_blank" href="https://www.youtube.com/channel/UCde9tQl7PSeTdMRMtcv-HTw" class="icon yt" aria-label="Youtube"><svg class="icon-glyph icon-glyph--brand"><use href="#i-youtube"/></svg></a>
+                        <a target="_blank" href="https://github.com/ftuyama" class="icon gh" aria-label="Github"><svg class="icon-glyph icon-glyph--brand"><use href="#i-github"/></svg></a>
+                        <a target="_blank" href="https://www.linkedin.com/in/felipe-tuyama" class="icon li" aria-label="LinkedIn"><svg class="icon-glyph icon-glyph--brand"><use href="#i-linkedin"/></svg></a>
+                        <a target="_blank" href="https://stackoverflow.com/users/6275081/felipe-tuyama" class="icon so" aria-label="Stack Overflow"><svg class="icon-glyph icon-glyph--brand"><use href="#i-stackoverflow"/></svg></a>
+                        <a target="_blank" href="https://medium.com/@ftuyama" class="icon medium" aria-label="Medium"><svg class="icon-glyph icon-glyph--brand"><use href="#i-medium"/></svg></a>
                     </div>
                 </div>
 
@@ -1270,7 +1307,7 @@
 
     <!-- Start To Top button -->
     <div class="back-to-top center">
-        <i class="ion-android-navigate"></i>
+        <svg class="icon-glyph"><use href="#i-arrow-up"/></svg>
     </div>
     <!-- End To Top button -->
 

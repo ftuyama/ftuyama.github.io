@@ -1,50 +1,4 @@
-interface GitHubUser {
-  public_repos: number;
-}
-
-interface GitHubRepo {
-  stargazers_count: number;
-  forks_count: number;
-  size: number;
-}
-
-interface FunFactStats {
-  loc: number;
-  repos: number;
-  watchers: number;
-  stars: number;
-}
-
-const FUN_FACT_ANIM_MS = 2200;
-const FUN_FACT_FALLBACK: FunFactStats = {
-  loc: 69000,
-  repos: 66,
-  watchers: 2100,
-  stars: 87,
-};
-/** Maps each stat to its `#number_*` element id. */
-const FUN_FACT_SLOTS: { id: string; key: keyof FunFactStats }[] = [
-  { id: 'number_1', key: 'loc' },
-  { id: 'number_2', key: 'repos' },
-  { id: 'number_3', key: 'watchers' },
-  { id: 'number_4', key: 'stars' },
-];
-
-function buildFunFactStats(user: GitHubUser, repos: GitHubRepo[]): FunFactStats {
-  const totalStars = repos.reduce((s, r) => s + r.stargazers_count, 0);
-  const totalForks = repos.reduce((s, r) => s + r.forks_count, 0);
-  const totalSizeKB = repos.reduce((s, r) => s + r.size, 0);
-  const estimatedLOC = Math.round((totalSizeKB * 1024) / 50);
-  return {
-    loc: estimatedLOC,
-    repos: user.public_repos,
-    watchers: totalForks * 100,
-    stars: totalStars,
-  };
-}
-
 export function initCriticalApp(): void {
-  initLoadingScreen();
   initDynamicText();
   initMenu();
   initSectionRail();
@@ -55,30 +9,18 @@ export function initCriticalApp(): void {
 
 export function initDeferredApp(): void {
   initScrollAnimations();
-  initFunFacts();
   initSkills();
 }
 
-function initLoadingScreen(): void {
-  setTimeout(() => {
-    document.querySelector('.loading')?.classList.add('loaded');
-  }, 180);
-}
-
 function initDynamicText(): void {
-  const experienceTime = Math.trunc(
-    (10 * (+new Date() - +new Date('2016-01-01'))) / (86400 * 365 * 1000),
-  ) / 10;
-  const ageTime = Math.trunc(
-    (+new Date() - +new Date('1994-11-10')) / (86400 * 365 * 1000),
+  // Rounded up: "10+" understates ten years and ten months.
+  const experienceTime = Math.ceil(
+    (+new Date() - +new Date('2016-01-01')) / (86400 * 365 * 1000),
   );
   const year = new Date().getFullYear();
 
   document.querySelectorAll('.exp').forEach((el) => {
     el.textContent = String(experienceTime);
-  });
-  document.querySelectorAll('.age').forEach((el) => {
-    el.textContent = String(ageTime);
   });
   document.querySelectorAll('.year').forEach((el) => {
     el.textContent = String(year);
@@ -300,43 +242,6 @@ function initScrollHandler(): void {
   );
 }
 
-// Replaces jquery.appear + jquery.animateNumber
-function initFunFacts(): void {
-  const factsSection = document.getElementById('facts');
-  if (!factsSection) return;
-
-  let animated = false;
-  const isLocal = location.hostname === 'localhost';
-  const userApiUrl = isLocal
-    ? '/public/cache/ftuyama.json'
-    : 'https://api.github.com/users/ftuyama';
-  const reposApiUrl = isLocal
-    ? '/public/cache/repos.json'
-    : 'https://api.github.com/users/ftuyama/repos?per_page=100';
-
-  const runAnimation = (stats: FunFactStats) => {
-    observeElement(
-      factsSection,
-      () => {
-        if (animated) return;
-        animated = true;
-        for (const { id, key } of FUN_FACT_SLOTS) {
-          const el = document.getElementById(id);
-          if (el) animateNumber(el, stats[key], FUN_FACT_ANIM_MS);
-        }
-      },
-      -150,
-    );
-  };
-
-  Promise.all([
-    fetch(userApiUrl).then((r) => r.json()) as Promise<GitHubUser>,
-    fetch(reposApiUrl).then((r) => r.json()) as Promise<GitHubRepo[]>,
-  ])
-    .then(([user, repos]) => runAnimation(buildFunFactStats(user, repos)))
-    .catch(() => runAnimation(FUN_FACT_FALLBACK));
-}
-
 function initSkills(): void {
   const skillsSection = document.getElementById('skills');
   if (!skillsSection) return;
@@ -359,15 +264,7 @@ function initSkills(): void {
       }
 
       skillsSection.querySelectorAll<HTMLElement>('.lang-row').forEach((row, i) => {
-        const level = parseInt(row.dataset.level ?? '0', 10);
-        setTimeout(() => {
-          row.classList.add('visible');
-          row.querySelectorAll('.dot').forEach((dot, di) => {
-            if (di < level) {
-              setTimeout(() => dot.classList.add('filled'), di * 80);
-            }
-          });
-        }, 400 + i * 100);
+        setTimeout(() => row.classList.add('visible'), 400 + i * 100);
       });
     },
     -150,
@@ -375,24 +272,6 @@ function initSkills(): void {
 }
 
 // --- Utilities ---
-
-const formatCount = (n: number): string =>
-  new Intl.NumberFormat('en-US', {
-    maximumFractionDigits: 0,
-  }).format(n);
-
-function animateNumber(el: HTMLElement, target: number, duration: number): void {
-  const startTime = performance.now();
-
-  function update(now: number) {
-    const progress = Math.min((now - startTime) / duration, 1);
-    const value = Math.round(progress * target);
-    el.textContent = formatCount(value);
-    if (progress < 1) requestAnimationFrame(update);
-  }
-
-  requestAnimationFrame(update);
-}
 
 function observeElement(
   el: Element,
