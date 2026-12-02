@@ -1003,7 +1003,11 @@ a.selected-item:before, .side-menu a:hover:before {
 ----------------------------------------- */
 
 .technical-skills {
-	background: var(--bg-elevated);
+	/* Light scrim keeps the text readable while the photo still shows through */
+	background:
+		linear-gradient(180deg, rgba(9, 9, 11, 0.72) 0%, rgba(9, 9, 11, 0.86) 100%),
+		url('/public/images/coding-min.webp') no-repeat 50% 80% fixed;
+	background-size: cover;
 	position: relative;
 }
 .technical-skills h2 {
