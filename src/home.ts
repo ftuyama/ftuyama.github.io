@@ -3,7 +3,6 @@ export function initCriticalApp(): void {
   initMenu();
   initSectionRail();
   initSmoothScroll();
-  initAccordion();
   initScrollHandler();
 }
 
@@ -146,41 +145,6 @@ function initSmoothScroll(): void {
         }
       });
     });
-}
-
-function initAccordion(): void {
-  const activeContent = document.querySelector(
-    '.acc-title.active + .acc-content',
-  ) as HTMLElement | null;
-  if (activeContent) {
-    activeContent.style.maxHeight = activeContent.scrollHeight + 'px';
-    activeContent.style.paddingTop = '10px';
-    activeContent.style.paddingBottom = '10px';
-  }
-
-  document.querySelectorAll('.acc-title').forEach((title) => {
-    title.addEventListener('click', () => {
-      const content = title.nextElementSibling as HTMLElement;
-      const isActive = title.classList.contains('active');
-
-      document.querySelectorAll('.acc-title').forEach((t) => {
-        t.classList.remove('active');
-        const c = t.nextElementSibling as HTMLElement;
-        if (c?.classList.contains('acc-content')) {
-          c.style.maxHeight = '0';
-          c.style.paddingTop = '';
-          c.style.paddingBottom = '';
-        }
-      });
-
-      if (!isActive) {
-        title.classList.add('active');
-        content.style.maxHeight = content.scrollHeight + 20 + 'px';
-        content.style.paddingTop = '10px';
-        content.style.paddingBottom = '10px';
-      }
-    });
-  });
 }
 
 function initScrollHandler(): void {

@@ -682,7 +682,18 @@ a.selected-item:before, .side-menu a:hover:before {
 
 .about-me {
 	background: var(--bg-body);
+	padding-block: clamp(6.5rem, 14vw, 11rem);
 }
+
+/* Bio editorial: card à esquerda, texto largo à direita */
+.about-me .about-grid {
+	display: grid;
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+	gap: clamp(1.5rem, 3vw, 2.5rem);
+	align-items: start;
+}
+.about-me .about-side { grid-column: 1 / span 3; }
+.about-me .about-main { grid-column: 4 / span 9; }
 
 .github-img {
 	margin: -50px 0 0 100px;
@@ -694,8 +705,8 @@ a.selected-item:before, .side-menu a:hover:before {
 	}
 }
 
-.about-me .my-pic, .about-me .introduction {
-	margin-bottom: 20px;
+.about-me .my-pic {
+	margin-bottom: 1.75rem;
 }
 .about-me .my-pic img {
 	border-radius: 50%;
@@ -709,100 +720,140 @@ a.selected-item:before, .side-menu a:hover:before {
 	box-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
 	border-color: var(--border-medium);
 }
-.about-me .introduction p {
-	color: var(--text-secondary);
-	font-weight: 300;
-	margin: 0 auto;
-}
-.about-me .introduction p.introduce {
-	text-transform: uppercase;
-	color: var(--text-secondary);
+.about-me .about-index {
+	margin: 0 0 clamp(1.25rem, 2vw, 1.75rem);
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 0.68rem;
 	font-weight: 500;
-	letter-spacing: 2px;
-	font-size: 0.9rem;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+	color: var(--accent);
 }
-.about-me .introduction p.intro { margin-top: 20px; }
+.about-me .about-statement {
+	margin: 0;
+	font-size: clamp(1.6rem, 3.4vw, 2.6rem);
+	font-weight: 400;
+	line-height: 1.28;
+	letter-spacing: -0.02em;
+	color: var(--text-primary);
+	text-wrap: pretty;
+}
+.about-me .about-statement em {
+	font-style: normal;
+	color: var(--accent);
+}
+.about-me .about-prose {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: clamp(1.5rem, 4vw, 4rem);
+	margin-top: clamp(2rem, 4vw, 3.5rem);
+}
+.about-me .about-prose p {
+	font-size: 1rem;
+}
 .about-me .personal-wrapper {
 	display: flex;
 	flex-direction: column;
 }
 .about-me h3 {
-	font-size: 1.3rem;
-	margin-top: 0;
+	margin: 0 0 0.75rem;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 0.68rem;
+	font-weight: 500;
+	letter-spacing: 0.18em;
 	text-transform: uppercase;
-	letter-spacing: 1.5px;
-	color: var(--text-primary);
-	font-weight: 700;
+	color: var(--text-muted);
 }
 .about-me .profile {
-	margin-bottom: 30px;
+	margin-bottom: 0;
 	background: var(--bg-card);
 	border: 1px solid var(--border-subtle);
 	border-radius: var(--radius-md);
 	padding: 24px;
 }
 .about-me .personal-wrapper span {
-	margin: 5px 0 10px;
-	text-transform: uppercase;
+	margin: 0 0 0.9rem;
+	text-transform: none;
 	color: var(--text-secondary);
-	font-size: 0.85rem;
+	font-size: 0.88rem;
+	line-height: 1.45;
 }
-.about-me .personal-wrapper strong {
+.about-me .personal-wrapper strong:first-child {
 	display: block;
-	color: var(--text-primary);
-	margin-bottom: 5px;
-}
-.about-me .why-me { margin-bottom: 40px; }
-.about-me .why-me .accordion {
-	text-align: left;
-	line-height: 1.8;
-}
-.about-me .why-me .accordion .acc-item {
-	margin-bottom: 4px;
-}
-.about-me .why-me .accordion .acc-item .acc-title {
-	padding: 12px 44px 12px 16px;
-	margin: 0;
-	cursor: pointer;
-	position: relative;
-	border: 1px solid var(--border-subtle);
-	border-radius: var(--radius-sm);
-	color: var(--text-primary);
-	text-transform: uppercase;
-	letter-spacing: 1.5px;
-	font-size: 0.85rem;
-	transition: all var(--transition-base);
-	background: var(--bg-card);
-}
-.about-me .why-me .accordion .acc-item .acc-title .acc-chevron {
-	position: absolute;
-	right: 16px;
-	top: 50%;
-	width: 1rem;
-	height: 1rem;
+	margin-bottom: 0.15rem;
 	color: var(--text-muted);
-	transform: translateY(-50%) rotate(90deg);
-	transition: all var(--transition-base);
+	font-size: 0.66rem;
+	font-weight: 500;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
 }
-.about-me .why-me .accordion .acc-item .acc-title.active {
-	background: var(--bg-elevated);
-	color: #fff;
-	border-color: var(--border-medium);
+.about-me .personal-wrapper strong + strong {
+	color: var(--text-primary);
+	font-weight: 500;
 }
-.about-me .why-me .accordion .acc-item .acc-title.active .acc-chevron {
-	transform: translateY(-50%) rotate(-90deg);
-	color: #fff;
+/* Menções públicas: lista curta, sem acordeão */
+.about-me .about-press {
+	margin-top: clamp(2.5rem, 5vw, 4rem);
+	padding-top: 1.5rem;
+	border-top: 1px solid var(--border-subtle);
 }
-.about-me .why-me .accordion .acc-item .acc-content {
+.about-me .about-press-label {
+	margin: 0 0 1.25rem;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 0.66rem;
+	font-weight: 500;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+	color: var(--text-muted);
+}
+.about-me .about-press-list {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: clamp(1rem, 2vw, 2rem);
 	margin: 0;
-	letter-spacing: 0.5px;
-	color: var(--text-secondary);
-	background: var(--bg-elevated);
-	max-height: 0;
-	overflow: hidden;
-	padding: 0 16px;
-	border-radius: 0 0 var(--radius-sm) var(--radius-sm);
-	transition: max-height 0.35s ease-out, padding-top 0.35s ease-out, padding-bottom 0.35s ease-out;
+	padding: 0;
+	list-style: none;
+}
+.about-me .about-press-list a {
+	display: inline-block;
+	padding-bottom: 1px;
+	border-bottom: 1px solid var(--border-medium);
+	color: var(--text-primary);
+	font-size: 0.95rem;
+	transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+.about-me .about-press-list a:hover {
+	color: var(--accent);
+	border-color: var(--accent);
+}
+.about-me .about-press-list span {
+	display: block;
+	margin-top: 0.35rem;
+	color: var(--text-muted);
+	font-size: 0.8rem;
+	line-height: 1.5;
+}
+
+@media (max-width: 1199px) and (min-width: 992px) {
+	.about-me .about-side { grid-column: 1 / span 4; }
+	.about-me .about-main { grid-column: 5 / span 8; }
+}
+
+@media (max-width: 991px) {
+	.about-me .about-side,
+	.about-me .about-main { grid-column: 1 / -1; }
+
+	.about-me .about-prose {
+		grid-template-columns: 1fr;
+		gap: 1rem;
+	}
+}
+
+@media (max-width: 600px) {
+	.about-me .about-press-list {
+		grid-template-columns: 1fr;
+		gap: 1rem;
+	}
 }
 
 /* End About me Section */
@@ -828,40 +879,48 @@ a.selected-item:before, .side-menu a:hover:before {
 	color: #fff;
 	text-align: center;
 	text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
-	margin-bottom: 40px;
+	padding-top: 1rem;
+	border-top: 1px solid rgba(255, 255, 255, 0.28);
+	margin-bottom: 0;
 	transition: all var(--transition-base);
 }
 .fun-facts .fact .fact-icon {
 	display: block;
-	width: 2.4rem;
-	height: 2.4rem;
-	margin-bottom: 12px;
-	color: var(--text-secondary);
+	width: 0.95rem;
+	height: 0.95rem;
+	margin: 0;
+	color: rgba(255, 255, 255, 0.6);
 }
 /* Stat value + caption share weight/letter-spacing so e.g. "66" matches "projects done" */
 .fun-facts .fact p.fact-number {
-	font-size: 4rem;
+	font-size: clamp(2.2rem, 3.8vw, 3.3rem);
 	line-height: 1.1;
-	min-height: 4.4rem;
+	min-height: 0;
 	margin: 0;
 	padding: 0;
 	color: #fff;
-	font-weight: 600;
-	letter-spacing: 0.02em;
+	font-weight: 500;
+	letter-spacing: -0.03em;
 	text-align: center;
 	text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
 	font-variant-numeric: tabular-nums;
 	transition: all var(--transition-base);
 }
 .fun-facts .fact > span {
-	display: block;
-	margin-top: 8px;
-	color: #e8e8e8;
-	font-weight: 600;
-	font-size: 0.875rem;
-	letter-spacing: 0.06em;
-	text-transform: capitalize;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.4rem;
+	margin-top: 0.4rem;
+	color: rgba(255, 255, 255, 0.72);
+	font-weight: 400;
+	font-size: 0.88rem;
+	letter-spacing: 0.02em;
+	text-transform: none;
 	text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+}
+@media (max-width: 991px) {
+	.fun-facts .fact { margin-bottom: 2rem; }
 }
 .fun-facts .fact:hover p.fact-number,
 .fun-facts .fact:hover > span {
@@ -1971,8 +2030,6 @@ a.selected-item:before, .side-menu a:hover:before {
 		border-right: 12px solid transparent;
 		border-bottom: 12px solid var(--bg-card);
 	}
-
-	.about-me { text-align: center; }
 
 	.tools-carousel {
 		mask-image: none;
