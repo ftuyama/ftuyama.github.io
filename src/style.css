@@ -35,6 +35,25 @@
 	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/* EB Garamond 400-600, latin subset: carries the display voice (name, section
+   titles, pull quote). Body stays Inter; metadata stays monospace. */
+@font-face {
+	font-family: 'EB Garamond';
+	font-style: normal;
+	font-weight: 400 600;
+	font-display: swap;
+	src: url('/public/fonts/eb-garamond-latin.woff2') format('woff2');
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+	font-family: 'EB Garamond';
+	font-style: italic;
+	font-weight: 400 600;
+	font-display: swap;
+	src: url('/public/fonts/eb-garamond-italic-latin.woff2') format('woff2');
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 /* ---------------------------------------
 			Start Design Tokens
 ----------------------------------------- */
@@ -64,18 +83,14 @@
 	--hue-care: 186;
 	--hue-automation: 18;
 
-	/* Claude logo palette (warm terracotta) */
-	--claude-brand: #da7756;
-	--claude-brand-glow: rgba(218, 119, 86, 0.38);
-	--claude-brand-soft: rgba(218, 119, 86, 0.12);
-	--claude-brand-border: rgba(218, 119, 86, 0.38);
-
 	--border-subtle: rgba(255, 255, 255, 0.08);
 	--border-medium: rgba(255, 255, 255, 0.12);
 	--border-accent: rgba(85, 170, 238, 0.3);
 
 	--font-body: 'Inter', sans-serif;
 	--font-heading: 'Inter', sans-serif;
+	--font-display: 'EB Garamond', 'Iowan Old Style', Georgia, serif;
+	--font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
 	--radius-sm: 8px;
 	--radius-md: 12px;
@@ -133,6 +148,11 @@ input, button, select, optgroup, textarea {
 @media (min-width: 992px) { .container { max-width: 960px; } }
 @media (min-width: 1200px) { .container { max-width: 1140px; } }
 @media (min-width: 1400px) { .container { max-width: 1320px; } }
+
+/* Wider canvas for the data band. The bio keeps the default measure: its
+   two-column grid needs the room, and a 960px cap squeezed the credentials. */
+.fun-facts .container,
+.technical-skills .container { max-width: 1320px; }
 
 .row {
 	display: flex;
@@ -220,8 +240,9 @@ p {
 	margin-top: 0;
 	margin-bottom: 0;
 	color: var(--text-secondary);
-	font-weight: 300;
-	letter-spacing: 0.5px;
+	font-weight: 400;
+	letter-spacing: 0;
+	line-height: 1.65;
 }
 a, a:hover, a:focus { color: #fff; text-decoration: none; }
 :where(a, button, input, textarea, select, [tabindex]):focus-visible {
@@ -230,10 +251,12 @@ a, a:hover, a:focus { color: #fff; text-decoration: none; }
 	border-radius: 2px;
 }
 .h2 {
-	font-size: 2.3rem;
-	text-transform: uppercase;
+	font-family: var(--font-display);
+	font-size: clamp(2.1rem, 4vw, 3.2rem);
+	font-weight: 500;
+	text-transform: none;
 	margin: 0 auto;
-	letter-spacing: 1.5px;
+	letter-spacing: -0.01em;
 }
 /* End Main Rules */
 
@@ -242,14 +265,13 @@ a, a:hover, a:focus { color: #fff; text-decoration: none; }
 			Start Global Styles
 ----------------------------------------- */
 
-.about-me,
-.fun-facts,
+/* Vertical rhythm arrives in three tiers instead of one constant pad:
+   editorial (About, Quote), standard (Services, Experience, Work, Location)
+   and compact (Impact, Skills), so the page breathes unevenly on purpose. */
 .services,
-.technical-skills,
-.experiences,
-.portfolio { padding-block: clamp(72px, 8vw, 116px); }
-.about-me { padding-block-start: clamp(64px, 7vw, 96px); }
-.portfolio { padding-block-end: clamp(72px, 8vw, 116px); }
+.portfolio { padding-block: clamp(72px, 8vw, 112px); }
+.fun-facts,
+.technical-skills { padding-block: clamp(56px, 6vw, 80px); }
 .overlay {
 	position: absolute;
 	width: 100%;
@@ -270,16 +292,6 @@ a, a:hover, a:focus { color: #fff; text-decoration: none; }
 	width: 100%;
 	z-index: 0;
 	opacity: 0.4;
-}
-.heading-line {
-	height: 2px;
-	width: 60px;
-	background: var(--border-medium);
-	margin-top: 12px;
-	margin-bottom: 12px;
-	display: inline-block;
-	position: relative;
-	border-radius: 1px;
 }
 .main-para {
 	margin: 0 auto;
@@ -416,124 +428,29 @@ a, a:hover, a:focus { color: #fff; text-decoration: none; }
 
 .header .content .hero-eyebrow {
 	margin: 0;
-	font-size: 0.78rem;
+	font-family: var(--font-mono);
+	font-size: 0.7rem;
 	font-weight: 500;
-	letter-spacing: 0.28em;
+	letter-spacing: 0.18em;
 	text-transform: uppercase;
 	color: rgba(255, 255, 255, 0.68);
 }
 
 .header .content h1 {
 	color: #fff;
-	font-size: clamp(2.5rem, 6vw, 5rem);
+	font-family: var(--font-display);
+	font-size: clamp(3.1rem, 7.4vw, 6rem);
+	font-weight: 500;
 	margin: 0;
 	border-top: 1px solid rgba(255, 255, 255, 0.24);
 	border-bottom: 1px solid rgba(255, 255, 255, 0.24);
 	display: inline-block;
 	padding: 0.55rem 2.25rem;
-	letter-spacing: 0.06em;
+	letter-spacing: -0.01em;
 	line-height: 1.05;
-	text-transform: uppercase;
+	text-transform: none;
 }
 
-/* Os chips saíram do hero do site, mas seguem usados pelos protos em
-   proto/; manter o estilo evita quebrar essas páginas. */
-.header .content .hero-skills {
-	text-transform: none;
-	margin: 1.75rem auto 0;
-	padding: 0 1rem;
-	max-width: min(36rem, 100%);
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	gap: 0.75rem;
-}
-.header .content .hero-skills-eyebrow {
-	font-size: 0.65rem;
-	font-weight: 600;
-	letter-spacing: 0.32em;
-	text-transform: uppercase;
-	color: var(--text-secondary);
-	margin: 0;
-	opacity: 0.92;
-}
-.header .content .hero-skills-eyebrow::after {
-	content: '';
-	display: block;
-	width: 2.25rem;
-	height: 2px;
-	margin: 0.55rem auto 0;
-	border-radius: 1px;
-	background: var(--border-medium);
-	opacity: 0.55;
-}
-.header .content .hero-skills-list {
-	display: flex;
-	flex-wrap: wrap;
-	justify-content: center;
-	align-items: center;
-	gap: 0.5rem 0.6rem;
-	list-style: none;
-	margin: 0;
-	padding: 0;
-}
-.header .content .hero-skills-list li {
-	display: inline-flex;
-	align-items: center;
-	gap: 0.5rem;
-	font-size: 0.8125rem;
-	font-weight: 500;
-	letter-spacing: 0.06em;
-	line-height: 1.25;
-	color: rgba(255, 255, 255, 0.93);
-	padding: 0.45rem 1rem;
-	border-radius: var(--radius-pill);
-	background: rgba(255, 255, 255, 0.055);
-	border: 1px solid var(--border-medium);
-	backdrop-filter: blur(8px);
-	-webkit-backdrop-filter: blur(8px);
-	box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-	transition:
-		border-color var(--transition-fast),
-		background var(--transition-fast),
-		box-shadow var(--transition-fast),
-		transform var(--transition-fast);
-}
-.header .content .hero-skills-list .hero-skill-icon {
-	font-size: 1.125rem;
-	line-height: 1;
-	flex-shrink: 0;
-	vertical-align: middle;
-}
-.header .content .hero-skills-list .hero-skill-icon--ai {
-	font-size: 1.05rem;
-	color: var(--claude-brand);
-	filter: drop-shadow(0 0 6px var(--claude-brand-glow));
-}
-.header .content .hero-skills-list svg.hero-skill-icon--ai {
-	width: 1.05rem;
-	height: 1.05rem;
-	fill: currentColor;
-	display: block;
-}
-.header .content .hero-skills-list li:hover {
-	border-color: var(--border-medium);
-	background: rgba(255, 255, 255, 0.07);
-	box-shadow: var(--shadow-sm);
-	transform: translateY(-2px);
-}
-.header .content .hero-skills-list li.hero-skills-list-item--claude:hover {
-	border-color: var(--claude-brand-border);
-	background: var(--claude-brand-soft);
-	box-shadow: var(--shadow-sm), 0 0 20px var(--claude-brand-glow), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-}
-@media (prefers-reduced-motion: reduce) {
-	.header .content .hero-skills-list li,
-	.header .content .hero-skills-list li:hover {
-		transition: none;
-		transform: none;
-	}
-}
 
 .header .content .hero-lede {
 	max-width: 52ch;
@@ -548,9 +465,10 @@ a, a:hover, a:focus { color: #fff; text-decoration: none; }
 
 .header .content .hero-meta {
 	margin: 1.5rem auto 0;
-	font-size: 0.78rem;
+	font-family: var(--font-mono);
+	font-size: 0.68rem;
 	font-weight: 500;
-	letter-spacing: 0.16em;
+	letter-spacing: 0.14em;
 	text-transform: uppercase;
 	color: rgba(255, 255, 255, 0.62);
 }
@@ -578,9 +496,10 @@ a, a:hover, a:focus { color: #fff; text-decoration: none; }
 	backdrop-filter: none;
 	-webkit-backdrop-filter: none;
 	color: rgba(255, 255, 255, 0.78);
-	font-size: 0.8rem;
+	font-family: var(--font-mono);
+	font-size: 0.7rem;
 	font-weight: 600;
-	letter-spacing: 0.16em;
+	letter-spacing: 0.12em;
 	text-transform: uppercase;
 	transition: color var(--transition-fast);
 }
@@ -697,8 +616,8 @@ nav .logo a {
 	border: 1px solid rgba(255, 255, 255, 0.3);
 	border-radius: var(--radius-pill);
 	display: inline-block;
-	text-transform: uppercase;
-	letter-spacing: 1px;
+	text-transform: none;
+	letter-spacing: 0.02em;
 	transition: border-color var(--transition-fast);
 }
 nav .logo a:hover {
@@ -776,8 +695,8 @@ span.bar {
 	margin: 0 auto;
 	width: 250px;
 	color: var(--text-muted);
-	text-transform: uppercase;
-	letter-spacing: 3px;
+	text-transform: none;
+	letter-spacing: 0.01em;
 	transition: color var(--transition-fast), transform var(--transition-fast);
 }
 .side-menu a:hover {
@@ -843,8 +762,9 @@ a.selected-item:before, .side-menu a:hover:before {
 	background: rgba(10, 10, 10, 0.75);
 	-webkit-backdrop-filter: blur(8px);
 	backdrop-filter: blur(8px);
-	font-size: 0.68rem;
-	letter-spacing: 2px;
+	font-family: var(--font-mono);
+	font-size: 0.66rem;
+	letter-spacing: 0.16em;
 	text-transform: uppercase;
 	white-space: nowrap;
 	color: var(--text-muted);
@@ -918,7 +838,7 @@ a.selected-item:before, .side-menu a:hover:before {
 
 .about-me {
 	background: var(--bg-body);
-	padding-block: clamp(6.5rem, 14vw, 11rem);
+	padding-block: clamp(96px, 11vw, 144px);
 }
 
 /* Bio editorial: card à esquerda, texto largo à direita */
@@ -926,10 +846,14 @@ a.selected-item:before, .side-menu a:hover:before {
 	display: grid;
 	grid-template-columns: repeat(12, minmax(0, 1fr));
 	gap: clamp(1.5rem, 3vw, 2.5rem);
-	align-items: start;
+	align-items: stretch;
 }
 .about-me .about-side { grid-column: 1 / span 3; }
-.about-me .about-main { grid-column: 4 / span 9; }
+.about-me .about-main {
+	grid-column: 4 / span 9;
+	display: flex;
+	flex-direction: column;
+}
 
 .github-img {
 	margin: -50px 0 0 100px;
@@ -985,7 +909,8 @@ a.selected-item:before, .side-menu a:hover:before {
 	margin-top: clamp(2rem, 4vw, 3.5rem);
 }
 .about-me .about-prose p {
-	font-size: 1rem;
+	font-size: 1.05rem;
+	line-height: 1.75;
 }
 .about-me .profile {
 	margin-bottom: 0;
@@ -1079,8 +1004,8 @@ a.selected-item:before, .side-menu a:hover:before {
 }
 /* Menções públicas: lista curta, sem acordeão */
 .about-me .about-press {
-	margin-top: clamp(2.5rem, 5vw, 4rem);
-	padding-top: 1.5rem;
+	margin-top: auto;
+	padding-top: clamp(1.5rem, 3vw, 2.25rem);
 	border-top: 1px solid var(--border-subtle);
 }
 .about-me .about-press-label {
@@ -1263,10 +1188,11 @@ a.selected-item:before, .side-menu a:hover:before {
 	margin-bottom: clamp(2rem, 4vw, 3rem);
 }
 .services-title {
-	font-size: clamp(2rem, 4vw, 3rem);
+	font-family: var(--font-display);
+	font-size: clamp(2.2rem, 4.4vw, 3.4rem);
 	font-weight: 500;
 	line-height: 1.05;
-	letter-spacing: -0.03em;
+	letter-spacing: -0.01em;
 }
 .services-lede {
 	max-width: 38ch;
@@ -1282,6 +1208,7 @@ a.selected-item:before, .side-menu a:hover:before {
 	list-style: none;
 }
 .services .service {
+	position: relative;
 	display: grid;
 	grid-template-columns: 3.5rem 1.4fr 1.6fr;
 	gap: clamp(1rem, 2vw, 2rem);
@@ -1291,6 +1218,34 @@ a.selected-item:before, .side-menu a:hover:before {
 }
 .services .service:last-child {
 	border-bottom: 1px solid var(--border-subtle);
+}
+/* Hover mirrors the experience rows: a thin hue line traces the top and
+   bottom edges and the title lifts to a lighter tint. */
+.services .service::before,
+.services .service::after {
+	content: '';
+	position: absolute;
+	left: 0;
+	width: 100%;
+	height: 1px;
+	background: linear-gradient(90deg, hsl(var(--hue-accent) 80% 65% / 0.7), hsl(var(--hue-accent) 80% 65% / 0.2) 65%, transparent);
+	transform: scaleX(0);
+	transform-origin: left;
+	transition: transform 0.45s cubic-bezier(0.22, 0.8, 0.3, 1);
+	pointer-events: none;
+}
+.services .service::before {
+	top: 0;
+}
+.services .service::after {
+	bottom: -1px;
+}
+.services .service:hover::before,
+.services .service:hover::after {
+	transform: scaleX(1);
+}
+.services .service:hover h3 {
+	color: hsl(var(--hue-accent) 75% 84%);
 }
 .services .service-marker {
 	display: flex;
@@ -1309,7 +1264,7 @@ a.selected-item:before, .side-menu a:hover:before {
 	height: 1.35rem;
 }
 .services .service:hover .service-icon {
-	color: var(--text-primary);
+	color: hsl(var(--hue-accent) 75% 84%);
 	transform: translateY(-2px);
 }
 .services .service-index {
@@ -1321,12 +1276,13 @@ a.selected-item:before, .side-menu a:hover:before {
 	transition: color var(--transition-base);
 }
 .services .service:hover .service-index {
-	color: var(--accent);
+	color: hsl(var(--hue-accent) 75% 72%);
 }
 .services .service h3 {
 	font-size: clamp(1.1rem, 1.7vw, 1.35rem);
 	font-weight: 500;
 	letter-spacing: -0.01em;
+	transition: color var(--transition-base);
 }
 .services .service p {
 	max-width: 52ch;
@@ -1339,11 +1295,15 @@ a.selected-item:before, .side-menu a:hover:before {
 	margin: 0.85rem 0 0;
 	padding: 0;
 	list-style: none;
-	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-family: var(--font-mono);
 	font-size: 0.66rem;
-	letter-spacing: 0.14em;
-	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	text-transform: none;
 	color: var(--text-muted);
+	transition: color var(--transition-base);
+}
+.services .service:hover .service-tags {
+	color: var(--text-secondary);
 }
 .services .service-tags li + li::before {
 	content: '·';
@@ -1437,9 +1397,9 @@ a.selected-item:before, .side-menu a:hover:before {
 }
 .skill-card h3 {
 	color: #eee;
-	text-transform: uppercase;
-	font-size: 1rem;
-	letter-spacing: 2px;
+	text-transform: none;
+	font-size: 1.05rem;
+	letter-spacing: 0.01em;
 	margin-bottom: 18px;
 }
 .tech-chips {
@@ -1593,10 +1553,11 @@ a.selected-item:before, .side-menu a:hover:before {
 }
 .lang-level {
 	flex: 0 0 auto;
-	color: rgba(255, 255, 255, 0.75);
-	font-size: 0.82rem;
+	font-family: var(--font-mono);
+	color: rgba(255, 255, 255, 0.7);
+	font-size: 0.66rem;
 	text-transform: uppercase;
-	letter-spacing: 1px;
+	letter-spacing: 0.12em;
 	text-align: right;
 	white-space: nowrap;
 }
@@ -1624,7 +1585,7 @@ a.selected-item:before, .side-menu a:hover:before {
 .experiences {
 	background: var(--bg-body);
 	border-top: 1px solid var(--border-subtle);
-	padding-block: clamp(4.5rem, 9vw, 7.5rem);
+	padding-block: clamp(72px, 8vw, 112px);
 	overflow-x: clip;
 }
 
@@ -1645,9 +1606,10 @@ a.selected-item:before, .side-menu a:hover:before {
 }
 .experiences .exp-rail h2 {
 	margin: 0;
-	font-size: clamp(1.7rem, 3vw, 2.4rem);
+	font-family: var(--font-display);
+	font-size: clamp(1.9rem, 3.2vw, 2.6rem);
 	font-weight: 500;
-	letter-spacing: -0.02em;
+	letter-spacing: -0.01em;
 	line-height: 1.1;
 	text-transform: none;
 }
@@ -1679,8 +1641,8 @@ a.selected-item:before, .side-menu a:hover:before {
 	background: none;
 	border: 0;
 	border-bottom: 2px solid transparent;
-	font-family: inherit;
-	font-size: 0.78rem;
+	font-family: var(--font-mono);
+	font-size: 0.7rem;
 	font-weight: 500;
 	letter-spacing: 0.14em;
 	text-transform: uppercase;
@@ -1915,7 +1877,7 @@ a.selected-item:before, .side-menu a:hover:before {
 	font-size: 0.6rem;
 	font-weight: 600;
 	letter-spacing: 0.08em;
-	text-transform: uppercase;
+	text-transform: none;
 }
 .experiences .exp-via {
 	display: inline-flex;
@@ -2122,7 +2084,7 @@ a.selected-item:before, .side-menu a:hover:before {
 ----------------------------------------- */
 
 .quote {
-	padding: 100px 0;
+	padding-block: clamp(96px, 11vw, 144px);
 	background: var(--bg-body) url('/public/images/qoute.webp') no-repeat fixed center;
 	background-size: cover;
 	position: relative;
@@ -2141,16 +2103,24 @@ a.selected-item:before, .side-menu a:hover:before {
 	font-style: italic;
 	line-height: 1.6;
 }
+.quote .quote-wrapper p.words {
+	font-family: var(--font-display);
+	font-size: clamp(1.7rem, 3.4vw, 2.6rem);
+	font-weight: 400;
+	line-height: 1.45;
+	letter-spacing: 0;
+}
 .quote .quote-wrapper p.words .quote-mark { font-size: 2.5rem; color: var(--accent); }
 .quote .quote-wrapper p.words .quote-mark.open { margin-right: 8px; }
 .quote .quote-wrapper p.words .quote-mark.end { margin-left: 8px; }
 .quote .quote-wrapper p.author {
-	font-size: 0.9rem;
-	color: var(--text-secondary);
+	font-family: var(--font-mono);
+	font-size: 0.72rem;
+	color: var(--text-muted);
 	margin-top: 24px;
 	font-weight: 500;
 	text-transform: uppercase;
-	letter-spacing: 3px;
+	letter-spacing: 0.14em;
 	font-style: normal;
 }
 
@@ -2505,7 +2475,7 @@ a.selected-item:before, .side-menu a:hover:before {
 	position: relative;
 	isolation: isolate;
 	overflow: hidden;
-	padding: 88px 0 76px;
+	padding-block: clamp(72px, 8vw, 112px);
 	border-top: 1px solid var(--border-subtle);
 	text-align: left;
 }
@@ -2570,9 +2540,9 @@ a.selected-item:before, .side-menu a:hover:before {
 	color: var(--location-ink);
 }
 .location-title {
-	font-family: 'Iowan Old Style', 'Palatino Linotype', Georgia, 'Times New Roman', serif;
-	font-size: clamp(1.9rem, 3.4vw, 2.7rem);
-	font-weight: 400;
+	font-family: var(--font-display);
+	font-size: clamp(2rem, 3.6vw, 2.9rem);
+	font-weight: 500;
 	line-height: 1.15;
 	letter-spacing: -0.01em;
 	text-wrap: balance;
@@ -2602,10 +2572,10 @@ a.selected-item:before, .side-menu a:hover:before {
 	align-items: center;
 	gap: 5px;
 	margin-top: 18px;
-	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-family: var(--font-mono);
 	font-size: 0.72rem;
-	letter-spacing: 0.06em;
-	text-transform: uppercase;
+	letter-spacing: 0.02em;
+	text-transform: none;
 	color: var(--location-ink);
 	border-bottom: 1px solid transparent;
 	padding-bottom: 2px;
@@ -2676,10 +2646,11 @@ a.selected-item:before, .side-menu a:hover:before {
 	border: 1px solid var(--border-accent);
 	border-top: 0;
 	border-radius: 0 0 var(--radius-pill) var(--radius-pill);
+	font-family: var(--font-mono);
 	font-weight: 600;
 	text-transform: uppercase;
-	letter-spacing: 0.18em;
-	font-size: 0.7rem;
+	letter-spacing: 0.16em;
+	font-size: 0.68rem;
 }
 .footer .follow-me:before, .footer .follow-me:after {
 	display: none;
@@ -2728,10 +2699,10 @@ a.selected-item:before, .side-menu a:hover:before {
 }
 .footer .copyright h4 {
 	color: var(--text-muted);
-	font-size: 0.75rem;
-	font-weight: 500;
-	letter-spacing: 0.08em;
-	text-transform: uppercase;
+	font-size: 0.78rem;
+	font-weight: 400;
+	letter-spacing: 0.01em;
+	text-transform: none;
 }
 .footer .links .icon-wrapper {
 	display: flex;
