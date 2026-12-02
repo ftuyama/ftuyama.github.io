@@ -10,6 +10,7 @@ permissions:
   contents: read
   pages: write
   id-token: write
+  actions: write
 
 concurrency:
   group: "pages"
@@ -79,10 +80,36 @@ jobs:
     - name: Setup Pages
       uses: actions/configure-pages@v5
 
+    # Re-running a job keeps the previous attempt's artifacts, and deploy-pages
+    # aborts when it sees more than one artifact named "github-pages".
+    - name: Remove stale Pages artifacts
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        for id in $(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=github-pages" --jq '.artifacts[].id'); do
+          gh api -X DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$id"
+        done
+
     - name: Upload artifact
       uses: actions/upload-pages-artifact@v3
       with:
         path: 'dist'
+
+    # The artifacts API is eventually consistent, so deploy-pages may list zero
+    # artifacts right after the upload finishes. Wait until it sees exactly one.
+    - name: Wait for Pages artifact
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        for attempt in $(seq 1 12); do
+          count=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=github-pages" --jq '.artifacts | length')
+          if [ "$count" -eq 1 ]; then
+            exit 0
+          fi
+          sleep 5
+        done
+        echo "Expected 1 github-pages artifact, found $count" >&2
+        exit 1
 
     - name: Deploy to GitHub Pages
       id: deployment
