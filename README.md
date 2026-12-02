@@ -5,9 +5,11 @@
 <h1 align="center">Felipe Tuyama</h1>
 
 <p align="center">
-  <b>Senior Software Engineer · building thoughtful products and resilient systems.</b><br>
-  Personal portfolio and home on the web — Ruby, Vue.js, TypeScript and AI engineering,
-  in hand-written HTML, CSS and TypeScript.
+  <small>
+    <b>Senior Software Engineer · building thoughtful products and resilient systems.</b><br>
+    Personal portfolio and home on the web — Ruby, Vue.js, TypeScript and AI engineering,
+    in hand-written HTML, CSS and TypeScript.
+  </small>
 </p>
 
 <p align="center">
@@ -53,13 +55,13 @@ This repository powers my portfolio and is built as a static site, deployed thro
 ## Tech stack
 
 <p>
-  <a href="https://developer.mozilla.org/en-US/docs/Web/HTML"><img src="https://skillicons.dev/icons?i=html" alt="HTML" /></a>
-  <a href="https://developer.mozilla.org/en-US/docs/Web/CSS"><img src="https://skillicons.dev/icons?i=css" alt="CSS" /></a>
-  <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript"><img src="https://skillicons.dev/icons?i=js" alt="JavaScript" /></a>
-  <a href="https://www.typescriptlang.org/"><img src="https://skillicons.dev/icons?i=ts" alt="TypeScript" /></a>
-  <a href="https://getbootstrap.com/"><img src="https://skillicons.dev/icons?i=bootstrap" alt="Bootstrap" /></a>
-  <a href="https://vite.dev/"><img src="https://skillicons.dev/icons?i=vite" alt="Vite" /></a>
-  <a href="https://github.com/features/actions"><img src="https://skillicons.dev/icons?i=githubactions" alt="GitHub Actions" /></a>
+  <a href="https://developer.mozilla.org/en-US/docs/Web/HTML"><img width="36" height="36" src="https://skillicons.dev/icons?i=html" alt="HTML" /></a>
+  <a href="https://developer.mozilla.org/en-US/docs/Web/CSS"><img width="36" height="36" src="https://skillicons.dev/icons?i=css" alt="CSS" /></a>
+  <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript"><img width="36" height="36" src="https://skillicons.dev/icons?i=js" alt="JavaScript" /></a>
+  <a href="https://www.typescriptlang.org/"><img width="36" height="36" src="https://skillicons.dev/icons?i=ts" alt="TypeScript" /></a>
+  <a href="https://getbootstrap.com/"><img width="36" height="36" src="https://skillicons.dev/icons?i=bootstrap" alt="Bootstrap" /></a>
+  <a href="https://vite.dev/"><img width="36" height="36" src="https://skillicons.dev/icons?i=vite" alt="Vite" /></a>
+  <a href="https://github.com/features/actions"><img width="36" height="36" src="https://skillicons.dev/icons?i=githubactions" alt="GitHub Actions" /></a>
 </p>
 
 - **Hand-written HTML, CSS and TypeScript** — no UI framework, no build-time magic beyond Vite
