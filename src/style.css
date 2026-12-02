@@ -509,6 +509,97 @@ a.selected-item:before, .side-menu a:hover:before {
 	transform-origin: left;
 }
 
+/* Desktop section rail — replaces the hamburger above 991px */
+.section-rail {
+	display: none;
+	position: fixed;
+	top: 50%;
+	right: 24px;
+	z-index: 9997;
+	transform: translateY(-50%);
+	transition: opacity var(--transition-base), transform var(--transition-smooth), visibility var(--transition-base);
+}
+.section-rail.is-hidden {
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	transform: translate(12px, -50%);
+}
+.section-rail ul {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 4px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.section-rail a {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 8px 0 8px 16px;
+	text-decoration: none;
+}
+/* chip keeps the label legible when it overlaps section content */
+.section-rail-label {
+	padding: 4px 10px;
+	border: 1px solid transparent;
+	border-radius: var(--radius-pill);
+	background: rgba(10, 10, 10, 0.75);
+	-webkit-backdrop-filter: blur(8px);
+	backdrop-filter: blur(8px);
+	font-size: 0.68rem;
+	letter-spacing: 2px;
+	text-transform: uppercase;
+	white-space: nowrap;
+	color: var(--text-muted);
+	opacity: 0;
+	transform: translateX(6px);
+	transition: opacity var(--transition-fast), transform var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+.section-rail-tick {
+	position: relative;
+	z-index: 1;
+	width: 11px;
+	height: 11px;
+	border: 1px solid rgba(255, 255, 255, 0.25);
+	border-radius: 50%;
+	background: rgba(15, 15, 15, 0.9);
+	transition: background var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+.section-rail a:hover .section-rail-label,
+.section-rail a:focus-visible .section-rail-label {
+	opacity: 0.85;
+	color: #fff;
+	transform: none;
+}
+.section-rail a:hover .section-rail-tick,
+.section-rail a:focus-visible .section-rail-tick {
+	border-color: var(--border-accent);
+}
+.section-rail a.active .section-rail-label {
+	opacity: 1;
+	color: #fff;
+	transform: none;
+	border-color: var(--border-subtle);
+}
+.section-rail a.active .section-rail-tick {
+	background: var(--accent);
+	border-color: var(--accent);
+	box-shadow: 0 0 12px var(--accent-glow);
+}
+@media (min-width: 992px) {
+	.section-rail {
+		display: block;
+	}
+	#top-nav,
+	.menu {
+		display: none;
+	}
+}
+
 /* End Side Menu */
 
 

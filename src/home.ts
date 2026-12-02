@@ -47,6 +47,7 @@ export function initCriticalApp(): void {
   initLoadingScreen();
   initDynamicText();
   initMenu();
+  initSectionRail();
   initSmoothScroll();
   initAccordion();
   initScrollHandler();
@@ -144,6 +145,45 @@ function initMenu(): void {
       sideMenu.classList.toggle('active-side-menu');
     });
   });
+}
+
+function initSectionRail(): void {
+  const rail = document.getElementById('section-rail');
+  if (!rail) return;
+
+  const links = Array.from(
+    rail.querySelectorAll<HTMLAnchorElement>('a[data-section]'),
+  );
+  const sections = links
+    .map((link) => document.getElementById(link.dataset.section ?? ''))
+    .filter((section): section is HTMLElement => section !== null);
+
+  const setActive = (id: string): void => {
+    links.forEach((link) => {
+      const isActive = link.dataset.section === id;
+      link.classList.toggle('active', isActive);
+      if (isActive) {
+        link.setAttribute('aria-current', 'true');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+    // Nothing to navigate to while the hero fills the screen.
+    rail.classList.toggle('is-hidden', id === 'header');
+  };
+
+  setActive('header');
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) setActive(entry.target.id);
+      });
+    },
+    { rootMargin: '-45% 0px -50% 0px' },
+  );
+
+  sections.forEach((section) => observer.observe(section));
 }
 
 function initSmoothScroll(): void {
