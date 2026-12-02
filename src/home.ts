@@ -15,7 +15,7 @@ export function initDeferredApp(): void {
 }
 
 function initDynamicText(): void {
-  // Rounded up: "10+" understates ten years and ten months.
+  // Rounded up so the current partial year counts; the HTML keeps a static fallback.
   const experienceTime = Math.ceil(
     (+new Date() - +new Date('2016-01-01')) / (86400 * 365 * 1000),
   );
