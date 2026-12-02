@@ -313,24 +313,24 @@
     <nav id="top-nav">
         <div class="logo center"><a href="#">Top</a></div>
         <!-- LOGO -->
-        <div class="menu" id="menu">
-            <span class="bar b1"></span>
-            <span class="bar b2"></span>
-            <span class="bar b3"></span>
-        </div>
-        <div class="side-menu" id="side-menu">
-            <!-- Menu items -->
-            <a href="#header">Home</a>
-            <a href="#about-me">about me</a>
-            <a href="#experiences">experiences</a>
-            <a href="#portfolio">Portfolio</a>
-            <a href="#skills">skills</a>
-            <a href="#services">services</a>
-        </div>
         <div class="right-menu">
             <!-- Void -->
         </div>
     </nav>
+    <div class="menu" id="menu">
+        <span class="bar b1"></span>
+        <span class="bar b2"></span>
+        <span class="bar b3"></span>
+    </div>
+    <div class="side-menu" id="side-menu">
+        <!-- Menu items -->
+        <a href="#header">Home</a>
+        <a href="#about-me">about me</a>
+        <a href="#experiences">experiences</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#skills">skills</a>
+        <a href="#services">services</a>
+    </div>
     <!-- End Side Menu -->
 
     <main id="main-content">
@@ -1147,43 +1147,72 @@
     <div class="services center" id="services">
         <div class="container">
             <!-- Title -->
-            <div class="title">
+            <div class="title wow fadeIn" data-wow-duration="0.5s" data-wow-offset="200">
+                <p class="section-eyebrow">Services</p>
                 <h2 class="h2">What I do</h2>
                 <div class="heading-line"></div>
-                <p class="main-para">The product and engineering work I enjoy most.</p>
+                <p class="main-para">Four ways I turn fuzzy problems into products people rely on.</p>
             </div>
-            <div class="row">
+            <div class="row g-4 services-grid">
                 <!-- Service No. 1 -->
                 <div class="col-lg-3 col-md-6">
-                    <div class="service">
-                        <i class="ion-ios-lightbulb-outline"></i>
+                    <article class="service-card wow fadeInUp" data-wow-duration="0.5s" data-wow-offset="200">
+                        <div class="service-head">
+                            <span class="service-icon"><i class="ion-ios-lightbulb-outline" aria-hidden="true"></i></span>
+                            <span class="service-index">01</span>
+                        </div>
                         <h3>AI-powered solutions</h3>
-                        <p>Building practical AI-powered tools and automations that turn complex problems into useful experiences.</p>
-                    </div>
+                        <p>Practical AI tools and automations that turn messy, manual work into experiences people actually reach for.</p>
+                        <ul class="service-tags">
+                            <li>LLM apps</li>
+                            <li>Automation</li>
+                        </ul>
+                    </article>
                 </div>
                 <!-- Service No. 2 -->
                 <div class="col-lg-3 col-md-6">
-                    <div class="service">
-                        <i class="ion-code"></i>
-                        <h3>development</h3>
-                        <p>Love coding and building amazing solutions, planning the best architecture I can.</p>
-                    </div>
+                    <article class="service-card wow fadeInUp" data-wow-duration="0.6s" data-wow-offset="200">
+                        <div class="service-head">
+                            <span class="service-icon"><i class="ion-monitor" aria-hidden="true"></i></span>
+                            <span class="service-index">02</span>
+                        </div>
+                        <h3>Product engineering</h3>
+                        <p>From first sketch to shipped feature: I build the thing, then stay to make it fast, resilient and easy to evolve.</p>
+                        <ul class="service-tags">
+                            <li>0&nbsp;&rarr;&nbsp;1</li>
+                            <li>Delivery</li>
+                        </ul>
+                    </article>
                 </div>
                 <!-- Service No. 3 -->
                 <div class="col-lg-3 col-md-6">
-                    <div class="service">
-                        <i class="ion-monitor"></i>
-                        <h3>product</h3>
-                        <p>Developing better products and giving user the best experience they can have.</p>
-                    </div>
+                    <article class="service-card wow fadeInUp" data-wow-duration="0.7s" data-wow-offset="200">
+                        <div class="service-head">
+                            <span class="service-icon"><i class="ion-code" aria-hidden="true"></i></span>
+                            <span class="service-index">03</span>
+                        </div>
+                        <h3>Software architecture</h3>
+                        <p>Decisions made before the first line of code: systems that stay simple, scale when needed and read clearly to the next engineer.</p>
+                        <ul class="service-tags">
+                            <li>Systems</li>
+                            <li>Scale</li>
+                        </ul>
+                    </article>
                 </div>
                 <!-- Service No. 4 -->
                 <div class="col-lg-3 col-md-6">
-                    <div class="service">
-                        <i class="ion-android-color-palette"></i>
-                        <h3>architecture</h3>
-                        <p>Designing software is not only about coding. It's about planning, making good choices.</p>
-                    </div>
+                    <article class="service-card wow fadeInUp" data-wow-duration="0.8s" data-wow-offset="200">
+                        <div class="service-head">
+                            <span class="service-icon"><i class="ion-android-color-palette" aria-hidden="true"></i></span>
+                            <span class="service-index">04</span>
+                        </div>
+                        <h3>Design &amp; experience</h3>
+                        <p>Interfaces that respect people's time &mdash; clear flows, careful details, and no clicks that don't earn their place.</p>
+                        <ul class="service-tags">
+                            <li>UI/UX</li>
+                            <li>Prototyping</li>
+                        </ul>
+                    </article>
                 </div>
             </div>
         </div>
