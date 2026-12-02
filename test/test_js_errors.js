@@ -1,4 +1,5 @@
 import assert from 'assert';
+import { after, before, describe, it } from 'node:test';
 import { chromium } from 'playwright';
 import { build, preview } from 'vite';
 
@@ -6,8 +7,7 @@ describe('JavaScript in browser', () => {
   let previewServer;
   let baseUrl;
 
-  before(async function () {
-    this.timeout(120000);
+  before(async () => {
     await build();
     previewServer = await preview({
       preview: { port: 0, strictPort: false },
@@ -17,14 +17,13 @@ describe('JavaScript in browser', () => {
       throw new Error('Preview server did not expose a local URL');
     }
     baseUrl = local.replace(/\/$/, '');
-  });
+  }, { timeout: 120000 });
 
   after(async () => {
     await previewServer?.close();
   });
 
-  it('should load the home page without uncaught JS errors', async function () {
-    this.timeout(120000);
+  it('should load the home page without uncaught JS errors', { timeout: 120000 }, async () => {
     const browser = await chromium.launch();
     try {
       const page = await browser.newPage();

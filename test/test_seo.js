@@ -1,5 +1,6 @@
 import assert from 'assert';
 import { readFile } from 'fs/promises';
+import { before, describe, it } from 'node:test';
 import loadPage from './html_helper.js';
 
 describe('SEO', () => {

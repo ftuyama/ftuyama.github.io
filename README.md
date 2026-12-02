@@ -59,16 +59,14 @@ This repository powers my portfolio and is built as a static site, deployed thro
   <a href="https://developer.mozilla.org/en-US/docs/Web/CSS"><img width="36" height="36" src="https://skillicons.dev/icons?i=css" alt="CSS" /></a>
   <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript"><img width="36" height="36" src="https://skillicons.dev/icons?i=js" alt="JavaScript" /></a>
   <a href="https://www.typescriptlang.org/"><img width="36" height="36" src="https://skillicons.dev/icons?i=ts" alt="TypeScript" /></a>
-  <a href="https://getbootstrap.com/"><img width="36" height="36" src="https://skillicons.dev/icons?i=bootstrap" alt="Bootstrap" /></a>
   <a href="https://vite.dev/"><img width="36" height="36" src="https://skillicons.dev/icons?i=vite" alt="Vite" /></a>
   <a href="https://github.com/features/actions"><img width="36" height="36" src="https://skillicons.dev/icons?i=githubactions" alt="GitHub Actions" /></a>
 </p>
 
 - **Hand-written HTML, CSS and TypeScript** — no UI framework, no build-time magic beyond Vite
-- **[Bootstrap 5](https://getbootstrap.com/)** for the layout grid and responsive behaviour
-- **[GSAP](https://gsap.com/)** and **[Animate.css](https://animate.style/)** for the animated header and scroll effects
+- **CSS grid and scroll-reveal animations in `src/style.css`** — no Bootstrap, Animate.css or GSAP runtime
 - **[Vite](https://vite.dev/)** for the dev server and production build
-- **[GitHub Actions](https://github.com/features/actions)** for CI: ESLint, type checking, Mocha and Playwright tests, then deploy to GitHub Pages
+- **[GitHub Actions](https://github.com/features/actions)** for CI: ESLint, type checking, Node's built-in test runner and Playwright tests, then deploy to GitHub Pages
 
 ## For developers
 

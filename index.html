@@ -267,6 +267,9 @@
         <symbol id="i-frame" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M3.5 9h17M9 3.5v17"/></symbol>
         <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18.5a4.2 4.2 0 0 1 .5-8.3 5.6 5.6 0 0 1 10.6 1.4 3.6 3.6 0 0 1-.6 6.9z"/></symbol>
         <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2.5 8.5 12 4l9.5 4.5L12 13z"/><path d="M6 11v3.8c0 1.6 2.7 2.9 6 2.9s6-1.3 6-2.9V11"/></symbol>
+        <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7.5" width="18" height="13" rx="2"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5M3 13h18"/></symbol>
+        <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+        <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l10-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></symbol>
         <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.2 20a5.8 5.8 0 0 1 11.6 0"/><path d="M16 5.4a3.2 3.2 0 0 1 0 5.2M17.4 20a6 6 0 0 0-1.7-3.9"/></symbol>
         <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.2V12l3.2 2"/></symbol>
         <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17.5 8.5 12l3.5 3.5L21 6.5"/><path d="M15 6.5h6v6"/></symbol>
@@ -488,257 +491,386 @@
     <!-- End Impact Section -->
 
     <!-- Start Experience Section -->
-    <div class="experiences center" id="experiences">
+    <div class="experiences" id="experiences">
         <div class="container">
-            <!-- Title -->
-            <div class="title wow fadeIn" data-wow-duration="0.5s" data-wow-offset="200">
-                <h2 class="h2">work experiences</h2>
-                <div class="heading-line"></div>
-                <p class="main-para">Knowing better my trajectory. In essence, you make your choices, and then your choices make you.</p>
+            <div class="exp-grid">
+                <header class="exp-rail">
+                    <h2>Experience</h2>
+                    <p class="exp-range">2016 &rarr; now</p>
+                </header>
+                <div class="exp-main">
+                    <div class="exp-tabs" role="tablist" aria-label="Work, study and hobbies">
+                        <button type="button" role="tab" id="exp-tab-work" aria-controls="exp-panel-work" aria-selected="true"><svg class="icon-glyph exp-tab-icon" aria-hidden="true"><use href="#i-briefcase"/></svg>Work <span class="exp-count">5</span></button>
+                        <button type="button" role="tab" id="exp-tab-study" aria-controls="exp-panel-study" aria-selected="false" tabindex="-1"><svg class="icon-glyph exp-tab-icon" aria-hidden="true"><use href="#i-cap"/></svg>Study <span class="exp-count">5</span></button>
+                        <button type="button" role="tab" id="exp-tab-hobbies" aria-controls="exp-panel-hobbies" aria-selected="false" tabindex="-1" data-hide-total><svg class="icon-glyph exp-tab-icon" aria-hidden="true"><use href="#i-star"/></svg>Hobbies <span class="exp-count">5</span></button>
+                    </div>
+                    <noscript><style>.experiences .exp-tabs { display: none; } .experiences .exp-panel[hidden] { display: block; }</style></noscript>
+
+                    <div class="exp-panel" role="tabpanel" id="exp-panel-work" aria-labelledby="exp-tab-work">
+                        <ol class="exp-list">
+                            <!-- Work No. 1 -->
+                            <li class="exp-role">
+                                <p class="exp-when">Jun 2023 &mdash; now</p>
+                                <div class="exp-role-body">
+                                    <div class="exp-role-head">
+                                        <img loading="lazy" class="exp-logo" src="/public/images/brands/reformation.webp" alt="The Reformation logo" width="44" height="44">
+                                        <div>
+                                            <h3>Senior Software Engineer <span class="exp-current">Current</span></h3>
+                                            <p class="exp-company"><a target="_blank" href="https://www.thereformation.com/">The Reformation</a> &middot; Remote &#x1F1FA;&#x1F1F8;</p>
+                                        </div>
+                                    </div>
+                                    <p class="exp-copy">Working on the Inventory Management / ERP project, responsible for Product Lifecycle Management &mdash; from initial ideation and development iterations to fit release and termination. Introduced Vue.js to the team along with frontend foundations and good practices (Vite, Vitest, Storybook).</p>
+                                    <ul class="exp-stack">
+                                        <li>Ruby on Rails</li>
+                                        <li>RSpec</li>
+                                        <li>Vue.js</li>
+                                        <li>AWS</li>
+                                        <li>AWS Lambda</li>
+                                        <li>New Relic</li>
+                                        <li>Claude</li>
+                                    </ul>
+                                    <details class="exp-about">
+                                        <summary>About The Reformation</summary>
+                                        <p>Founded in 2009, Reformation is a revolutionary lifestyle brand that proves fashion and sustainability can coexist.</p>
+                                        <p>Reformation combines stylish, vintage-inspired designs with sustainable practices, releasing limited-edition collections for individuals who want to look beautiful and live sustainably.</p>
+                                    </details>
+                                </div>
+                            </li>
+                            <!-- Work No. 2 -->
+                            <li class="exp-role">
+                                <p class="exp-when">Feb 2020 &mdash; Jun 2023</p>
+                                <div class="exp-role-body">
+                                    <div class="exp-role-head">
+                                        <img loading="lazy" class="exp-logo" src="/public/images/brands/trainline.webp" alt="Trainline logo" width="44" height="44">
+                                        <div>
+                                            <h3>Software Engineer &rarr; Engineering Team Lead</h3>
+                                            <p class="exp-company"><a target="_blank" href="https://www.thetrainline.com">Trainline</a> &middot; Remote &#x1F1EC;&#x1F1E7; <a class="exp-via" target="_blank" href="https://www.vigil.global" aria-label="via Vigil"><img loading="lazy" src="/public/images/brands/vigil.webp" alt="Vigil" width="20" height="20"></a></p>
+                                        </div>
+                                    </div>
+                                    <p class="exp-copy">Working in an international team at Trainline (UK, FR, and BR members). Responsible for maintaining and improving train carrier integrations and their stations. Also designed and developed a new carrier integration.</p>
+                                    <p class="exp-step">Software Engineering Team Lead</p>
+                                    <p class="exp-copy">Promoted to Engineering Team Lead, responsible for maintaining and improving 5 vendor integrations.</p>
+                                    <p class="exp-copy">Responsible for reducing Trainline's financial loss by 137,000 &euro; / month, by designing a new asynchronous and fault-tolerant refunding operation.</p>
+                                    <ul class="exp-stack">
+                                        <li>Ruby</li>
+                                        <li>Rack</li>
+                                        <li>Minitest</li>
+                                        <li>Kibana</li>
+                                        <li>React</li>
+                                        <li>AWS</li>
+                                        <li>Terraform</li>
+                                    </ul>
+                                    <details class="exp-about">
+                                        <summary>About Trainline</summary>
+                                        <p>Trainline is the leading independent rail and coach travel platform selling rail and coach tickets to millions of travellers worldwide and across Europe.</p>
+                                    </details>
+                                </div>
+                            </li>
+                            <!-- Work No. 3 -->
+                            <li class="exp-role">
+                                <p class="exp-when">Jun 2019 &mdash; Feb 2020</p>
+                                <div class="exp-role-body">
+                                    <div class="exp-role-head">
+                                        <img loading="lazy" class="exp-logo" src="/public/images/brands/infinitusgo.webp" alt="Infinitus GO logo" width="44" height="44">
+                                        <div>
+                                            <h3>Senior Software Developer</h3>
+                                            <p class="exp-company"><a target="_blank" href="https://www.linkedin.com/company/infinitusgo/">Infinitus GO</a> &middot; &#x1F1E7;&#x1F1F7;</p>
+                                        </div>
+                                    </div>
+                                    <p class="exp-copy">Built a web platform to help the trader's operation. Architected a trading bot's framework for concurrent and real time machine state transactions, using WebSocket integration with foreign cryptocurrency exchanges like Binance and Huobi.</p>
+                                    <ul class="exp-stack">
+                                        <li>Python</li>
+                                        <li>Angular</li>
+                                        <li>TypeScript</li>
+                                        <li>Chrome extension</li>
+                                        <li>Java</li>
+                                        <li>Elixir</li>
+                                        <li>AWS</li>
+                                    </ul>
+                                    <details class="exp-about">
+                                        <summary>About Infinitus GO</summary>
+                                        <p>A financial market investing startup needing to automate and improve operations at the Cryptocurrency financial market.</p>
+                                    </details>
+                                </div>
+                            </li>
+                            <!-- Work No. 4 -->
+                            <li class="exp-role">
+                                <p class="exp-when">Jan 2017 &mdash; Jun 2019</p>
+                                <div class="exp-role-body">
+                                    <div class="exp-role-head">
+                                        <img loading="lazy" class="exp-logo" src="/public/images/brands/quero.webp" alt="Quero Education logo" width="44" height="44">
+                                        <div>
+                                            <h3>Intern Web Developer &rarr; Full-Stack Web Developer &rarr; Tech-Lead</h3>
+                                            <p class="exp-company"><a target="_blank" href="http://quero.education">Quero Educa&ccedil;&atilde;o</a> &middot; &#x1F1E7;&#x1F1F7;</p>
+                                        </div>
+                                    </div>
+                                    <p class="exp-copy">Joined the company as an intern web developer, being hired as a developer after 6 months in the company.</p>
+                                    <p class="exp-step">Full-Stack Web Developer</p>
+                                    <p class="exp-copy">Joined the CRM squad (Customer Relationship Management) developing tools to attract, track and qualify new users. Brokedown the monolith into many microservices applications using best practices and terraform.</p>
+                                    <p class="exp-step">Tech-Lead</p>
+                                    <p class="exp-copy">Technical Lead responsible for optimizing the performance and memory of a production project aimed to launch marketing campaigns to more than 600,000 customers every day.</p>
+                                    <ul class="exp-stack">
+                                        <li>Ruby on Rails</li>
+                                        <li>Elixir</li>
+                                        <li>Vue.js</li>
+                                        <li>Sidekiq</li>
+                                        <li>RSpec</li>
+                                        <li>Docker</li>
+                                        <li>AWS</li>
+                                        <li>Terraform</li>
+                                    </ul>
+                                    <details class="exp-about">
+                                        <summary>About Quero Educa&ccedil;&atilde;o</summary>
+                                        <p>Quero Education is an online marketplace for college programs in Brazil. It helps students search, compare and enroll in programs in over 1200 partner colleges, saving money on tuition.</p>
+                                    </details>
+                                </div>
+                            </li>
+                            <!-- Work No. 5 -->
+                            <li class="exp-role">
+                                <p class="exp-when">Jan 2016 &mdash; Dec 2016</p>
+                                <div class="exp-role-body">
+                                    <div class="exp-role-head">
+                                        <img loading="lazy" class="exp-logo" src="/public/images/brands/buson.webp" alt="Buson logo" width="44" height="44">
+                                        <div>
+                                            <h3>Intern Mobile Developer</h3>
+                                            <p class="exp-company"><a target="_blank" href="https://www.buson.com.br">Buson</a> &middot; &#x1F1E7;&#x1F1F7;</p>
+                                        </div>
+                                    </div>
+                                    <p class="exp-copy">Internship experience developing from scratch a native iOS application. I also built internal tools as a backend web developer for some time.</p>
+                                    <ul class="exp-stack">
+                                        <li>Objective-C</li>
+                                        <li>Swift</li>
+                                        <li>Xcode</li>
+                                        <li>Spring</li>
+                                        <li>Java</li>
+                                        <li>Groovy</li>
+                                    </ul>
+                                    <details class="exp-about">
+                                        <summary>About Buson</summary>
+                                        <p>Buson is an online marketplace that sells bus tickets in Brazil, with over 200 integrations and 4000 destinations.</p>
+                                    </details>
+                                </div>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <div class="exp-panel" role="tabpanel" id="exp-panel-study" aria-labelledby="exp-tab-study" hidden>
+                        <ol class="exp-list">
+                            <!-- Study No. 1 -->
+                            <li class="exp-role">
+                                <p class="exp-when">Jan 2025 &mdash; Jan 2026</p>
+                                <div class="exp-role-body">
+                                    <div class="exp-role-head">
+                                        <img loading="lazy" class="exp-logo" src="/public/images/brands/unipds.webp" alt="UNIPDS logo" width="44" height="44">
+                                        <div>
+                                            <h3>Postgraduate Degree, Applied AI Engineering</h3>
+                                            <p class="exp-company"><a target="_blank" href="https://unipds.com.br/">UNIPDS</a> &middot; &#x1F1E7;&#x1F1F7;</p>
+                                        </div>
+                                    </div>
+                                    <details class="exp-about">
+                                        <summary>About the programme</summary>
+                                        <p>Postgraduate program focused on building real-world AI solutions, covering LLMs, LangChain, RAG, autonomous agents, MCP, system architecture, and practical industry applications.</p>
+                                    </details>
+                                </div>
+                            </li>
+                            <!-- Study No. 2 -->
+                            <li class="exp-role">
+                                <p class="exp-when">Sep 2023 &mdash; Sep 2025</p>
+                                <div class="exp-role-body">
+                                    <div class="exp-role-head">
+                                        <img loading="lazy" class="exp-logo" src="/public/images/brands/mtu.webp" alt="Munster Technological University logo" width="44" height="44">
+                                        <div>
+                                            <h3>MSc in Software Architecture &amp; Design</h3>
+                                            <p class="exp-company"><a target="_blank" href="https://www.mtu.ie/">Munster Technological University</a> &middot; Remote &#x1F1EE;&#x1F1EA;</p>
+                                        </div>
+                                    </div>
+                                    <p class="exp-award"><a target="_blank" href="https://www.mtu.ie/">Academic Excellence Award</a></p>
+                                    <details class="exp-about">
+                                        <summary>About the programme</summary>
+                                        <p>The MSc in Software Architecture &amp; Design programme is an advanced industry-focused programme that addresses the skills gap of software developers and/or architects in the face of evolving software development practices.</p>
+                                    </details>
+                                </div>
+                            </li>
+                            <!-- Study No. 3 -->
+                            <li class="exp-role">
+                                <p class="exp-when">Jan 2015 &mdash; Dec 2015</p>
+                                <div class="exp-role-body">
+                                    <div class="exp-role-head">
+                                        <img loading="lazy" class="exp-logo" src="/public/images/brands/ita.webp" alt="ITA logo" width="44" height="44">
+                                        <div>
+                                            <h3>Research and Development Intern</h3>
+                                            <p class="exp-company"><a target="_blank" href="http://www.ita.br">ITA</a> &middot; &#x1F1E7;&#x1F1F7;</p>
+                                        </div>
+                                    </div>
+                                    <p class="exp-copy">Joined the undergraduate research mentorship program at ITA, developed software projects related to academic research. Published articles in IEEE and Latin American Journal of Physics Education.</p>
+                                    <ul class="exp-links">
+                                        <li><a target="_blank" href="https://ieeexplore.ieee.org/document/7822920/">Asynchronous Finite State Machines</a></li>
+                                        <li><a target="_blank" href="https://www.researchgate.net/publication/264120705_Simulacoes_do_Mathematica_aplicadas_ao_ensino_de_fisica">Physics simulation article</a></li>
+                                        <li><a target="_blank" href="https://www.researchgate.net/publication/264120801_Obtencao_da_temperatura_de_microplasmas_a_partir_das_linhas_de_espectro">Measuring microplasma temperature</a></li>
+                                    </ul>
+                                </div>
+                            </li>
+                            <!-- Study No. 4 -->
+                            <li class="exp-role">
+                                <p class="exp-when">Jan 2013 &mdash; Dec 2017</p>
+                                <div class="exp-role-body">
+                                    <div class="exp-role-head">
+                                        <img loading="lazy" class="exp-logo" src="/public/images/brands/ita.webp" alt="ITA logo" width="44" height="44">
+                                        <div>
+                                            <h3>Computer Engineering</h3>
+                                            <p class="exp-company"><a target="_blank" href="http://www.ita.br">ITA</a> &middot; &#x1F1E7;&#x1F1F7;</p>
+                                        </div>
+                                    </div>
+                                    <p class="exp-copy">After learning how to develop, I never stopped anymore. Graduated as a Computer engineer (with grades award) at ITA - Aeronautics Institute of Technology.</p>
+                                    <p class="exp-award"><a target="_blank" href="http://www.ita.br/noticias169">Professor Celso de Renna e Souza award <b>(Best computer engineering student)</b></a></p>
+                                </div>
+                            </li>
+                            <!-- Study No. 5 -->
+                            <li class="exp-role">
+                                <p class="exp-when">Jan 2001 &mdash; Dec 2012</p>
+                                <div class="exp-role-body">
+                                    <div class="exp-role-head">
+                                        <span class="exp-logo exp-logo--icon" aria-hidden="true"><svg class="icon-glyph"><use href="#i-cap"/></svg></span>
+                                        <div>
+                                            <h3>Student</h3>
+                                            <p class="exp-company"><a target="_blank" href="public/maximus.pdf#page=7">Maximus</a> &middot; &#x1F1E7;&#x1F1F7;</p>
+                                        </div>
+                                    </div>
+                                    <p class="exp-copy">I always loved physics and math, solving puzzles used to be my hobby. After years of dedication, I participated and won awards on national olympiads:</p>
+                                    <ul class="exp-links">
+                                        <li>Gold Medal - Brazilian Physics Olympiad - OBF 2012</li>
+                                        <li>Gold Medal - Brazilian Astronomy Olympiad - OBA 2012</li>
+                                    </ul>
+                                </div>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <div class="exp-panel" role="tabpanel" id="exp-panel-hobbies" aria-labelledby="exp-tab-hobbies" hidden>
+                        <svg class="exp-doodle" viewBox="0 0 360 900" aria-hidden="true" focusable="false">
+                            <g stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                                <!-- Sheet music -->
+                                <path d="M34 66 C 96 60, 166 70, 228 65 C 272 61, 306 66, 330 63"/>
+                                <path d="M34 80 C 98 75, 164 84, 230 79 C 276 75, 308 80, 330 77"/>
+                                <path d="M34 94 C 96 90, 168 98, 232 93 C 278 89, 306 94, 330 91"/>
+                                <path d="M34 108 C 100 104, 166 112, 228 107 C 274 103, 308 108, 330 105"/>
+                                <path d="M34 122 C 94 118, 170 126, 234 121 C 278 117, 306 122, 330 119"/>
+                                <ellipse cx="116" cy="94" rx="9" ry="6.5" transform="rotate(-18 116 94)"/>
+                                <path d="M125 92 V50"/>
+                                <path d="M125 50 C 136 54, 142 62, 139 72"/>
+                                <ellipse cx="186" cy="108" rx="9" ry="6.5" transform="rotate(-18 186 108)"/>
+                                <path d="M195 106 V64"/>
+                                <ellipse cx="258" cy="94" rx="8.5" ry="6" transform="rotate(-18 258 94)"/>
+                                <path d="M266.5 92 V58"/>
+                                <ellipse cx="300" cy="80" rx="8.5" ry="6" transform="rotate(-18 300 80)"/>
+                                <path d="M308.5 78 V44"/>
+                                <path d="M266.5 58 L308.5 44"/>
+                                <path d="M266.5 68 L308.5 54"/>
+                                <!-- Piano keys -->
+                                <rect x="62" y="170" width="236" height="64" rx="7"/>
+                                <path d="M91.5 170 V234 M121 170 V234 M150.5 170 V234 M180 170 V234 M209.5 170 V234 M239 170 V234 M268.5 170 V234"/>
+                                <path d="M85 170 V208 H98 V170"/>
+                                <path d="M114.5 170 V208 H127.5 V170"/>
+                                <path d="M173.5 170 V208 H186.5 V170"/>
+                                <path d="M203 170 V208 H216 V170"/>
+                                <path d="M232.5 170 V208 H245.5 V170"/>
+                                <!-- Open book -->
+                                <path d="M56 322 C 96 306, 132 310, 166 324 L166 406 C 132 392, 96 388, 56 402 Z"/>
+                                <path d="M166 324 C 200 310, 236 306, 276 322 L276 402 C 236 388, 200 392, 166 406 Z"/>
+                                <path d="M166 324 V406"/>
+                                <path d="M74 340 C 100 332, 126 334, 150 344"/>
+                                <path d="M74 356 C 100 348, 126 350, 150 360"/>
+                                <path d="M74 372 C 100 364, 126 366, 150 376"/>
+                                <path d="M182 344 C 206 334, 232 332, 258 340"/>
+                                <path d="M182 360 C 206 350, 232 348, 258 356"/>
+                                <path d="M182 376 C 206 366, 232 364, 258 372"/>
+                                <path d="M222 308 V352 L231 344 L240 352 V310"/>
+                                <!-- Enso and plant -->
+                                <path d="M236 470 C 250 502, 238 536, 210 544 C 180 552, 148 534, 142 504 C 136 472, 160 446, 190 442 C 214 439, 236 452, 242 470"/>
+                                <path d="M110 560 C 112 530, 116 506, 122 486"/>
+                                <path d="M118 500 C 106 492, 100 480, 102 468 C 114 472, 122 482, 122 494"/>
+                                <path d="M116 520 C 128 512, 136 500, 136 488 C 126 490, 118 500, 116 512"/>
+                                <path d="M113 540 C 102 534, 96 524, 98 514 C 108 518, 114 528, 115 538"/>
+                                <!-- Monitor -->
+                                <rect x="118" y="626" width="164" height="102" rx="9"/>
+                                <path d="M200 728 V746 M168 746 H232"/>
+                                <path d="M186 656 L218 674 L186 692 Z"/>
+                                <!-- Flame -->
+                                <path d="M266 862 C 242 842, 240 816, 256 798 C 258 816, 266 820, 272 810 C 278 828, 282 848, 266 862 Z"/>
+                                <path d="M266 846 C 256 838, 256 824, 264 814 C 274 824, 274 838, 266 846 Z"/>
+                                <!-- Sparks -->
+                                <path d="M50 250 V262 M44 256 H56"/>
+                                <path d="M320 262 V274 M314 268 H326"/>
+                                <path d="M44 440 V452 M38 446 H50"/>
+                                <path d="M320 586 V598 M314 592 H326"/>
+                                <path d="M72 780 V792 M66 786 H78"/>
+                                <path d="M310 880 V892 M304 886 H316"/>
+                                <circle cx="330" cy="380" r="3"/>
+                                <circle cx="30" cy="600" r="3"/>
+                            </g>
+                        </svg>
+                        <ol class="exp-list">
+                            <!-- Hobby No. 1 -->
+                            <li class="exp-role">
+                                <p class="exp-when">2023 &mdash; now</p>
+                                <div class="exp-role-body">
+                                    <div class="exp-role-head">
+                                        <span class="exp-logo exp-logo--icon" aria-hidden="true"><svg class="icon-glyph"><use href="#i-music"/></svg></span>
+                                        <div><h3>Piano</h3></div>
+                                    </div>
+                                    <p class="exp-copy">Learning one piece at a time — badly enough to keep it fun, seriously enough to keep going.</p>
+                                </div>
+                            </li>
+                            <!-- Hobby No. 2 -->
+                            <li class="exp-role">
+                                <p class="exp-when">2022 &mdash; now</p>
+                                <div class="exp-role-body">
+                                    <div class="exp-role-head">
+                                        <span class="exp-logo exp-logo--icon" aria-hidden="true"><svg class="icon-glyph"><use href="#i-leaf"/></svg></span>
+                                        <div><h3>Meditation</h3></div>
+                                    </div>
+                                    <p class="exp-copy">A daily pause to notice where attention wandered and gently bring it back.</p>
+                                </div>
+                            </li>
+                            <!-- Hobby No. 3 -->
+                            <li class="exp-role">
+                                <p class="exp-when">2018 &mdash; 2020</p>
+                                <div class="exp-role-body">
+                                    <div class="exp-role-head">
+                                        <span class="exp-logo exp-logo--icon" aria-hidden="true"><svg class="icon-glyph"><use href="#i-flame"/></svg></span>
+                                        <div><h3>Karate</h3></div>
+                                    </div>
+                                    <p class="exp-copy">Two years of training that taught me more about posture, patience and repetition than about punching.</p>
+                                </div>
+                            </li>
+                            <!-- Hobby No. 4 -->
+                            <li class="exp-role">
+                                <p class="exp-when">2010 &mdash; now</p>
+                                <div class="exp-role-body">
+                                    <div class="exp-role-head">
+                                        <span class="exp-logo exp-logo--icon" aria-hidden="true"><svg class="icon-glyph"><use href="#i-monitor"/></svg></span>
+                                        <div><h3>Anime</h3></div>
+                                    </div>
+                                    <p class="exp-copy">A long-running supply of good stories, great soundtracks and lessons in pacing.</p>
+                                </div>
+                            </li>
+                            <!-- Hobby No. 5 -->
+                            <li class="exp-role">
+                                <p class="exp-when">2007 &mdash; now</p>
+                                <div class="exp-role-body">
+                                    <div class="exp-role-head">
+                                        <span class="exp-logo exp-logo--icon" aria-hidden="true"><svg class="icon-glyph"><use href="#i-book"/></svg></span>
+                                        <div><h3>Books</h3></div>
+                                    </div>
+                                    <p class="exp-copy">Mostly non-fiction on systems, people and craft &mdash; and fiction whenever the brain needs a different puzzle.</p>
+                                </div>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <p class="exp-total"><span class="exp">10</span>+ years as Software Engineer &middot; <a target="_blank" href="https://www.linkedin.com/in/felipe-tuyama">LinkedIn</a></p>
+                </div>
             </div>
-            <!-- start timeline -->
-            <div class="timeline wow fadeIn" data-wow-duration="0.25s" data-wow-offset="200">
-                <!-- Event No. 0 -->
-                <div class="timeline-block clearfix wow fadeInRight" data-wow-duration="0.25s" data-wow-offset="200">
-                    <a target="_blank" href="public/maximus.pdf#page=7">
-                        <div class="brand big icon">
-                            <svg class="icon-glyph" aria-hidden="true"><use href="#i-cap"/></svg>
-                        </div>
-                        <div class="content right round-corners">
-                            <h3 class="link-effect">Maximus</h3>
-                            <span class="duration">( Jan. 2001 : Dec 2012 ) 🇧🇷</span>
-                            <span class="job-title"> Student </span>
-                            <p>
-                                I always loved physics and math, solving puzzles used to be my hobby. After years of dedication,
-                                I participated and won awards on national olympiads:
-                                <br><br>
-                                <ul>
-                                    <li>Gold Medal - Brazilian Physics Olympiad - OBF 2012</li>
-                                    <li>Gold Medal - Brazilian Astronomy Olympiad - OBA 2012</li>
-                                </ul>
-                            </p>
-                        </div>
-                    </a>
-                </div>
-                <!-- Event No. 1 -->
-                <div class="timeline-block clearfix wow fadeInLeft" data-wow-duration="0.5s" data-wow-offset="200">
-                    <a target="_blank" href="http://www.ita.br">
-                        <img loading="lazy" class="brand big" src="/public/images/brands/ita.webp" alt="ITA brand" width="75" height="75">
-                        <div class="content left round-corners">
-                            <h3 class="link-effect">ITA</h3>
-                            <span class="duration">( Jan. 2013 : Dec 2017 ) 🇧🇷</span>
-                            <span class="job-title"> Computer Engineer </span>
-                            <p>
-                                After learning how to develop, I never stopped anymore. Graduated as a Computer engineer
-                                (with grades award) at ITA - Aeronautics Institute of Technology.
-                                <br><br>
-                                <a target="_blank" href="http://www.ita.br/noticias169" class="highlight link-effect">Professor Celso de Renna e Souza award
-                                    <br><b>(Best computer engineering student)</b>
-                                </a>
-                            </p>
-                        </div>
-                    </a>
-                </div>
-                <!-- Event No. 2 -->
-                <div class="timeline-block clearfix wow fadeInRight" data-wow-duration="0.5s" data-wow-offset="200">
-                    <a target="_blank" href="http://www.ita.br">
-                        <img loading="lazy" class="brand big" src="/public/images/brands/ita.webp" alt="ITA brand" width="75" height="75">
-                        <div class="content right round-corners">
-                            <h3 class="link-effect">ITA</h3>
-                            <span class="duration">( Jan. 2015 : Dec 2015 ) 🇧🇷</span>
-                            <span class="job-title"> Research and Development Intern </span>
-                            <p>
-                                Joined the undergraduate research mentorship program at ITA, developed software projects related
-                                to academic research. Published articles in IEEE and Latin American Journal of Physics Education.
-                                <br><br>
-                                <ul>
-                                    <li><a target="_blank" href="https://ieeexplore.ieee.org/document/7822920/" class="highlight link-effect">Asynchronous Finite State Machines</a></li>
-                                    <li><a target="_blank" href="https://www.researchgate.net/publication/264120705_Simulacoes_do_Mathematica_aplicadas_ao_ensino_de_fisica" class="highlight link-effect">Physics simulation article</a></li>
-                                    <li><a target="_blank" href="https://www.researchgate.net/publication/264120801_Obtencao_da_temperatura_de_microplasmas_a_partir_das_linhas_de_espectro" class="highlight link-effect">Measuring microplasma temperature</a></li>
-                                </ul>
-                            </p>
-                        </div>
-                    </a>
-                </div>
-                <!-- Event No. 3 -->
-                <div class="timeline-block clearfix wow fadeInLeft" data-wow-duration="1.0s" data-wow-offset="200">
-                    <a target="_blank" href="https://www.buson.com.br">
-                        <img loading="lazy" class="brand" src="/public/images/brands/buson.webp" alt="Buson brand" width="75" height="75">
-                        <div class="content left round-corners">
-                            <h3 class="link-effect">Buson</h3>
-                            <span class="duration">( Jan. 2016 : Dec. 2016  ) 🇧🇷</span>
-                            <span class="job-title"> Intern Mobile developer</span>
-                            <p>
-                                Buson is an online marketplace that sells bus tickets in Brazil, with over 200 integrations and 4000 destinations.
-                            </p>
-                            <br>
-                            <p>
-                                Internship experience developing from scratch a native iOS application. I also built internal tools as a backend web developer for some time.
-                            </p>
-                            <br>
-                            <p>
-                                <b>Tech-stack</b>: Objective-C, Swift, Xcode, Spring, Java, Groovy
-                            </p>
-                        </div>
-                    </a>
-                </div>
-                <!-- Event No. 4 -->
-                <div class="timeline-block clearfix wow fadeInRight" data-wow-duration="1.5s" data-wow-offset="200">
-                    <a target="_blank" href="http://quero.education">
-                        <img loading="lazy" class="brand" src="/public/images/brands/quero.webp" alt="Quero Education brand" width="75" height="75">
-                        <div class="content right round-corners">
-                            <h3 class="link-effect">Quero Educação</h3>
-                            <span class="duration">( Jan. 2017 : June 2019 ) 🇧🇷</span>
-                            <span class="job-title"> Intern Web Developer</span>
-                            <p>
-                                Quero Education is an online marketplace for college programs in Brazil. It helps
-                                students search, compare and enroll in programs in over 1200 partner colleges,
-                                saving money on tuition.
-                            </p>
-                            <br>
-                            <p>
-                                Joined the company as an intern web developer, being hired as a developer after 6 months in the company.
-                            </p>
-
-                            <hr>
-                            <span class="job-title"> Full-Stack Web Developer</span>
-                            <p>
-                                Joined the CRM squad (Customer Relationship Management) developing tools to attract, track and qualify new users. Brokedown the monolith into many microservices applications using best practices and terraform.
-                            </p>
-
-			                <hr>
-                            <span class="job-title"> Tech-Lead</span>
-			                <p>
-                                 Technical Lead responsible for optimizing the performance and memory of a production project aimed to launch marketing campaigns to more than 600,000 customers every day.
-                            </p>
-                            <br>
-                            <p>
-                                <b>Tech-stack</b>: Ruby on Rails, Elixir, Vue.js, Sidekiq, RSpec, Docker, AWS, Terraform
-                            </p>
-                        </div>
-                    </a>
-                </div>
-                <!-- Event No. 5 -->
-                <div class="timeline-block clearfix wow fadeInLeft" data-wow-duration="1.5s" data-wow-offset="200">
-                    <a target="_blank" href="https://www.linkedin.com/company/infinitusgo/">
-                        <img loading="lazy" class="brand" src="/public/images/brands/infinitusgo.webp" alt="Infinitus GO brand" width="75" height="75">
-                        <div class="content left round-corners">
-                            <h3 class="link-effect">Infinitus GO</h3>
-                            <span class="duration">( Jun. 2019 : Feb 2020 ) 🇧🇷</span>
-                            <span class="job-title"> Senior Software Developer</span>
-                            <p>
-                                A financial market investing startup needing to automate and improve operations at the Cryptocurrency financial market.
-                            </p>
-                            <br>
-                            <p>
-                                Built a web platform to help the trader's operation. Architected a trading bot's framework for concurrent and real time machine state transactions, using WebSocket integration with foreign cryptocurrency exchanges like Binance and Huobi.
-                            </p>
-                            <br>
-                            <p>
-                                <b>Tech-stack</b>: Python, Angular, Typescript, Chrome extension, Java, Elixir, AWS
-                            </p>
-                        </div>
-                    </a>
-                </div>
-                <!-- Event No. 6 -->
-                <div class="timeline-block clearfix wow fadeInRight" data-wow-duration="1.5s" data-wow-offset="200">
-                    <a target="_blank" href="https://www.thetrainline.com">
-                        <img loading="lazy" class="brand" src="/public/images/brands/trainline.webp" alt="Trainline brand" width="75" height="75">
-                        <div class="content right round-corners">
-                            <h3 class="link-effect">Trainline</h3>
-                            <span class="duration">( Feb 2020 : June 2023 ) Remote 🇬🇧</span>
-                            <span class="job-title"> Software Engineer</span>
-                            <p>
-                                Trainline is the leading independent rail and coach travel platform selling rail and coach tickets to millions of travellers worldwide and across Europe.
-                            </p>
-                            <br>
-                            <p>
-                                Working in an international team at Trainline (UK, FR, and BR members). Responsible for maintaining and improving train carrier integrations and their stations. Also designed and developed a new carrier integration.
-                            </p>
-                            <hr>
-                            <span class="job-title"> Software Engineering Team Lead</span>
-                            <p>
-                                Promoted to Engineering Team Lead, responsible for maintaining and improving 5 vendor integrations.
-                            </p>
-                            <br>
-                            <p>
-                                Responsible for reducing Trainline's financial loss by 137,000 € / month, by designing a new asynchronous and fault-tolerant refunding operation.
-                            </p>
-                            <br>
-                            <p>
-                                <b>Tech-stack</b>: Ruby, Rack, Minitest, Kibana, React, AWS, Terraform
-                            </p>
-                        </div>
-                    </a>
-                    <a target="_blank" href="https://www.vigil.global">
-                        <img loading="lazy" class="brand small" src="/public/images/brands/vigil.webp" alt="Vigil brand" width="25" height="25">
-                    </a>
-                </div>
-                <!-- Event No. 7 -->
-                <div class="timeline-block clearfix wow fadeInLeft" data-wow-duration="1.5s" data-wow-offset="200">
-                    <a target="_blank" href="https://www.thereformation.com/">
-                        <img loading="lazy" class="brand" src="/public/images/brands/reformation.webp" alt="The Reformation brand" width="75" height="75">
-                        <div class="content left round-corners">
-                            <h3 class="link-effect">The Reformation <span class="current-role">Current</span></h3>
-                            <span class="duration">( June 2023 : Now ) Remote 🇺🇸</span>
-                            <span class="job-title"> Senior Software Engineer</span>
-                            <p>
-                                Founded in 2009, Reformation is a revolutionary lifestyle brand that proves fashion and sustainability can coexist.
-                            </p>
-                            <br>
-                            <p>
-                                Reformation combines stylish, vintage-inspired designs with sustainable practices, releasing limited-edition collections for individuals who want to look beautiful and live sustainably.
-                            </p>
-                            <br>
-                            <p>
-                                <b>Tech-stack</b>: Ruby on Rails, Rspec, Vue.js, AWS, AWS Lambda
-                            </p>
-                        </div>
-                    </a>
-                    <a target="_blank" href="https://www.teaminternational.com">
-                        <img loading="lazy" class="brand small" src="/public/images/brands/teaminternational.webp" alt="Team International brand" width="25" height="25">
-                    </a>
-                </div>
-                <!-- Event No. 8 -->
-                <div class="timeline-block clearfix wow fadeInRight" data-wow-duration="1.5s" data-wow-offset="200">
-                    <a target="_blank" href="https://www.mtu.ie/">
-                        <img loading="lazy" class="brand" src="/public/images/brands/mtu.webp" alt="Munster Technological University brand" width="75" height="75">
-                        <div class="content right round-corners">
-                            <h3 class="link-effect">Munster Technological University</h3>
-                            <span class="duration">( September 2023 : September 2025 ) Remote 🇮🇪</span>
-                            <span class="job-title"> MSc in Software Architecture & Design </span>
-                            <p>
-                                The MSc in Software Architecture & Design programme is an advanced industry-focused programme that addresses the skills gap of software developers and/or architects in the face of evolving software development practices.
-                            </p>
-                        </div>
-                    </a>
-                </div>
-                <!-- Event No. 9 -->
-                <div class="timeline-block clearfix wow fadeInLeft" data-wow-duration="1.5s" data-wow-offset="200">
-                    <a target="_blank" href="https://unipds.com.br/">
-                      <img loading="lazy" class="brand" src="/public/images/brands/unipds.webp" alt="UNIPDS brand" width="75" height="75">
-                        <div class="content left round-corners">
-                            <h3 class="link-effect">UNIPDS</h3>
-                            <span class="duration">( Jan. 2025 : Jan. 2026 ) 🇧🇷</span>
-                            <span class="job-title"> Postgraduate Degree, Applied AI Engineering </span>
-                            <p>
-                                Postgraduate program focused on building real-world AI solutions, covering LLMs, LangChain, RAG, autonomous agents, MCP, system architecture, and practical industry applications.
-                            </p>
-                        </div>
-                    </a>
-                </div>
-            </div>
-            <!-- End Timeline -->
-        </div>
-
-        <div class="experience-section">
-            <p><b>Total Experience Time</b></p>
-            <div class="heading-line"></div>
-            <p class="experience-text"><span class="exp">10</span>+ years
-                <a target="_blank" href="https://www.linkedin.com/in/felipe-tuyama">
-                    <span class="highlight">as Software Engineer</span>
-                </a>
-            </p>
         </div>
     </div>
     <!-- End Experience Section -->
@@ -866,7 +998,7 @@
                         <div class="project-links"><a target="_blank" rel="noopener noreferrer" href="https://github.com/ftuyama/stonks" aria-label="View stonks on GitHub"><svg class="icon-glyph icon-glyph--xs icon-glyph--brand" aria-hidden="true"><use href="#i-github"/></svg></a><a target="_blank" rel="noopener noreferrer" href="https://ftuyama.github.io/stonks/"><span class="sr-only">Live demo</span><svg class="icon-glyph icon-glyph--xs" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></div>
                     </div>
                 </article>
-                <article class="project-card project-card--silent-dungeon">
+                <article class="project-card project-card--silent-dungeon project-card--extra">
                     <div class="project-cover">
                         <div class="project-cover-row">
                             <h3 class="project-name"><a class="project-card-title" target="_blank" rel="noopener noreferrer" href="https://ftuyama.github.io/silent-dungeon">silent-dungeon</a></h3>
@@ -883,7 +1015,7 @@
                         <div class="project-links"><a target="_blank" rel="noopener noreferrer" href="https://github.com/ftuyama/silent-dungeon" aria-label="View silent-dungeon on GitHub"><svg class="icon-glyph icon-glyph--xs icon-glyph--brand" aria-hidden="true"><use href="#i-github"/></svg></a><a target="_blank" rel="noopener noreferrer" href="https://ftuyama.github.io/silent-dungeon"><span class="sr-only">Live demo</span><svg class="icon-glyph icon-glyph--xs" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></div>
                     </div>
                 </article>
-                <article class="project-card project-card--reauth">
+                <article class="project-card project-card--reauth project-card--extra">
                     <div class="project-cover">
                         <div class="project-cover-row">
                             <h3 class="project-name"><a class="project-card-title" target="_blank" rel="noopener noreferrer" href="https://ftuyama.github.io/google-reauth-extension/">google-reauth-extension</a></h3>
@@ -900,7 +1032,7 @@
                         <div class="project-links"><a target="_blank" rel="noopener noreferrer" href="https://github.com/ftuyama/google-reauth-extension" aria-label="View google-reauth-extension on GitHub"><svg class="icon-glyph icon-glyph--xs icon-glyph--brand" aria-hidden="true"><use href="#i-github"/></svg></a><a target="_blank" rel="noopener noreferrer" href="https://ftuyama.github.io/google-reauth-extension/"><span class="sr-only">Live demo</span><svg class="icon-glyph icon-glyph--xs" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></div>
                     </div>
                 </article>
-                <article class="project-card project-card--estoico">
+                <article class="project-card project-card--estoico project-card--extra">
                     <div class="project-cover">
                         <div class="project-cover-row">
                             <h3 class="project-name"><a class="project-card-title" target="_blank" rel="noopener noreferrer" href="https://ftuyama.github.io/estoico/">estoico</a></h3>
@@ -918,6 +1050,18 @@
                     </div>
                 </article>
             </div>
+            <button class="project-more" type="button">
+                <span class="project-more-stack" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                </span>
+                <span class="project-more-body">
+                    <span class="project-more-title">Three more projects</span>
+                    <span class="project-more-names">silent-dungeon · google-reauth-extension · estoico</span>
+                </span>
+                <span class="project-more-arrow" aria-hidden="true">
+                    <svg class="icon-glyph"><use href="#i-chevron"/></svg>
+                </span>
+            </button>
 
         <!-- Certificates -->
         <div class="certificates center" hidden>
@@ -1226,12 +1370,12 @@
                         <span class="lang-cefr">C2</span>
                     </div>
                     <div class="lang-row">
-                        <span class="lang-name">Japanese</span>
-                        <span class="lang-level">Elementary</span>
-                        <span class="lang-cefr">A2</span>
+                        <span class="lang-name">Spanish</span>
+                        <span class="lang-level">Intermediate</span>
+                        <span class="lang-cefr">B1</span>
                     </div>
                     <div class="lang-row">
-                        <span class="lang-name">Spanish</span>
+                        <span class="lang-name">Japanese</span>
                         <span class="lang-level">Elementary</span>
                         <span class="lang-cefr">A2</span>
                     </div>
@@ -1246,92 +1390,131 @@
     </div>
     <!-- End Technical Skills Section -->
     <!-- Start Services Section -->
-    <div class="services center" id="services">
+    <div class="services" id="services">
         <div class="container">
             <!-- Title -->
-            <div class="title wow fadeIn" data-wow-duration="0.5s" data-wow-offset="200">
-                <p class="section-eyebrow">Services</p>
-                <h2 class="h2">What I do</h2>
-                <div class="heading-line"></div>
-                <p class="main-para">Four ways I turn fuzzy problems into products people rely on.</p>
+            <div class="services-head wow fadeIn" data-wow-duration="0.5s" data-wow-offset="200">
+                <div class="services-head-title">
+                    <p class="section-eyebrow">Services</p>
+                    <h2 class="services-title">What I do</h2>
+                </div>
+                <p class="services-lede">Four ways I turn fuzzy problems into products people rely on.</p>
             </div>
-            <div class="row g-4 services-grid">
+            <ol class="services-list">
                 <!-- Service No. 1 -->
-                <div class="col-lg-3 col-md-6">
-                    <article class="service-card wow fadeInUp" data-wow-duration="0.5s" data-wow-offset="200">
-                        <div class="service-head">
-                            <span class="service-icon"><svg class="icon-glyph" aria-hidden="true"><use href="#i-bulb"/></svg></span>
-                            <span class="service-index">01</span>
-                        </div>
-                        <h3>AI-powered solutions</h3>
+                <li class="service wow fadeInUp" data-wow-duration="0.5s" data-wow-offset="200">
+                    <div class="service-marker">
+                        <span class="service-icon"><svg class="icon-glyph" aria-hidden="true"><use href="#i-bulb"/></svg></span>
+                        <span class="service-index">01</span>
+                    </div>
+                    <h3>AI-powered solutions</h3>
+                    <div class="service-body">
                         <p>Practical AI tools and automations that turn messy, manual work into experiences people actually reach for.</p>
                         <ul class="service-tags">
                             <li>LLM apps</li>
                             <li>Automation</li>
                         </ul>
-                    </article>
-                </div>
+                    </div>
+                </li>
                 <!-- Service No. 2 -->
-                <div class="col-lg-3 col-md-6">
-                    <article class="service-card wow fadeInUp" data-wow-duration="0.6s" data-wow-offset="200">
-                        <div class="service-head">
-                            <span class="service-icon"><svg class="icon-glyph" aria-hidden="true"><use href="#i-monitor"/></svg></span>
-                            <span class="service-index">02</span>
-                        </div>
-                        <h3>Product engineering</h3>
+                <li class="service wow fadeInUp" data-wow-duration="0.6s" data-wow-offset="200">
+                    <div class="service-marker">
+                        <span class="service-icon"><svg class="icon-glyph" aria-hidden="true"><use href="#i-monitor"/></svg></span>
+                        <span class="service-index">02</span>
+                    </div>
+                    <h3>Product engineering</h3>
+                    <div class="service-body">
                         <p>From first sketch to shipped feature: I build the thing, then stay to make it fast, resilient and easy to evolve.</p>
                         <ul class="service-tags">
                             <li>0&nbsp;&rarr;&nbsp;1</li>
                             <li>Delivery</li>
                         </ul>
-                    </article>
-                </div>
+                    </div>
+                </li>
                 <!-- Service No. 3 -->
-                <div class="col-lg-3 col-md-6">
-                    <article class="service-card wow fadeInUp" data-wow-duration="0.7s" data-wow-offset="200">
-                        <div class="service-head">
-                            <span class="service-icon"><svg class="icon-glyph" aria-hidden="true"><use href="#i-code"/></svg></span>
-                            <span class="service-index">03</span>
-                        </div>
-                        <h3>Software architecture</h3>
+                <li class="service wow fadeInUp" data-wow-duration="0.7s" data-wow-offset="200">
+                    <div class="service-marker">
+                        <span class="service-icon"><svg class="icon-glyph" aria-hidden="true"><use href="#i-code"/></svg></span>
+                        <span class="service-index">03</span>
+                    </div>
+                    <h3>Software architecture</h3>
+                    <div class="service-body">
                         <p>Decisions made before the first line of code: systems that stay simple, scale when needed and read clearly to the next engineer.</p>
                         <ul class="service-tags">
                             <li>Systems</li>
                             <li>Scale</li>
                         </ul>
-                    </article>
-                </div>
+                    </div>
+                </li>
                 <!-- Service No. 4 -->
-                <div class="col-lg-3 col-md-6">
-                    <article class="service-card wow fadeInUp" data-wow-duration="0.8s" data-wow-offset="200">
-                        <div class="service-head">
-                            <span class="service-icon"><svg class="icon-glyph" aria-hidden="true"><use href="#i-frame"/></svg></span>
-                            <span class="service-index">04</span>
-                        </div>
-                        <h3>Design &amp; experience</h3>
+                <li class="service wow fadeInUp" data-wow-duration="0.8s" data-wow-offset="200">
+                    <div class="service-marker">
+                        <span class="service-icon"><svg class="icon-glyph" aria-hidden="true"><use href="#i-frame"/></svg></span>
+                        <span class="service-index">04</span>
+                    </div>
+                    <h3>Design &amp; experience</h3>
+                    <div class="service-body">
                         <p>Interfaces that respect people's time &mdash; clear flows, careful details, and no clicks that don't earn their place.</p>
                         <ul class="service-tags">
                             <li>UI/UX</li>
                             <li>Prototyping</li>
                         </ul>
-                    </article>
-                </div>
-            </div>
+                    </div>
+                </li>
+            </ol>
         </div>
     </div>
     <!-- End Services Section -->
 
     <!-- Location -->
     <div class="location" id="location">
-        <div class="container location-inner">
-            <div class="location-head">
-                <p class="location-eyebrow">Location</p>
-                <h2 class="location-title">São José dos Campos, Brazil</h2>
-                <p class="location-meta"><span>23°S 45°W</span><span>UTC−03</span><span>Remote-first since 2020</span></p>
-            </div>
-            <div class="location-body">
-                <p class="location-copy">Three hours behind UTC, my mornings overlap with Lisbon and London, my afternoons with most of the United States. Distance has never been the constraint.</p>
-                <a class="location-link" target="_blank" rel="noopener" href="https://www.openstreetmap.org/#map=11/-23.18/-45.88">Open in OpenStreetMap<svg class="icon-glyph icon-glyph--xs" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+        <div class="container">
+            <div class="location-panel">
+                <svg class="location-map" viewBox="0 0 1120 340" preserveAspectRatio="xMinYMid slice" aria-hidden="true" focusable="false">
+                    <g stroke="rgba(255, 255, 255, 0.13)" stroke-width="1">
+                        <line x1="80" y1="0" x2="80" y2="340"/>
+                        <line x1="200" y1="0" x2="200" y2="340"/>
+                        <line x1="320" y1="0" x2="320" y2="340"/>
+                        <line x1="440" y1="0" x2="440" y2="340"/>
+                        <line x1="560" y1="0" x2="560" y2="340"/>
+                        <line x1="680" y1="0" x2="680" y2="340"/>
+                        <line x1="800" y1="0" x2="800" y2="340"/>
+                        <line x1="920" y1="0" x2="920" y2="340"/>
+                        <line x1="1040" y1="0" x2="1040" y2="340"/>
+                        <line x1="0" y1="40" x2="1120" y2="40"/>
+                        <line x1="0" y1="130" x2="1120" y2="130"/>
+                        <line x1="0" y1="220" x2="1120" y2="220"/>
+                        <line x1="0" y1="310" x2="1120" y2="310"/>
+                    </g>
+
+                    <g transform="translate(10 -80)">
+                        <path d="M262 66c44-14 90 2 102 40 12 38-26 58-18 90 8 31 36 52 25 88-11 37-32 66-62 91-27 23-53 17-64-9-12-28 8-52-8-79-17-28-46-39-42-75 4-35 31-46 35-77 4-31 9-61 32-69z"
+                            fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-opacity="0.62"
+                            stroke-width="1.2" stroke-linejoin="round"/>
+                        <ellipse cx="348" cy="118" rx="52" ry="21" transform="rotate(-16 348 118)"
+                            fill="none" stroke="currentColor" stroke-opacity="0.30" stroke-width="1"/>
+                        <path d="M252 92c30 44 10 76 28 112 15 30 34 52 24 84-10 32-38 58-32 92"
+                            fill="none" stroke="currentColor" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="3 7"/>
+                    </g>
+
+                    <g fill="none" stroke="currentColor" stroke-opacity="0.24" stroke-width="1">
+                        <ellipse cx="960" cy="300" rx="120" ry="58"/>
+                        <ellipse cx="960" cy="300" rx="80" ry="36"/>
+                        <path d="M790 120c30-14 62-10 78 12s8 50-16 62"/>
+                    </g>
+                </svg>
+
+                <div class="location-inner">
+                    <div class="location-head">
+                        <p class="location-eyebrow">Location</p>
+                        <h2 class="location-title">São José dos Campos, Brazil</h2>
+                        <p class="location-meta"><span>23°S 45°W</span><span>UTC−03</span><span>Remote-first since 2020</span></p>
+                    </div>
+                    <div class="location-body">
+                        <p class="location-copy">Three hours behind UTC, my mornings overlap with Lisbon and London, my afternoons with most of the United States. Distance has never been the constraint.</p>
+                        <a class="location-link" target="_blank" rel="noopener" href="https://www.openstreetmap.org/#map=11/-23.18/-45.88">Open in OpenStreetMap<svg class="icon-glyph icon-glyph--xs" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+                    </div>
+                </div>
             </div>
         </div>
     </div>

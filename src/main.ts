@@ -1,4 +1,3 @@
-import 'bootstrap/dist/css/bootstrap.min.css';
 import './style.css';
 
 import { initCriticalApp, initDeferredApp } from './home';
@@ -7,7 +6,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initCriticalApp();
 
   const startNonCriticalWork = () => {
-    import('animate.css/animate.compat.css');
     initDeferredApp();
   };
 

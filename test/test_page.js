@@ -1,4 +1,5 @@
 import assert from 'assert';
+import { before, describe, it } from 'node:test';
 import loadPage from './html_helper.js';
 
 const SKIP_BLANK_PATTERN = /.*(resume|infinitusgo|google|twitter|#).*/;

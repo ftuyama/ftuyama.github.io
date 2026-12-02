@@ -2,8 +2,11 @@ export function initCriticalApp(): void {
   initDynamicText();
   initMenu();
   initSectionRail();
+  initExperienceTabs();
   initSmoothScroll();
   initScrollHandler();
+  initProjectToggle();
+  initFacts();
 }
 
 export function initDeferredApp(): void {
@@ -127,6 +130,55 @@ function initSectionRail(): void {
   sections.forEach((section) => observer.observe(section));
 }
 
+function initExperienceTabs(): void {
+  const root = document.getElementById('experiences');
+  if (!root) return;
+
+  const tabs = Array.from(
+    root.querySelectorAll<HTMLButtonElement>('[role="tab"]'),
+  );
+  const panels = tabs.map((tab) =>
+    document.getElementById(tab.getAttribute('aria-controls') ?? ''),
+  );
+  const total = root.querySelector<HTMLElement>('.exp-total');
+
+  const select = (index: number): void => {
+    tabs.forEach((tab, i) => {
+      const isSelected = i === index;
+      tab.setAttribute('aria-selected', String(isSelected));
+      tab.tabIndex = isSelected ? 0 : -1;
+      if (panels[i]) panels[i].hidden = !isSelected;
+    });
+    if (total) total.hidden = tabs[index].hasAttribute('data-hide-total');
+  };
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => select(index));
+    tab.addEventListener('keydown', (event) => {
+      let next = index;
+      switch (event.key) {
+        case 'ArrowRight':
+        case 'ArrowLeft': {
+          const step = event.key === 'ArrowRight' ? 1 : -1;
+          next = (index + step + tabs.length) % tabs.length;
+          break;
+        }
+        case 'Home':
+          next = 0;
+          break;
+        case 'End':
+          next = tabs.length - 1;
+          break;
+        default:
+          return;
+      }
+      event.preventDefault();
+      select(next);
+      tabs[next].focus();
+    });
+  });
+}
+
 function initSmoothScroll(): void {
   document.getElementById('mouse')?.addEventListener('click', () => {
     document.getElementById('about-me')?.scrollIntoView({ behavior: 'smooth' });
@@ -204,6 +256,70 @@ function initScrollHandler(): void {
     },
     { passive: true },
   );
+}
+
+function initFacts(): void {
+  const factsSection = document.getElementById('facts');
+  const facts = Array.from(
+    document.querySelectorAll<HTMLElement>('#facts .fact'),
+  );
+  if (!factsSection || facts.length === 0) return;
+
+  const prefersReducedMotion = window.matchMedia(
+    '(prefers-reduced-motion: reduce)',
+  ).matches;
+
+  const countUp = (fact: HTMLElement): void => {
+    const el = fact.querySelector<HTMLElement>('.fact-number');
+    const match = el?.textContent?.match(/^(\D*)([\d.,]+)(.*)$/);
+    if (!el || !match) return;
+
+    const [, prefix, digits, suffix] = match;
+    const target = Number(digits.replace(/[.,]/g, ''));
+    if (!Number.isFinite(target)) return;
+
+    if (prefersReducedMotion) {
+      el.textContent = `${prefix}${target}${suffix}`;
+      return;
+    }
+
+    const duration = 900;
+    const start = performance.now();
+    const frame = (now: number): void => {
+      const progress = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = `${prefix}${Math.round(target * eased)}${suffix}`;
+      if (progress < 1) requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  };
+
+  facts.forEach((fact) => fact.classList.add('is-pending'));
+
+  observeElement(
+    factsSection,
+    () => {
+      facts.forEach((fact, i) => {
+        window.setTimeout(() => {
+          fact.classList.remove('is-pending');
+          fact.classList.add('is-visible');
+          countUp(fact);
+        }, i * 100);
+      });
+    },
+    -120,
+  );
+}
+
+function initProjectToggle(): void {
+  const grid = document.querySelector<HTMLElement>('.project-grid');
+  const button = document.querySelector<HTMLButtonElement>('.project-more');
+  if (!grid || !button) return;
+
+  button.addEventListener('click', () => {
+    grid.classList.add('is-expanded');
+    button.hidden = true;
+  });
 }
 
 function initSkills(): void {
