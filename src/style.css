@@ -1483,82 +1483,95 @@ a.selected-item:before, .side-menu a:hover:before {
 .project-grid {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
+	/* Every row gets the same height, so the cards stop dancing. */
+	grid-auto-rows: 1fr;
 	gap: 20px;
 	margin-top: 40px;
 	padding-bottom: 40px;
 	text-align: left;
 }
 .project-card {
+	/* One hue per project: colour is a token, not a painted cover. */
+	--h: 200;
 	display: flex;
-	min-height: 236px;
 	flex-direction: column;
 	position: relative;
-	padding: 0 20px 20px;
+	padding: 0 22px 20px;
 	border: 1px solid var(--border-subtle);
 	border-radius: var(--radius-md);
 	background: var(--bg-card);
 	transition: border-color var(--transition-base), box-shadow var(--transition-base), transform var(--transition-base);
 }
 .project-card:hover {
-	border-color: var(--border-accent);
+	border-color: hsl(var(--h) 60% 60% / 0.45);
 	box-shadow: var(--shadow-md);
 	transform: translateY(-4px);
 }
+.project-card--git-light { --h: 200; }
+.project-card--ctc { --h: 232; }
+.project-card--arcania { --h: 272; }
+.project-card--scroll { --h: 186; }
+.project-card--rspec { --h: 348; }
+.project-card--stonks { --h: 156; }
+.project-card--silent-dungeon { --h: 36; }
+.project-card--reauth { --h: 18; }
+.project-card--estoico { --h: 88; }
 .project-cover {
-	position: relative;
 	display: flex;
-	align-items: flex-end;
+	flex-direction: column;
 	justify-content: space-between;
-	min-height: 104px;
-	margin: 0 -20px 18px;
-	padding: 16px 18px;
-	overflow: hidden;
-	border-bottom: 1px solid var(--border-subtle);
-	background: linear-gradient(135deg, #1d3f5c, #101a25);
-	color: rgba(255, 255, 255, 0.92);
-	transition: transform var(--transition-base), filter var(--transition-base);
+	gap: 14px;
+	/* Room for a two-line name plus the stack, identical on every card. */
+	min-height: 118px;
+	margin: 0 -22px;
+	padding: 20px 22px 14px;
+	border-bottom: 1px solid hsl(var(--h) 60% 60% / 0.22);
+	border-radius: var(--radius-md) var(--radius-md) 0 0;
+	background: radial-gradient(130% 140% at 100% 0%, hsl(var(--h) 62% 58% / 0.13), transparent 64%);
 }
-.project-cover::before,
-.project-cover::after {
-	content: '';
-	position: absolute;
-	border: 1px solid rgba(255, 255, 255, 0.13);
-	border-radius: 50%;
-}
-.project-cover::before { width: 150px; height: 150px; top: -80px; right: -25px; }
-.project-cover::after { width: 84px; height: 84px; bottom: -54px; left: 34%; }
-.project-cover .icon-glyph,
-.project-cover span { position: relative; z-index: 1; }
-.project-cover .icon-glyph {
-	width: 1.9rem;
-	height: 1.9rem;
-}
-.project-cover span {
-	font-size: 0.72rem;
-	font-weight: 600;
-	letter-spacing: 0.12em;
-	text-transform: uppercase;
-}
-.project-card:hover .project-cover { filter: saturate(1.2) brightness(1.08); }
-.project-card--arcania .project-cover { background: linear-gradient(135deg, #48235b, #191022); }
-.project-card--silent-dungeon .project-cover { background: linear-gradient(135deg, #145050, #12252f); }
-.project-card--reauth .project-cover { background: linear-gradient(135deg, #66422b, #24170f); }
-.project-card--scroll .project-cover { background: linear-gradient(135deg, #28486a, #142033); }
-.project-card--rspec .project-cover { background: linear-gradient(135deg, #5b2631, #261216); }
-.project-card--stonks .project-cover { background: linear-gradient(135deg, #145f49, #0e1c18); }
-.project-card--ctc .project-cover { background: linear-gradient(135deg, #333d6b, #141727); }
-.project-card--estoico .project-cover { background: linear-gradient(135deg, #4c5730, #1a2013); }
-.project-card-header {
+.project-cover-row {
 	display: flex;
 	align-items: flex-start;
 	justify-content: space-between;
-	gap: 12px;
+	gap: 14px;
 }
-.project-card h3 {
+.project-name {
 	margin: 0;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 1.28rem;
+	font-weight: 500;
+	line-height: 1.2;
+	letter-spacing: -0.02em;
 	color: var(--text-primary);
-	font-size: 1.2rem;
 	overflow-wrap: anywhere;
+	transition: color var(--transition-base);
+}
+.project-card:hover .project-name { color: hsl(var(--h) 70% 72%); }
+.project-glyph {
+	display: grid;
+	place-items: center;
+	flex-shrink: 0;
+	width: 2.1rem;
+	height: 2.1rem;
+	border: 1px solid hsl(var(--h) 60% 60% / 0.32);
+	border-radius: 9px;
+	background: hsl(var(--h) 60% 58% / 0.12);
+	color: hsl(var(--h) 62% 64%);
+	transition: background var(--transition-base), border-color var(--transition-base);
+}
+.project-glyph .icon-glyph { width: 1.15rem; height: 1.15rem; }
+.project-card:hover .project-glyph {
+	border-color: hsl(var(--h) 60% 60% / 0.5);
+	background: hsl(var(--h) 60% 58% / 0.2);
+}
+.project-stack {
+	margin: 0;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 0.7rem;
+	line-height: 1.5;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--text-muted);
 }
 /* The title link stretches over the whole card so any click opens the repo;
    the footer links stay above it and keep their own targets. */
@@ -1577,34 +1590,10 @@ a.selected-item:before, .side-menu a:hover:before {
 	outline: 2px solid var(--accent);
 	outline-offset: 2px;
 }
-.project-language {
-	flex-shrink: 0;
-	padding: 4px 8px;
-	border-radius: var(--radius-pill);
-	background: transparent;
-	color: var(--text-muted);
-	font-size: 0.75rem;
-	font-weight: 600;
-}
 .project-card > p {
-	margin: 16px 0;
+	margin: 18px 0 0;
 	color: var(--text-secondary);
 	line-height: 1.65;
-}
-.project-topics {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 8px;
-	margin: 0 0 16px;
-	padding: 0;
-	list-style: none;
-}
-.project-topics li {
-	padding: 4px 8px;
-	border: 1px solid var(--border-subtle);
-	border-radius: var(--radius-pill);
-	color: var(--text-muted);
-	font-size: 0.75rem;
 }
 .project-footer {
 	display: flex;
@@ -1614,6 +1603,26 @@ a.selected-item:before, .side-menu a:hover:before {
 	gap: 8px 16px;
 	margin-top: auto;
 	padding-top: 16px;
+	border-top: 1px solid var(--border-subtle);
+}
+.project-meta {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 12px;
+}
+.project-language {
+	flex-shrink: 0;
+	color: var(--text-muted);
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 0.72rem;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+.project-language::after {
+	content: '·';
+	margin-left: 12px;
+	color: rgba(255, 255, 255, 0.2);
 }
 .project-stats {
 	display: inline-flex;
@@ -1637,14 +1646,18 @@ a.selected-item:before, .side-menu a:hover:before {
 	z-index: 2;
 }
 .project-links .icon-glyph {
-	width: 1em;
-	height: 1em;
+	width: 1.1rem;
+	height: 1.1rem;
 }
 .project-links a {
+	display: inline-flex;
+	align-items: center;
+	padding: 3px;
+	margin: -3px;
 	color: var(--text-secondary);
-	font-weight: 600;
+	transition: color var(--transition-base);
 }
-.project-links a:hover { color: var(--accent-hover); }
+.project-links a:hover { color: hsl(var(--h) 70% 72%); }
 .project-links a:focus-visible {
 	outline: 2px solid var(--accent);
 	outline-offset: 3px;
@@ -1657,6 +1670,10 @@ a.selected-item:before, .side-menu a:hover:before {
 
 @media (max-width: 575px) {
 	.project-grid { grid-template-columns: 1fr; }
+	/* On a single column 1fr would stretch every card to the tallest one. */
+	.project-grid { grid-auto-rows: auto; }
+	/* Nothing sits side by side to align with, so the cover hugs its content. */
+	.project-cover { min-height: 0; }
 }
 
 /* End  Portfolio section */
