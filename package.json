@@ -10,15 +10,15 @@
     "url": "git@github.com:ftuyama/ftuyama.github.io.git"
   },
   "devDependencies": {
-    "crawler": "^2.0.2",
-    "eslint": "^10.2.0",
-    "globals": "^17.5.0",
+    "crawler": "^2.1.1",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
     "mocha": "^12.0.3",
-    "playwright": "^1.59.1",
-    "sharp": "^0.35.5",
+    "playwright": "^1.65.2",
+    "sharp": "^0.35.6",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.58.1",
-    "vite": "^8.0.8"
+    "typescript-eslint": "^8.74.0",
+    "vite": "^8.4.0"
   },
   "scripts": {
     "dev": "vite",
@@ -31,7 +31,7 @@
   },
   "dependencies": {
     "animate.css": "^4.1.1",
-    "bootstrap": "^5.3.8",
-    "gsap": "^3.15.0"
+    "bootstrap": "^5.3.9",
+    "gsap": "^3.15.1"
   }
 }
