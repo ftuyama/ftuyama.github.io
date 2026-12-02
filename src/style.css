@@ -53,6 +53,17 @@
 	--accent-hover: #44aacc;
 	--accent-glow: rgba(85, 170, 238, 0.25);
 
+	/* Domain hues, one meaning each: tools · play · learn · data · care ·
+	   automation. Projects and hobbies share them. --hue-accent matches
+	   --accent and is the fallback, not a domain. */
+	--hue-accent: 207;
+	--hue-tools: 200;
+	--hue-play: 272;
+	--hue-learn: 36;
+	--hue-data: 156;
+	--hue-care: 186;
+	--hue-automation: 18;
+
 	/* Claude logo palette (warm terracotta) */
 	--claude-brand: #da7756;
 	--claude-brand-glow: rgba(218, 119, 86, 0.38);
@@ -343,47 +354,90 @@ a, a:hover, a:focus { color: #fff; text-decoration: none; }
 .header .large-header {
 	position: relative;
 	width: 100%;
+	min-height: 100vh;
+	min-height: 100svh;
 	background: var(--bg-body);
 	background-position: center center;
 	background-repeat: no-repeat;
 	background-size: cover;
 	overflow: hidden;
-	background-size: cover;
 	z-index: 1;
 }
+
+.header .large-header canvas {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+/* Scrim radial atrás do texto — a paisagem continua inteira. */
+.header .large-header::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	background: radial-gradient(
+		ellipse 68% 58% at 50% 48%,
+		rgba(4, 10, 18, 0.55) 0%,
+		rgba(4, 10, 18, 0.28) 52%,
+		transparent 78%
+	);
+}
+
 @media (min-width: 767px) {
-  .header .large-header {
-    background-image: image-set(
-      url('/public/images/header.webp') type('image/webp')
-    );
+	.header .large-header {
+		background-image: image-set(
+			url('/public/images/header.webp') type('image/webp')
+		);
 	}
 }
+
 .header .content {
 	position: absolute;
 	width: 100%;
 	top: 50%;
 	left: 50%;
-	letter-spacing: 2px;
-	text-transform: uppercase;
+	z-index: 2;
+	padding-inline: 1.25rem;
+	letter-spacing: 0;
+	text-transform: none;
 	transform: translate3d(-50%, -50%, 0);
 }
+
 .header .content p {
 	font-size: 1rem;
 	margin: 0.5rem auto;
 	color: rgba(255, 255, 255, 0.7);
-	letter-spacing: 3px;
 	font-weight: 400;
 }
+
+.header .content .hero-eyebrow {
+	margin: 0;
+	font-size: 0.78rem;
+	font-weight: 500;
+	letter-spacing: 0.28em;
+	text-transform: uppercase;
+	color: rgba(255, 255, 255, 0.68);
+}
+
 .header .content h1 {
 	color: #fff;
 	font-size: clamp(2.5rem, 6vw, 5rem);
 	margin: 0;
-	border-top: 2px solid rgba(255, 255, 255, 0.3);
-	border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+	border-top: 1px solid rgba(255, 255, 255, 0.24);
+	border-bottom: 1px solid rgba(255, 255, 255, 0.24);
 	display: inline-block;
-	padding: 0.6rem 2.5rem;
-	letter-spacing: 4px;
+	padding: 0.55rem 2.25rem;
+	letter-spacing: 0.06em;
+	line-height: 1.05;
+	text-transform: uppercase;
 }
+
+/* Os chips saíram do hero do site, mas seguem usados pelos protos em
+   proto/; manter o estilo evita quebrar essas páginas. */
 .header .content .hero-skills {
 	text-transform: none;
 	margin: 1.75rem auto 0;
@@ -480,51 +534,99 @@ a, a:hover, a:focus { color: #fff; text-decoration: none; }
 		transform: none;
 	}
 }
+
+.header .content .hero-lede {
+	max-width: 52ch;
+	margin: 1.25rem auto 0;
+	font-size: 1.12rem;
+	line-height: 1.55;
+	letter-spacing: 0;
+	text-transform: none;
+	color: rgba(255, 255, 255, 0.82);
+	text-wrap: balance;
+}
+
+.header .content .hero-meta {
+	margin: 1.5rem auto 0;
+	font-size: 0.78rem;
+	font-weight: 500;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: rgba(255, 255, 255, 0.62);
+}
+
+/* CTAs como texto com régua, sem caixa. */
 .header .content .hero-ctas {
 	display: flex;
-	gap: 16px;
+	flex-wrap: wrap;
 	justify-content: center;
-	margin-top: 28px;
+	align-items: baseline;
+	gap: 2rem;
+	margin-top: 1.75rem;
 }
-.header .content a {
+
+.header .content .hero-ctas a {
+	position: relative;
 	display: inline-flex;
-	align-items: center;
-	justify-content: center;
 	width: auto;
-	min-width: 10rem;
-	border: 1px solid rgba(255, 255, 255, 0.4);
-	padding: 14px 32px;
+	min-width: 0;
 	margin: 0;
-	border-radius: var(--radius-pill);
-	font-size: 0.85rem;
-	font-weight: 500;
-	letter-spacing: 2px;
-	transition: all var(--transition-base);
-	backdrop-filter: blur(4px);
-	background: rgba(255, 255, 255, 0.05);
+	padding: 0.7rem 0 0.65rem;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+	color: rgba(255, 255, 255, 0.78);
+	font-size: 0.8rem;
+	font-weight: 600;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	transition: color var(--transition-fast);
 }
-.header .content a:hover {
-	background: rgba(255, 255, 255, 0.15);
-	border-color: rgba(255, 255, 255, 0.7);
-	transform: translateY(-2px);
+
+.header .content .hero-ctas a::after {
+	content: '';
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0.35rem;
+	height: 1px;
+	background: currentColor;
+	opacity: 0.4;
+	transition: opacity var(--transition-fast);
 }
-.header .content a.cta-primary {
-	background: rgba(85, 170, 238, 0.15);
-	border-color: var(--accent);
+
+.header .content .hero-ctas a:hover {
+	background: none;
+	color: #fff;
+	transform: none;
+}
+
+.header .content .hero-ctas a:hover::after {
+	opacity: 0.9;
+}
+
+.header .content .hero-ctas a.cta-primary {
+	background: none;
+	border-color: transparent;
 	color: var(--accent);
 }
-.header .content a.cta-primary:hover {
-	background: var(--accent);
-	color: #fff;
+
+.header .content .hero-ctas a.cta-primary:hover {
+	background: none;
+	color: var(--accent-hover);
 }
+
 .header .mouse {
 	width: 26px;
 	height: 40px;
-	border: 2px solid rgba(255, 255, 255, 0.4);
+	border: 2px solid rgba(255, 255, 255, 0.32);
 	border-radius: 14px;
 	position: absolute;
 	bottom: 40px;
 	left: 50%;
+	z-index: 2;
 	cursor: pointer;
 	transform: translate3d(-50%, 0, 0);
 	animation: mouseMove 2s infinite;
@@ -544,6 +646,24 @@ a, a:hover, a:focus { color: #fff; text-decoration: none; }
 @keyframes mouseMove {
 	0%, 100% { transform: translate3d(-50%, 0, 0); }
 	50% { transform: translate3d(-50%, -16px, 0); }
+}
+
+@media (max-width: 480px) {
+	.header .content {
+		padding-inline: 0.75rem;
+	}
+	.header .content .hero-eyebrow {
+		font-size: 0.7rem;
+		letter-spacing: 0.18em;
+	}
+	.header .content h1 {
+		font-size: clamp(2.3rem, 11vw, 3rem);
+		letter-spacing: 0.04em;
+		padding-inline: 1rem;
+	}
+	.header .content .hero-ctas {
+		margin-top: 1.4rem;
+	}
 }
 
 /* End Header Section */
@@ -1115,6 +1235,8 @@ a.selected-item:before, .side-menu a:hover:before {
 	position: relative;
 	background: var(--bg-body);
 	overflow: hidden;
+	/* Inherited .center from the unclosed portfolio wrapper above. */
+	text-align: left;
 }
 /* Ambient accent wash behind the cards */
 
@@ -1602,13 +1724,73 @@ a.selected-item:before, .side-menu a:hover:before {
 	height: auto;
 	transform: translateY(-50%);
 	color: var(--text-muted);
-	opacity: 0.16;
+	opacity: 0.18;
 	pointer-events: none;
 	-webkit-mask-image: linear-gradient(to right, transparent 0%, #000 45%);
 	mask-image: linear-gradient(to right, transparent 0%, #000 45%);
 }
 .experiences #exp-panel-hobbies .exp-copy {
 	max-width: 62ch;
+}
+/* Rows tint in their domain hue on hover; accent is the fallback. */
+.experiences .exp-role {
+	--h: var(--hue-accent);
+	transition: background-color 0.35s cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+.experiences .exp-role[data-hue='tools'] { --h: var(--hue-tools); }
+.experiences .exp-role[data-hue='play'] { --h: var(--hue-play); }
+.experiences .exp-role[data-hue='learn'] { --h: var(--hue-learn); }
+.experiences .exp-role[data-hue='data'] { --h: var(--hue-data); }
+.experiences .exp-role[data-hue='care'] { --h: var(--hue-care); }
+.experiences .exp-role[data-hue='automation'] { --h: var(--hue-automation); }
+.experiences .exp-role .exp-logo,
+.experiences .exp-role h3,
+.experiences .exp-role .exp-when,
+.experiences .exp-role .exp-stack li {
+	transition: color 0.35s cubic-bezier(0.22, 0.8, 0.3, 1), background-color 0.35s cubic-bezier(0.22, 0.8, 0.3, 1), border-color 0.35s cubic-bezier(0.22, 0.8, 0.3, 1), transform 0.35s cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+/* A thin hue line traces the row's top and bottom edges on hover. */
+.experiences .exp-role {
+	position: relative;
+}
+.experiences .exp-role::before,
+.experiences .exp-role::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	width: 100%;
+	height: 1px;
+	background: linear-gradient(90deg, hsl(var(--h) 80% 65% / 0.7), hsl(var(--h) 80% 65% / 0.2) 65%, transparent);
+	transform: scaleX(0);
+	transform-origin: left;
+	transition: transform 0.45s cubic-bezier(0.22, 0.8, 0.3, 1);
+	pointer-events: none;
+}
+.experiences .exp-role::before {
+	top: 0;
+}
+.experiences .exp-role::after {
+	bottom: -1px;
+}
+.experiences .exp-role:hover::before,
+.experiences .exp-role:hover::after {
+	transform: scaleX(1);
+}
+.experiences .exp-role:hover .exp-logo {
+	border-color: hsl(var(--h) 65% 62% / 0.4);
+	background-color: hsl(var(--h) 65% 60% / 0.1);
+	transform: translateY(-2px);
+}
+.experiences .exp-role:hover .exp-logo--icon,
+.experiences .exp-role:hover h3 {
+	color: hsl(var(--h) 75% 84%);
+}
+.experiences .exp-role:hover .exp-when {
+	color: hsl(var(--h) 75% 72%);
+}
+.experiences .exp-role:hover .exp-stack li {
+	border-color: hsl(var(--h) 60% 60% / 0.28);
+	color: var(--text-secondary);
 }
 @media (max-width: 1240px) {
 	.experiences .exp-doodle {
@@ -2060,9 +2242,9 @@ a.selected-item:before, .side-menu a:hover:before {
 	box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
 	transition: transform 0.35s ease;
 }
-.project-more-stack span:nth-child(1) { --h: 272; transform: translate(-7px, 3px) rotate(-12deg); }
-.project-more-stack span:nth-child(2) { --h: 348; transform: rotate(-2deg); }
-.project-more-stack span:nth-child(3) { --h: 36; transform: translate(7px, 3px) rotate(9deg); }
+.project-more-stack span:nth-child(1) { --h: var(--hue-play); transform: translate(-7px, 3px) rotate(-12deg); }
+.project-more-stack span:nth-child(2) { --h: var(--hue-automation); transform: rotate(-2deg); }
+.project-more-stack span:nth-child(3) { --h: var(--hue-learn); transform: translate(7px, 3px) rotate(9deg); }
 .project-more:hover .project-more-stack span:nth-child(1) { transform: translate(-12px, 4px) rotate(-18deg); }
 .project-more:hover .project-more-stack span:nth-child(2) { transform: translateY(-4px) rotate(0deg); }
 .project-more:hover .project-more-stack span:nth-child(3) { transform: translate(12px, 4px) rotate(14deg); }
@@ -2116,8 +2298,8 @@ a.selected-item:before, .side-menu a:hover:before {
 .project-more:hover .project-more-arrow .icon-glyph { transform: rotate(90deg) translateY(-2px); }
 .project-more[hidden] { display: none; }
 .project-card {
-	/* One hue per project: colour is a token, not a painted cover. */
-	--h: 200;
+	/* Domain hue: colour names a category, it does not decorate a card. */
+	--h: var(--hue-accent);
 	display: flex;
 	flex-direction: column;
 	position: relative;
@@ -2127,20 +2309,25 @@ a.selected-item:before, .side-menu a:hover:before {
 	background: var(--bg-card);
 	transition: border-color var(--transition-base), box-shadow var(--transition-base), transform var(--transition-base);
 }
-.project-card:hover {
-	border-color: hsl(var(--h) 60% 60% / 0.45);
-	box-shadow: var(--shadow-md);
+.project-card:hover,
+.project-card:focus-within {
+	border-color: hsl(var(--h) 75% 66% / 0.7);
+	box-shadow:
+		0 0 0 1px hsl(var(--h) 75% 65% / 0.35),
+		0 0 40px hsl(var(--h) 80% 60% / 0.3),
+		0 16px 38px rgba(0, 0, 0, 0.42);
 	transform: translateY(-4px);
 }
-.project-card--git-light { --h: 200; }
-.project-card--ctc { --h: 232; }
-.project-card--arcania { --h: 272; }
-.project-card--scroll { --h: 186; }
-.project-card--rspec { --h: 348; }
-.project-card--stonks { --h: 156; }
-.project-card--silent-dungeon { --h: 36; }
-.project-card--reauth { --h: 18; }
-.project-card--estoico { --h: 88; }
+.project-card:hover .project-cover,
+.project-card:focus-within .project-cover {
+	background: radial-gradient(130% 140% at 100% 0%, hsl(var(--h) 65% 60% / 0.22), transparent 64%);
+}
+.project-card[data-hue='tools'] { --h: var(--hue-tools); }
+.project-card[data-hue='play'] { --h: var(--hue-play); }
+.project-card[data-hue='learn'] { --h: var(--hue-learn); }
+.project-card[data-hue='data'] { --h: var(--hue-data); }
+.project-card[data-hue='care'] { --h: var(--hue-care); }
+.project-card[data-hue='automation'] { --h: var(--hue-automation); }
 .project-cover {
 	display: flex;
 	flex-direction: column;
@@ -2563,13 +2750,6 @@ a.selected-item:before, .side-menu a:hover:before {
 	box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
 	transform: translateY(-3px);
 }
-/* Group hover fans the row like the "more projects" card stack. */
-.footer .links .icon-wrapper:hover .icon:nth-child(1) { transform: translate(-8px, -6px) rotate(-10deg); }
-.footer .links .icon-wrapper:hover .icon:nth-child(2) { transform: translate(-4px, -9px) rotate(-6deg); }
-.footer .links .icon-wrapper:hover .icon:nth-child(3) { transform: translateY(-11px) rotate(-2deg); }
-.footer .links .icon-wrapper:hover .icon:nth-child(4) { transform: translateY(-11px) rotate(2deg); }
-.footer .links .icon-wrapper:hover .icon:nth-child(5) { transform: translate(4px, -9px) rotate(6deg); }
-.footer .links .icon-wrapper:hover .icon:nth-child(6) { transform: translate(8px, -6px) rotate(10deg); }
 @media (max-width: 480px) {
 	.footer .links .icon-wrapper { gap: 6px; }
 	.footer .links .icon-wrapper .icon {
@@ -2631,9 +2811,6 @@ a.selected-item:before, .side-menu a:hover:before {
 /* Portrait phones and smaller */
 @media (max-width: 480px) {
 	html { font-size: 12px; }
-
-	.header .content h1 { font-size: 3rem; }
-
 }
 
 /* Smart phones and Tablets */

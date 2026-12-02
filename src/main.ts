@@ -1,12 +1,14 @@
 import './style.css';
 
 import { initCriticalApp, initDeferredApp } from './home';
+import { initAnimatedHeader } from './animated-header';
 
 document.addEventListener('DOMContentLoaded', () => {
   initCriticalApp();
 
   const startNonCriticalWork = () => {
     initDeferredApp();
+    initAnimatedHeader();
   };
 
   const idleWindow = window as Window & {

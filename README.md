@@ -36,7 +36,7 @@
 
 ## About me
 
-I'm **Felipe Tuyama**, a Senior Software Engineer with 10+ years of experience in Ruby, Vue.js, TypeScript and AI engineering. I graduated from ITA, hold an MSc from MTU, and work remotely at [The Reformation](https://www.thereformation.com/) from Brazil.
+I'm **Felipe Tuyama**, a Senior Software Engineer with 11+ years of experience in Ruby, Vue.js, TypeScript and AI engineering. I graduated from ITA, hold an MSc from MTU, and work remotely at [The Reformation](https://www.thereformation.com/) from Brazil.
 
 [GitHub](https://github.com/ftuyama) · [LinkedIn](https://www.linkedin.com/in/felipe-tuyama) · [Stack Overflow](https://stackoverflow.com/users/6275081/felipe-tuyama) · [Medium](https://medium.com/@ftuyama)
 

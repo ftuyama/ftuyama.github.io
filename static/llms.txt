@@ -2,7 +2,7 @@
 
 > Personal portfolio of Felipe Tuyama, remote Senior Software Engineer specializing in Ruby, Vue.js, TypeScript, and AI engineering.
 
-Remote senior software engineer based in Brazil with 10+ years of experience. Currently at The Reformation. ITA Computer Engineering (2017), MSc Software Architecture & Design (MTU, 2025).
+Remote senior software engineer based in Brazil with 11+ years of experience. Currently at The Reformation. ITA Computer Engineering (2017), MSc Software Architecture & Design (MTU, 2025).
 
 ## Portfolio
 - [Home](https://ftuyama.github.io/): Main portfolio with experience, skills, and projects
