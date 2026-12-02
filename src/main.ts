@@ -2,7 +2,6 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import './style.css';
 
 import { initCriticalApp, initDeferredApp } from './home';
-import { initAnimatedHeader } from './animated-header';
 
 document.addEventListener('DOMContentLoaded', () => {
   initCriticalApp();
@@ -10,7 +9,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const startNonCriticalWork = () => {
     import('animate.css/animate.compat.css');
     initDeferredApp();
-    initAnimatedHeader();
   };
 
   const idleWindow = window as Window & {

@@ -136,7 +136,9 @@ a, a:hover, a:focus { color: #fff; text-decoration: none; }
 .services,
 .technical-skills,
 .experiences,
-.portfolio { padding: 100px 0 60px; }
+.portfolio { padding-block: clamp(72px, 8vw, 116px); }
+.about-me { padding-block-start: clamp(64px, 7vw, 96px); }
+.portfolio { padding-block-end: clamp(72px, 8vw, 116px); }
 .overlay {
 	position: absolute;
 	width: 100%;
@@ -1001,11 +1003,7 @@ a.selected-item:before, .side-menu a:hover:before {
 ----------------------------------------- */
 
 .technical-skills {
-	/* Light scrim keeps the text readable while the photo still shows through */
-	background:
-		linear-gradient(180deg, rgba(9, 9, 11, 0.72) 0%, rgba(9, 9, 11, 0.86) 100%),
-		url('/public/images/coding-min.webp') no-repeat 50% 80% fixed;
-	background-size: cover;
+	background: var(--bg-elevated);
 	position: relative;
 }
 .technical-skills h2 {
@@ -2011,4 +2009,18 @@ a.selected-item:before, .side-menu a:hover:before {
 }
 .site-link:hover * {
 	color: var(--accent) !important;
+}
+
+
+/* Visually hidden but still in the accessibility tree and in textContent. */
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
 }
