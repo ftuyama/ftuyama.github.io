@@ -88,6 +88,13 @@ describe('SEO', () => {
         );
       }
     });
+
+    it('should reference the Astro sitemap index of cracking-the-tech-interview', () => {
+      assert.match(
+        sitemap,
+        /<loc>https:\/\/ftuyama\.github\.io\/cracking-the-tech-interview\/sitemap-index\.xml<\/loc>/,
+      );
+    });
   });
 
   describe('sitemap-pages.xml', () => {

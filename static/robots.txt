@@ -15,3 +15,4 @@ Sitemap: https://ftuyama.github.io/google-reauth-extension/sitemap.xml
 Sitemap: https://ftuyama.github.io/stonks/sitemap.xml
 Sitemap: https://ftuyama.github.io/estoico/sitemap.xml
 Sitemap: https://ftuyama.github.io/flaky-rspec-reporter/sitemap.xml
+Sitemap: https://ftuyama.github.io/cracking-the-tech-interview/sitemap-index.xml
