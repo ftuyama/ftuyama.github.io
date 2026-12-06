@@ -23,6 +23,7 @@
     "build": "tsc --noEmit && vite build",
     "lint": "eslint test src",
     "screenshot": "node scripts/capture-header.mjs",
+    "seo:status": "node scripts/seo-status.mjs",
     "optimize": "bash scripts/optimize.sh",
     "test": "node --test test/test_*.js",
     "typecheck": "tsc --noEmit"
