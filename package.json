@@ -20,7 +20,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && node scripts/stamp-sitemap.mjs",
     "lint": "eslint test src",
     "screenshot": "node scripts/capture-header.mjs",
     "seo:status": "node scripts/seo-status.mjs",
