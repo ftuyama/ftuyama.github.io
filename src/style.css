@@ -429,7 +429,7 @@ a, a:hover, a:focus { color: #fff; text-decoration: none; }
 .header .content .hero-eyebrow {
 	margin: 0;
 	font-family: var(--font-mono);
-	font-size: 0.7rem;
+	font-size: 0.8rem;
 	font-weight: 500;
 	letter-spacing: 0.18em;
 	text-transform: uppercase;
@@ -572,8 +572,8 @@ a, a:hover, a:focus { color: #fff; text-decoration: none; }
 		padding-inline: 0.75rem;
 	}
 	.header .content .hero-eyebrow {
-		font-size: 0.7rem;
-		letter-spacing: 0.18em;
+		font-size: 0.74rem;
+		letter-spacing: 0.16em;
 	}
 	.header .content h1 {
 		font-size: clamp(2.3rem, 11vw, 3rem);
