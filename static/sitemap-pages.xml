@@ -2,10 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://ftuyama.github.io/</loc>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://ftuyama.github.io/public/images/thumb.png</image:loc>
+      <image:loc>https://ftuyama.github.io/public/images/thumb.jpg</image:loc>
       <image:title>Felipe Tuyama - Senior Software Engineer</image:title>
     </image:image>
   </url>

@@ -6,12 +6,10 @@ const SKIP_BLANK_PATTERN = /.*(resume|infinitusgo|google|twitter|#).*/;
 
 describe('Page', () => {
   let page;
-  let $;
-  let links;
-  let imgs;
+  let doc;
 
   before(async () => {
-    ({ page, $ } = await loadPage());
+    ({ page, doc } = await loadPage());
   });
 
   describe('#page', () => {
@@ -20,33 +18,34 @@ describe('Page', () => {
     });
 
     it('should have title', () => {
-      assert.equal('Felipe Tuyama | Senior Software Engineer', $('title').text(), 'Invalid page title');
+      assert.equal(
+        'Felipe Tuyama | Senior Software Engineer',
+        doc.querySelector('title').textContent,
+        'Invalid page title',
+      );
     });
   });
 
   describe('#links', () => {
-    before(() => {
-      links = $('a');
-    });
-
     it('should have target blank', () => {
-      links.each((_i, link) => {
-        if (!link.attribs.href.match(SKIP_BLANK_PATTERN)) {
-          assert.equal('_blank', link.attribs.target, `${link.attribs.href} should have target _blank`);
+      for (const link of doc.querySelectorAll('a')) {
+        const href = link.getAttribute('href');
+        if (!href.match(SKIP_BLANK_PATTERN)) {
+          assert.equal('_blank', link.getAttribute('target'), `${href} should have target _blank`);
         }
-      });
+      }
     });
   });
 
   describe('#images', () => {
-    before(() => {
-      imgs = $('img');
-    });
-
     it('should have lazy loading', () => {
-      imgs.each((_i, img) => {
-        assert.equal('lazy', img.attribs.loading, `${img.attribs.src} should have lazy load`);
-      });
+      for (const img of doc.querySelectorAll('img')) {
+        assert.equal(
+          'lazy',
+          img.getAttribute('loading'),
+          `${img.getAttribute('src')} should have lazy load`,
+        );
+      }
     });
   });
 
@@ -64,32 +63,37 @@ describe('Page', () => {
     ];
 
     it('should show the selected GitHub projects', () => {
-      assert.equal(undefined, $('#portfolio').attr('hidden'));
-      assert.equal(projects.length, $('.project-card').length);
+      assert.equal(false, doc.querySelector('#portfolio').hasAttribute('hidden'));
+      const cards = [...doc.querySelectorAll('.project-card')];
+      assert.equal(projects.length, cards.length);
 
       projects.forEach((project) => {
-        const card = $('.project-card').filter((_i, el) =>
-          $(el).find('h3').text() === project,
+        const matching = cards.filter(
+          (el) => el.querySelector('h3')?.textContent === project,
         );
-        assert.equal(1, card.length, `Missing ${project} project card`);
+        assert.equal(1, matching.length, `Missing ${project} project card`);
+        const [card] = matching;
         const repo = `https://github.com/ftuyama/${project}`;
-        const links = card.find('.project-links a').map((_j, a) => $(a).attr('href')).get();
+        const links = [...card.querySelectorAll('.project-links a')]
+          .map((a) => a.getAttribute('href'));
         assert.ok(links.includes(repo), `${project} should link to its repository`);
         const live = links.find((href) => href !== repo);
         assert.equal(
           live || repo,
-          card.find('.project-card-title').attr('href'),
+          card.querySelector('.project-card-title')?.getAttribute('href'),
           `${project} card should open its live page when it has one`,
         );
       });
     });
 
     it('should only show demos for projects with a homepage', () => {
-      assert.equal(8, $('.project-links a').filter((_i, el) => $(el).text().includes('Live demo')).length);
+      const demos = [...doc.querySelectorAll('.project-links a')]
+        .filter((el) => el.textContent.includes('Live demo'));
+      assert.equal(8, demos.length);
     });
 
     it('should keep certificates hidden', () => {
-      assert.equal('hidden', $('.certificates').attr('hidden'));
+      assert.equal(true, doc.querySelector('.certificates').hasAttribute('hidden'));
     });
   });
 });

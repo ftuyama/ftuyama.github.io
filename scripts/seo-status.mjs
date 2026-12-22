@@ -14,9 +14,9 @@
  */
 import { homedir } from 'node:os';
 import { join, relative, sep } from 'node:path';
-import { readdir, readFile, writeFile } from 'node:fs/promises';
+import { readdir, readFile, stat, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { load } from 'cheerio';
+import { JSDOM } from 'jsdom';
 
 const REPO = fileURLToPath(new URL('..', import.meta.url));
 const HOME = homedir();
@@ -29,7 +29,7 @@ const LIVE = !process.argv.includes('--offline');
  * publicam o `dist/` do build, stonks publica `web/`.
  */
 const SITES = [
-  { name: 'Portfólio', source: 'index.html', dir: REPO, sitemapDir: join(REPO, 'static'), base: 'https://ftuyama.github.io/' },
+  { name: 'Portfólio', source: 'index.html', dir: REPO, sitemapDir: join(REPO, 'static'), assetDir: join(REPO, 'static'), base: 'https://ftuyama.github.io/' },
   { name: 'Git Light', source: 'docs/', dir: join(HOME, 'git-light', 'docs'), base: 'https://ftuyama.github.io/git-light/' },
   { name: 'Silent Dungeon', source: 'dist/', dir: join(HOME, 'silent-dungeon', 'dist'), base: 'https://ftuyama.github.io/silent-dungeon/' },
   { name: 'Estoico', source: 'raiz', dir: join(HOME, 'estoico'), base: 'https://ftuyama.github.io/estoico/' },
@@ -81,37 +81,44 @@ function collectSchemaTypes(node, out) {
 }
 
 function parsePage(html, url) {
-  const $ = load(html);
+  const { window } = new JSDOM(html);
+  const doc = window.document;
   const alternates = [];
-  $('link[rel="alternate"][hreflang]').each((_, el) => {
-    const href = $(el).attr('href');
-    const hreflang = $(el).attr('hreflang');
+  for (const el of doc.querySelectorAll('link[rel="alternate"][hreflang]')) {
+    const href = el.getAttribute('href');
+    const hreflang = el.getAttribute('hreflang');
     if (href && hreflang) alternates.push({ hreflang, href });
-  });
+  }
 
   const schemaTypes = new Set();
-  $('script[type="application/ld+json"]').each((_, el) => {
+  for (const el of doc.querySelectorAll('script[type="application/ld+json"]')) {
     try {
-      collectSchemaTypes(JSON.parse($(el).text()), schemaTypes);
+      collectSchemaTypes(JSON.parse(el.textContent), schemaTypes);
     } catch {
       // JSON-LD inválido é reportado como ausência de schema.
     }
-  });
+  }
 
-  const canonical = $('link[rel="canonical"]').attr('href')?.trim() ?? '';
-  const robots = $('meta[name="robots"]').attr('content') ?? '';
+  const canonical = doc.querySelector('link[rel="canonical"]')?.getAttribute('href')?.trim() ?? '';
+  const robots = doc.querySelector('meta[name="robots"]')?.getAttribute('content') ?? '';
+  const htmlEl = doc.querySelector('html');
 
-  return {
+  const page = {
     url,
-    lang: $('html').attr('lang')?.trim() ?? '',
-    dir: $('html').attr('dir')?.trim() ?? '',
-    title: $('title').first().text().trim(),
-    description: $('meta[name="description"]').attr('content')?.trim() ?? '',
+    lang: htmlEl?.getAttribute('lang')?.trim() ?? '',
+    dir: htmlEl?.getAttribute('dir')?.trim() ?? '',
+    title: doc.querySelector('title')?.textContent.trim() ?? '',
+    description: doc.querySelector('meta[name="description"]')?.getAttribute('content')?.trim() ?? '',
     canonical,
     noindex: /noindex/i.test(robots),
     alternates,
     schemaTypes: [...schemaTypes],
+    h1: doc.querySelectorAll('h1').length,
+    ogImage: doc.querySelector('meta[property="og:image"]')?.getAttribute('content')?.trim() ?? '',
+    twitterImage: doc.querySelector('meta[name="twitter:image"]')?.getAttribute('content')?.trim() ?? '',
   };
+  window.close();
+  return page;
 }
 
 async function readSitemap(dir) {
@@ -119,20 +126,33 @@ async function readSitemap(dir) {
   try {
     files = (await readdir(dir)).filter((name) => /^sitemap.*\.xml$/i.test(name));
   } catch {
-    return { files: [], entries: new Map() };
+    return { files: [], entries: new Map(), nonHtml: [], missingLastmod: [] };
   }
 
-  const entries = new Map(); // loc -> tem alternates no próprio <url>
+  const entries = new Map(); // loc -> { alternates, lastmod }
+  const nonHtml = [];
+  const missingLastmod = [];
+  const isHtmlUrl = (loc) => {
+    try {
+      const pathname = new URL(loc).pathname;
+      return pathname.endsWith('/') || pathname.endsWith('.html');
+    } catch {
+      return false;
+    }
+  };
   for (const file of files) {
     const xml = await readFile(join(dir, file), 'utf8');
     for (const match of xml.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
       const block = match[1];
       const loc = block.match(/<loc>\s*([^<\s]+)\s*<\/loc>/)?.[1];
       if (!loc) continue;
-      entries.set(loc, /hreflang=|xhtml:link/.test(block));
+      const lastmod = Boolean(block.match(/<lastmod>\s*([^<\s]+)\s*<\/lastmod>/)?.[1]);
+      entries.set(loc, { alternates: /hreflang=|xhtml:link/.test(block), lastmod });
+      if (!isHtmlUrl(loc)) nonHtml.push(loc);
+      if (!lastmod) missingLastmod.push(loc);
     }
   }
-  return { files, entries };
+  return { files, entries, nonHtml, missingLastmod };
 }
 
 function sitemapLoc(site, page) {
@@ -155,6 +175,9 @@ function pageIssues(page, site) {
   if (!page.title) issues.push('sem `<title>`');
   if (!page.description) issues.push('sem `description`');
   if (page.noindex) issues.push('`noindex`');
+  if (page.h1 !== 1) issues.push(page.h1 === 0 ? 'sem `<h1>`' : `${page.h1} <h1>`);
+  if (!page.ogImage) issues.push('sem `og:image`');
+  if (!page.twitterImage) issues.push('sem `twitter:image`');
 
   if (!page.canonical) issues.push('sem canonical');
   else if (norm(page.canonical) !== norm(page.url)) issues.push(`canonical → ${page.canonical}`);
@@ -182,12 +205,20 @@ function pageIssues(page, site) {
   if (site.sitemap.files.length > 0) {
     const loc = sitemapLoc(site, page);
     if (!loc) issues.push('fora do sitemap');
-    else if (site.multilingual && page.alternates.length > 0 && !site.sitemap.entries.get(loc)) {
+    else if (site.multilingual && page.alternates.length > 0 && !site.sitemap.entries.get(loc)?.alternates) {
       issues.push('sitemap sem alternates');
     }
   }
 
   return issues;
+}
+
+function pageWarnings(page, site) {
+  const warnings = [];
+  if (page.noindex) return warnings;
+  if (page.title.length > 60) warnings.push(`title ${page.title.length} chars`);
+  if (page.description.length > 160) warnings.push(`description ${page.description.length} chars`);
+  return warnings;
 }
 
 async function checkLive(url) {
@@ -221,6 +252,50 @@ function pagePath(url, base) {
   return rest === '' ? '/' : `/${rest}`;
 }
 
+const HEAVY_LIMITS = [
+  { extensions: ['.png', '.jpg', '.jpeg', '.webp', '.gif', '.avif'], bytes: 400 * 1024 },
+  { extensions: ['.js'], bytes: 1024 * 1024 },
+  { extensions: ['.css'], bytes: 300 * 1024 },
+];
+
+function formatSize(bytes) {
+  return bytes >= 1024 * 1024 ? `${(bytes / (1024 * 1024)).toFixed(1)} MB` : `${Math.round(bytes / 1024)} KB`;
+}
+
+async function scanHeavyAssets(dir) {
+  const found = [];
+  async function walk(current, depth) {
+    let entries;
+    try {
+      entries = await readdir(current, { withFileTypes: true });
+    } catch {
+      return;
+    }
+    for (const entry of entries) {
+      if (entry.name.startsWith('.')) continue;
+      const path = join(current, entry.name);
+      if (entry.isDirectory()) {
+        if (entry.name === 'node_modules' || depth >= 6) continue;
+        await walk(path, depth + 1);
+        continue;
+      }
+      const lower = entry.name.toLowerCase();
+      const limit = HEAVY_LIMITS.find((rule) => rule.extensions.some((ext) => lower.endsWith(ext)));
+      if (!limit) continue;
+      const { size } = await stat(path);
+      if (size >= limit.bytes) {
+        found.push({
+          file: relative(dir, path).split(sep).join('/'),
+          bytes: size,
+          sizeLabel: formatSize(size),
+        });
+      }
+    }
+  }
+  await walk(dir, 0);
+  return found.sort((a, b) => b.bytes - a.bytes);
+}
+
 async function buildSite(site) {
   site.byUrl = new Map();
   try {
@@ -232,16 +307,31 @@ async function buildSite(site) {
       site.pages.push(parsePage(await readFile(file, 'utf8'), url));
     }
     site.sitemap = await readSitemap(site.sitemapDir ?? site.dir);
+    site.heavyAssets = await scanHeavyAssets(site.assetDir ?? site.dir);
   } catch (error) {
     site.error = error.code === 'ENOENT' ? 'diretório não encontrado' : error.message;
     site.pages = [];
-    site.sitemap = { files: [], entries: new Map() };
+    site.sitemap = { files: [], entries: new Map(), nonHtml: [], missingLastmod: [] };
+    site.heavyAssets = [];
+  }
+
+  site.sitemapIssues = [];
+  if (site.sitemap.files.length > 0) {
+    if (site.sitemap.nonHtml.length > 0) {
+      site.sitemapIssues.push(`sitemap com URL não-HTML: ${site.sitemap.nonHtml.slice(0, 3).join(', ')}`);
+    }
+    if (site.sitemap.missingLastmod.length > 0) {
+      site.sitemapIssues.push(`sitemap sem lastmod em ${site.sitemap.missingLastmod.length} URL(s)`);
+    }
   }
 
   for (const page of site.pages) site.byUrl.set(norm(page.url), page);
   site.multilingual = new Set(site.pages.map((page) => page.lang)).size > 1
     || site.pages.some((page) => page.alternates.length > 0);
-  for (const page of site.pages) page.issues = pageIssues(page, site);
+  for (const page of site.pages) {
+    page.issues = pageIssues(page, site);
+    page.warnings = pageWarnings(page, site);
+  }
 
   if (LIVE) {
     const statuses = await mapLimit(site.pages, 8, (page) => checkLive(page.url));
@@ -284,7 +374,7 @@ function canonLabel(site) {
   )];
   if (rtlLangs.length > 0) parts.push(`dir="rtl" em ${rtlLangs.join(', ')}`);
 
-  if (site.sitemap.files.length > 0 && [...site.sitemap.entries.values()].some(Boolean)) {
+  if (site.sitemap.files.length > 0 && [...site.sitemap.entries.values()].some((entry) => entry.alternates)) {
     parts.push('sitemap com alternates');
   }
   return parts.join(', ');
@@ -305,6 +395,7 @@ function liveLabel(site) {
 function seoLabel(site) {
   const broken = site.pages.filter((page) => page.issues.length > 0).length;
   if (broken > 0) return `❌ ${broken} página(s)`;
+  if ((site.sitemapIssues?.length ?? 0) > 0) return '❌ sitemap';
   const withSchema = site.pages.filter((page) => page.schemaTypes.length > 0).length;
   return withSchema === 0 ? 'OK (sem JSON-LD)' : 'OK';
 }
@@ -328,6 +419,10 @@ function renderSite(site) {
 
   lines.push(`Publicado de \`${shortDir(site.dir)}\` · ${site.pages.length} página(s) · `
     + `${langs.length} idioma(s) · sitemap: ${sitemapLabel}`);
+  for (const issue of site.sitemapIssues ?? []) lines.push(`> ❌ ${issue}`);
+  if (site.heavyAssets?.length) {
+    lines.push(`> ⚠️ assets pesados: ${site.heavyAssets.slice(0, 5).map((asset) => `\`${asset.file}\` (${asset.sizeLabel})`).join(', ')}`);
+  }
   lines.push('');
 
   const columns = ['Página', 'lang', 'canonical', 'hreflang', 'sitemap', 'schema'];
@@ -358,7 +453,9 @@ function renderSite(site) {
     if (LIVE) row.push(String(page.live));
     const status = page.issues.length > 0
       ? `❌ ${page.issues.join('; ')}`
-      : (page.noindex ? 'noindex' : 'OK');
+      : (page.noindex
+        ? 'noindex'
+        : (page.warnings.length > 0 ? `OK ⚠️ ${page.warnings.join('; ')}` : 'OK'));
     row.push(status);
     lines.push(`| ${row.join(' | ')} |`);
   });
@@ -374,6 +471,11 @@ function renderReport(sites) {
     (sum, site) => sum + site.pages.filter((page) => page.issues.length > 0).length,
     0,
   );
+  const totalWarnings = sites.reduce(
+    (sum, site) => sum + site.pages.filter((page) => page.warnings.length > 0).length
+      + (site.sitemapIssues?.length ?? 0) + (site.heavyAssets?.length ?? 0),
+    0,
+  );
 
   const lines = [
     '# Status SEO das páginas públicas',
@@ -381,10 +483,12 @@ function renderReport(sites) {
     `> Gerado em ${now} por \`${LIVE ? 'npm run seo:status' : 'npm run seo:status -- --offline'}\`. Não edite à mão.`,
     '>',
     '> Verifica metadata técnica: `lang`, canonical autorreferente, hreflang recíproco,',
-    '> presença no sitemap (com alternates), `title`/`description` e schema. Não verifica',
+    '> presença no sitemap (com alternates e `lastmod`), `title`/`description`, `<h1>`,',
+    '> `og:image`/`twitter:image` e schema; avisa sobre limites de `title`/`description`',
+    '> e assets pesados (imagens > 400 KB, JS > 1 MB, CSS > 300 KB). Não verifica',
     '> indexação, posição nem qualidade da tradução — isso é no Search Console.',
     '',
-    `**${sites.length} sites · ${totalPages} páginas · ${totalIssues} com problema.**`,
+    `**${sites.length} sites · ${totalPages} páginas · ${totalIssues} com problema · ${totalWarnings} aviso(s).**`,
     '',
     '## Visão geral',
     '',
@@ -422,6 +526,7 @@ function renderReport(sites) {
   lines.push('- No detalhe: `canonical` `ok` = aponta para si; `❌ externo` = aponta para outra URL.');
   lines.push('- No detalhe: `hreflang` = número de alternates; `❌` = página multilíngue sem alternate; `sem volta` = outra página não aponta de volta.');
   lines.push('- No detalhe: `sitemap` `ok` = URL declarada; `schema` `ok` = JSON-LD válido; `noindex` = página utilitária fora do índice.');
+  lines.push('- **Avisos** = `title` > 60 caracteres, `description` > 160 caracteres, URL não-HTML no sitemap, URL sem `<lastmod>` ou arquivo pesado publicado (imagens > 400 KB, JS > 1 MB, CSS > 300 KB).');
   lines.push('');
   lines.push('## Como atualizar');
   lines.push('');
@@ -448,7 +553,12 @@ const totalIssues = sites.reduce(
   (sum, site) => sum + site.pages.filter((page) => page.issues.length > 0).length,
   0,
 );
-console.log(`SEO-STATUS.md: ${totalPages} páginas, ${totalIssues} com problema`);
+const totalWarnings = sites.reduce(
+  (sum, site) => sum + site.pages.filter((page) => page.warnings.length > 0).length
+    + (site.sitemapIssues?.length ?? 0) + (site.heavyAssets?.length ?? 0),
+  0,
+);
+console.log(`SEO-STATUS.md: ${totalPages} páginas, ${totalIssues} com problema, ${totalWarnings} aviso(s)`);
 for (const site of sites) {
   if (site.error) console.log(`  ${site.name}: ${site.error}`);
 }

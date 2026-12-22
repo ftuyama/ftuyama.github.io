@@ -3,10 +3,12 @@
 > Gerado em 2026-12-22 por `npm run seo:status`. Não edite à mão.
 >
 > Verifica metadata técnica: `lang`, canonical autorreferente, hreflang recíproco,
-> presença no sitemap (com alternates), `title`/`description` e schema. Não verifica
+> presença no sitemap (com alternates e `lastmod`), `title`/`description`, `<h1>`,
+> `og:image`/`twitter:image` e schema; avisa sobre limites de `title`/`description`
+> e assets pesados (imagens > 400 KB, JS > 1 MB, CSS > 300 KB). Não verifica
 > indexação, posição nem qualidade da tradução — isso é no Search Console.
 
-**8 sites · 199 páginas · 0 com problema.**
+**8 sites · 199 páginas · 0 com problema · 1 aviso(s).**
 
 ## Visão geral
 
@@ -79,6 +81,7 @@ Publicado de `~/git-light/docs` · 38 página(s) · 38 idioma(s) · sitemap: sit
 ### Silent Dungeon
 
 Publicado de `~/silent-dungeon/dist` · 3 página(s) · 2 idioma(s) · sitemap: sitemap.xml
+> ⚠️ assets pesados: `assets/calvario-art-DL6afc70.js` (3.1 MB)
 
 | Página | lang | canonical | hreflang | sitemap | schema | live | status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -286,6 +289,7 @@ Publicado de `~/google-reauth-extension/docs` · 15 página(s) · 15 idioma(s) �
 - No detalhe: `canonical` `ok` = aponta para si; `❌ externo` = aponta para outra URL.
 - No detalhe: `hreflang` = número de alternates; `❌` = página multilíngue sem alternate; `sem volta` = outra página não aponta de volta.
 - No detalhe: `sitemap` `ok` = URL declarada; `schema` `ok` = JSON-LD válido; `noindex` = página utilitária fora do índice.
+- **Avisos** = `title` > 60 caracteres, `description` > 160 caracteres, URL não-HTML no sitemap, URL sem `<lastmod>` ou arquivo pesado publicado (imagens > 400 KB, JS > 1 MB, CSS > 300 KB).
 
 ## Como atualizar
 

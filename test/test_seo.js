@@ -127,29 +127,35 @@ describe('SEO', () => {
   });
 
   describe('index.html metadata', () => {
-    let $;
+    let doc;
 
     before(async () => {
-      ({ $ } = await loadPage());
+      ({ doc } = await loadPage());
     });
 
     it('should have a canonical link', () => {
-      assert.equal($('link[rel="canonical"]').attr('href'), 'https://ftuyama.github.io/');
+      assert.equal(
+        doc.querySelector('link[rel="canonical"]').getAttribute('href'),
+        'https://ftuyama.github.io/',
+      );
     });
 
     it('should have Open Graph title', () => {
       assert.equal(
-        $('meta[property="og:title"]').attr('content'),
+        doc.querySelector('meta[property="og:title"]').getAttribute('content'),
         'Felipe Tuyama | Senior Software Engineer',
       );
     });
 
     it('should have a Twitter card', () => {
-      assert.equal($('meta[name="twitter:card"]').attr('content'), 'summary_large_image');
+      assert.equal(
+        doc.querySelector('meta[name="twitter:card"]').getAttribute('content'),
+        'summary_large_image',
+      );
     });
 
     it('should include Person structured data', () => {
-      const raw = $('script[type="application/ld+json"]').html();
+      const raw = doc.querySelector('script[type="application/ld+json"]').textContent;
       assert.ok(raw, 'expected JSON-LD script');
       const data = JSON.parse(raw);
       const nodes = data['@graph'] || [data];
@@ -159,11 +165,13 @@ describe('SEO', () => {
     });
 
     it('should list the featured projects in JSON-LD', () => {
-      const data = JSON.parse($('script[type="application/ld+json"]').html());
+      const data = JSON.parse(
+        doc.querySelector('script[type="application/ld+json"]').textContent,
+      );
       const nodes = data['@graph'] || [data];
       const list = nodes.find((n) => n['@type'] === 'ItemList');
       assert.ok(list, 'expected an ItemList node in JSON-LD');
-      assert.equal(list.itemListElement.length, $('.project-card').length);
+      assert.equal(list.itemListElement.length, doc.querySelectorAll('.project-card').length);
     });
 
     it('should link every featured project to GitHub and to a live page', () => {
@@ -177,11 +185,12 @@ describe('SEO', () => {
         'arcania',
         'flaky-rspec-reporter',
       ];
-      const cards = $('.project-card');
+      const cards = [...doc.querySelectorAll('.project-card')];
       assert.equal(9, cards.length, `expected 9 featured project cards, found ${cards.length}`);
-      cards.each((_, card) => {
-        const name = $(card).find('h3').text();
-        const links = $(card).find('.project-links a').map((__, a) => $(a).attr('href')).get();
+      for (const card of cards) {
+        const name = card.querySelector('h3').textContent;
+        const links = [...card.querySelectorAll('.project-links a')]
+          .map((a) => a.getAttribute('href'));
         assert.ok(
           links.includes(`https://github.com/ftuyama/${name}`),
           `${name} should link to its GitHub repository`,
@@ -189,7 +198,7 @@ describe('SEO', () => {
         if (withLivePage.includes(name)) {
           assert.equal(2, links.length, `${name} should also link to its live page`);
         }
-      });
+      }
     });
   });
 });
