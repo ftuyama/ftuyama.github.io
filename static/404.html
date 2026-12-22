@@ -235,14 +235,9 @@
 
       /* --- Visual: 404 with the drifting astronaut --- */
       .visual {
-        --px: 0;
-        --py: 0;
         position: relative;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: clamp(0.75rem, 2vw, 1.5rem);
+        display: grid;
+        place-items: center;
         width: 100%;
         min-height: clamp(24rem, 42vw, 32rem);
         padding-block: 1.5rem;
@@ -286,7 +281,7 @@
         align-items: center;
         justify-content: center;
         font-family: var(--font-display);
-        font-size: clamp(7.5rem, 17vw, 13rem);
+        font-size: clamp(8.5rem, 20vw, 15rem);
         font-weight: 500;
         line-height: 1;
         letter-spacing: -0.06em;
@@ -298,12 +293,13 @@
       .digits span { display: block; }
 
       .astro-wrap {
-        position: relative;
-        z-index: 1;
-        width: min(38%, 11rem);
-        margin-left: clamp(2rem, 7vw, 5rem);
-        transform: translate3d(calc(var(--px) * 14px), calc(var(--py) * 14px), 0);
-        filter: drop-shadow(0 22px 32px rgba(0, 0, 0, 0.55));
+        position: absolute;
+        top: clamp(0rem, 2vw, 1rem);
+        right: clamp(0rem, 3vw, 2rem);
+        z-index: 2;
+        width: clamp(4.5rem, 7vw, 6.5rem);
+        transform: translate3d(calc(var(--px) * 10px), calc(var(--py) * 10px), 0);
+        filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.55));
         transition: transform 0.25s ease-out;
         pointer-events: none;
       }
@@ -382,8 +378,8 @@
           min-height: clamp(16rem, 70vw, 24rem);
         }
         .orbits { width: min(86vw, 22rem); }
-        .digits { font-size: clamp(7rem, 30vw, 11rem); }
-        .astro-wrap { width: min(40%, 9.5rem); margin-left: 0; }
+        .digits { font-size: clamp(7rem, 28vw, 11rem); }
+        .astro-wrap { top: 0; right: 1rem; width: 4.75rem; }
         footer { justify-content: center; text-align: center; }
       }
 
