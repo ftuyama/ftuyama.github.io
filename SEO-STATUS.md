@@ -1,19 +1,19 @@
 # Status SEO das páginas públicas
 
-> Gerado em 2026-12-09 por `npm run seo:status`. Não edite à mão.
+> Gerado em 2026-12-22 por `npm run seo:status`. Não edite à mão.
 >
 > Verifica metadata técnica: `lang`, canonical autorreferente, hreflang recíproco,
 > presença no sitemap (com alternates), `title`/`description` e schema. Não verifica
 > indexação, posição nem qualidade da tradução — isso é no Search Console.
 
-**8 sites · 182 páginas · 0 com problema.**
+**8 sites · 199 páginas · 0 com problema.**
 
 ## Visão geral
 
 | Site | Fonte publicada | Idiomas | canonical/hreflang | Ao vivo | SEO |
 | --- | --- | --- | --- | --- | --- |
 | Portfólio | `index.html` | 1 (en) | self-canonical | 200 | OK |
-| Git Light | `docs/` | 21 | ok, recíproco, dir="rtl" em ar, sitemap com alternates | 200 (21 URLs) | OK |
+| Git Light | `docs/` | 38 | ok, recíproco, dir="rtl" em ar, fa, he, sitemap com alternates | 200 (38 URLs) | OK |
 | Silent Dungeon | `dist/` | 2 (en, pt-BR) | ok, recíproco, x-default→/pt/, sitemap com alternates | 200 (3 URLs) | OK |
 | Estoico | `raiz` | 8 | ok, recíproco, sitemap com alternates | 200 (8 URLs) | OK |
 | Stonks | `web/` | 1 (pt-BR) | self-canonical | 200 | OK |
@@ -33,31 +33,48 @@ Publicado de `~/ftuyama.github.io/` · 1 página(s) · 1 idioma(s) · sitemap: s
 
 ### Git Light
 
-Publicado de `~/git-light/docs` · 21 página(s) · 21 idioma(s) · sitemap: sitemap.xml
+Publicado de `~/git-light/docs` · 38 página(s) · 38 idioma(s) · sitemap: sitemap.xml
 
 | Página | lang | canonical | hreflang | sitemap | schema | live | status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| [`/ar/`](https://ftuyama.github.io/git-light/ar/) | ar | ok | 22 | ok | ok | 200 | OK |
-| [`/cs/`](https://ftuyama.github.io/git-light/cs/) | cs | ok | 22 | ok | ok | 200 | OK |
-| [`/de/`](https://ftuyama.github.io/git-light/de/) | de | ok | 22 | ok | ok | 200 | OK |
-| [`/es/`](https://ftuyama.github.io/git-light/es/) | es | ok | 22 | ok | ok | 200 | OK |
-| [`/fr/`](https://ftuyama.github.io/git-light/fr/) | fr | ok | 22 | ok | ok | 200 | OK |
-| [`/hi/`](https://ftuyama.github.io/git-light/hi/) | hi | ok | 22 | ok | ok | 200 | OK |
-| [`/id/`](https://ftuyama.github.io/git-light/id/) | id | ok | 22 | ok | ok | 200 | OK |
-| [`/`](https://ftuyama.github.io/git-light/) | en | ok | 22 | ok | ok | 200 | OK |
-| [`/it/`](https://ftuyama.github.io/git-light/it/) | it | ok | 22 | ok | ok | 200 | OK |
-| [`/ja/`](https://ftuyama.github.io/git-light/ja/) | ja | ok | 22 | ok | ok | 200 | OK |
-| [`/ko/`](https://ftuyama.github.io/git-light/ko/) | ko | ok | 22 | ok | ok | 200 | OK |
-| [`/nl/`](https://ftuyama.github.io/git-light/nl/) | nl | ok | 22 | ok | ok | 200 | OK |
-| [`/pl/`](https://ftuyama.github.io/git-light/pl/) | pl | ok | 22 | ok | ok | 200 | OK |
-| [`/pt-BR/`](https://ftuyama.github.io/git-light/pt-BR/) | pt-BR | ok | 22 | ok | ok | 200 | OK |
-| [`/ru/`](https://ftuyama.github.io/git-light/ru/) | ru | ok | 22 | ok | ok | 200 | OK |
-| [`/sv/`](https://ftuyama.github.io/git-light/sv/) | sv | ok | 22 | ok | ok | 200 | OK |
-| [`/tr/`](https://ftuyama.github.io/git-light/tr/) | tr | ok | 22 | ok | ok | 200 | OK |
-| [`/uk/`](https://ftuyama.github.io/git-light/uk/) | uk | ok | 22 | ok | ok | 200 | OK |
-| [`/vi/`](https://ftuyama.github.io/git-light/vi/) | vi | ok | 22 | ok | ok | 200 | OK |
-| [`/zh-CN/`](https://ftuyama.github.io/git-light/zh-CN/) | zh-CN | ok | 22 | ok | ok | 200 | OK |
-| [`/zh-TW/`](https://ftuyama.github.io/git-light/zh-TW/) | zh-TW | ok | 22 | ok | ok | 200 | OK |
+| [`/ar/`](https://ftuyama.github.io/git-light/ar/) | ar | ok | 39 | ok | ok | 200 | OK |
+| [`/bg/`](https://ftuyama.github.io/git-light/bg/) | bg | ok | 39 | ok | ok | 200 | OK |
+| [`/bn/`](https://ftuyama.github.io/git-light/bn/) | bn | ok | 39 | ok | ok | 200 | OK |
+| [`/ca/`](https://ftuyama.github.io/git-light/ca/) | ca | ok | 39 | ok | ok | 200 | OK |
+| [`/cs/`](https://ftuyama.github.io/git-light/cs/) | cs | ok | 39 | ok | ok | 200 | OK |
+| [`/da/`](https://ftuyama.github.io/git-light/da/) | da | ok | 39 | ok | ok | 200 | OK |
+| [`/de/`](https://ftuyama.github.io/git-light/de/) | de | ok | 39 | ok | ok | 200 | OK |
+| [`/el/`](https://ftuyama.github.io/git-light/el/) | el | ok | 39 | ok | ok | 200 | OK |
+| [`/es/`](https://ftuyama.github.io/git-light/es/) | es | ok | 39 | ok | ok | 200 | OK |
+| [`/fa/`](https://ftuyama.github.io/git-light/fa/) | fa | ok | 39 | ok | ok | 200 | OK |
+| [`/fi/`](https://ftuyama.github.io/git-light/fi/) | fi | ok | 39 | ok | ok | 200 | OK |
+| [`/fr/`](https://ftuyama.github.io/git-light/fr/) | fr | ok | 39 | ok | ok | 200 | OK |
+| [`/he/`](https://ftuyama.github.io/git-light/he/) | he | ok | 39 | ok | ok | 200 | OK |
+| [`/hi/`](https://ftuyama.github.io/git-light/hi/) | hi | ok | 39 | ok | ok | 200 | OK |
+| [`/hr/`](https://ftuyama.github.io/git-light/hr/) | hr | ok | 39 | ok | ok | 200 | OK |
+| [`/hu/`](https://ftuyama.github.io/git-light/hu/) | hu | ok | 39 | ok | ok | 200 | OK |
+| [`/id/`](https://ftuyama.github.io/git-light/id/) | id | ok | 39 | ok | ok | 200 | OK |
+| [`/`](https://ftuyama.github.io/git-light/) | en | ok | 39 | ok | ok | 200 | OK |
+| [`/it/`](https://ftuyama.github.io/git-light/it/) | it | ok | 39 | ok | ok | 200 | OK |
+| [`/ja/`](https://ftuyama.github.io/git-light/ja/) | ja | ok | 39 | ok | ok | 200 | OK |
+| [`/ko/`](https://ftuyama.github.io/git-light/ko/) | ko | ok | 39 | ok | ok | 200 | OK |
+| [`/ms/`](https://ftuyama.github.io/git-light/ms/) | ms | ok | 39 | ok | ok | 200 | OK |
+| [`/nb/`](https://ftuyama.github.io/git-light/nb/) | nb | ok | 39 | ok | ok | 200 | OK |
+| [`/nl/`](https://ftuyama.github.io/git-light/nl/) | nl | ok | 39 | ok | ok | 200 | OK |
+| [`/pl/`](https://ftuyama.github.io/git-light/pl/) | pl | ok | 39 | ok | ok | 200 | OK |
+| [`/pt-BR/`](https://ftuyama.github.io/git-light/pt-BR/) | pt-BR | ok | 39 | ok | ok | 200 | OK |
+| [`/pt-PT/`](https://ftuyama.github.io/git-light/pt-PT/) | pt-PT | ok | 39 | ok | ok | 200 | OK |
+| [`/ro/`](https://ftuyama.github.io/git-light/ro/) | ro | ok | 39 | ok | ok | 200 | OK |
+| [`/ru/`](https://ftuyama.github.io/git-light/ru/) | ru | ok | 39 | ok | ok | 200 | OK |
+| [`/sk/`](https://ftuyama.github.io/git-light/sk/) | sk | ok | 39 | ok | ok | 200 | OK |
+| [`/sr/`](https://ftuyama.github.io/git-light/sr/) | sr | ok | 39 | ok | ok | 200 | OK |
+| [`/sv/`](https://ftuyama.github.io/git-light/sv/) | sv | ok | 39 | ok | ok | 200 | OK |
+| [`/th/`](https://ftuyama.github.io/git-light/th/) | th | ok | 39 | ok | ok | 200 | OK |
+| [`/tr/`](https://ftuyama.github.io/git-light/tr/) | tr | ok | 39 | ok | ok | 200 | OK |
+| [`/uk/`](https://ftuyama.github.io/git-light/uk/) | uk | ok | 39 | ok | ok | 200 | OK |
+| [`/vi/`](https://ftuyama.github.io/git-light/vi/) | vi | ok | 39 | ok | ok | 200 | OK |
+| [`/zh-CN/`](https://ftuyama.github.io/git-light/zh-CN/) | zh-CN | ok | 39 | ok | ok | 200 | OK |
+| [`/zh-TW/`](https://ftuyama.github.io/git-light/zh-TW/) | zh-TW | ok | 39 | ok | ok | 200 | OK |
 
 ### Silent Dungeon
 
