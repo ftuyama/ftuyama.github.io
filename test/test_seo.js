@@ -89,11 +89,12 @@ describe('SEO', () => {
       }
     });
 
-    it('should reference the Astro sitemap index of cracking-the-tech-interview', () => {
+    it('should reference the Astro child sitemap of cracking-the-tech-interview directly', () => {
       assert.match(
         sitemap,
-        /<loc>https:\/\/ftuyama\.github\.io\/cracking-the-tech-interview\/sitemap-index\.xml<\/loc>/,
+        /<loc>https:\/\/ftuyama\.github\.io\/cracking-the-tech-interview\/sitemap-0\.xml<\/loc>/,
       );
+      assert.doesNotMatch(sitemap, /\/sitemap-index\.xml</);
     });
   });
 

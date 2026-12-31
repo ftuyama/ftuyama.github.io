@@ -1,6 +1,6 @@
 # Status SEO das páginas públicas
 
-> Gerado em 2026-12-22 por `npm run seo:status`. Não edite à mão.
+> Gerado em 2026-12-31 por `npm run seo:status`. Não edite à mão.
 >
 > Verifica metadata técnica: `lang`, canonical autorreferente, hreflang recíproco,
 > presença no sitemap (com alternates e `lastmod`), `title`/`description`, `<h1>`,
